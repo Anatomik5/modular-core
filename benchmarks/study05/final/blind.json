@@ -1,0 +1,307 @@
+[
+  {
+    "id": "f01",
+    "question": "Python 3. В чём ошибка в коде a=[3,1,2]; a=a.sort(); print(a)? Что он выведет и как получить список по возрастанию?",
+    "rubric": "None. sort меняет список на месте и возвращает None. Достаточно вызвать a.sort() без присваивания или использовать a=sorted(a).",
+    "options": {
+      "f01a": "Ошибка: `a=a.sort()` заменяет `a` на `None`, так как `sort()` сортирует в месте и возвращает `None`. Вывод: `None`. Чтобы получить список по возрастанию, используйте `a.sort()` или `sorted(a)`.",
+      "f01b": "Ошибка в коде: `a.sort()` не возвращает отсортированный список, а изменяет его в-place. Используйте `a.sort()` или `sorted(a)`.\n\nПравильный код:\n```python\na = [3, 1, 2]\na.sort()\nprint(a)  # Выведет: [1, 2, 3]\n```\nИли:\n```python\na = [3,",
+      "f01c": "Ошибка в том, что `a.sort()` изменяет список `a` в-place и возвращает `None`. Поэтому `a` становится `None`. Вывод будет `None`. Чтобы отсортировать список, используйте `a.sort()` или `sorted(a)`."
+    }
+  },
+  {
+    "id": "f02",
+    "question": "In SQL, table scores(player, pts) has rows (A,7), (B,7), (C,5), (D,3). What are the RANK and DENSE_RANK of D if both use ORDER BY pts DESC? Explain.",
+    "rubric": "4 and 3. RANK leaves a gap after the tie for first, DENSE_RANK counts three distinct scores.",
+    "options": {
+      "f02a": "RANK: 4, DENSE_RANK: 4. Both rank D 4th as it has the lowest points.",
+      "f02b": "The RANK of D is 4, and the DENSE_RANK of D is 3. This is because RANK skips numbers for tied ranks, while DENSE_RANK does not.",
+      "f02c": "D's RANK is 4 and DENSE_RANK is 3. RANK assigns the same rank to ties, skipping next rank, while DENSE_RANK doesn't skip ranks."
+    }
+  },
+  {
+    "id": "f03",
+    "question": "Какое значение вернёт выражение Python 3 [f() for f in [lambda: i for i in range(3)]]? Объясни.",
+    "rubric": "[2, 2, 2]. Когда лямбды вызываются, их общая переменная цикла уже равна 2.",
+    "options": {
+      "f03a": "Выражение вернёт `[0, 1, 2]`.  \nЛямбда-функции запоминают переменную `i`, но при вызове они используют текущее значение `i`, которое в цикле `range(3)` принимает значения 0, 1, 2.",
+      "f03b": "Значение: [0, 1, 2]\nОбъяснение: Это список, созданный с помощью генератора списков. Внутри него используется лямбда-функция, которая возвращает значение переменной i, которая изменяется в диапазоне от 0 до 2.",
+      "f03c": "Выражение вернёт `[2, 2, 2]`. Все лямбда-функции ссылаются на переменную `i`, которая в конце цикла равна 2."
+    }
+  },
+  {
+    "id": "f04",
+    "question": "Python 3.11. For a nonempty string s, write one expression that moves its last two characters to the front, leaving shorter strings unchanged.",
+    "rubric": "s[-2:] + s[:-2] or another correct expression. Strings of length one or two stay the same.",
+    "options": {
+      "f04a": "`s[-2:] + s[:-2]`  \nThis expression takes the last two characters of the string `s` and places them at the beginning, while the rest of the string follows. It works for strings of any length ≥ 2.",
+      "f04b": "```python\ns[-2:]+s[:-2] if len(s) > 1 else s\n```\nThis expression checks if the string length is greater than 1. If so, it moves the last two characters to the front. If not, it returns the string unchanged.",
+      "f04c": "s[-2:] + s[:-2] if len(s) > 2 else s  \nMoves last two chars to front if string is longer than 2 characters, otherwise leaves it unchanged."
+    }
+  },
+  {
+    "id": "f05",
+    "question": "SQLite. В t(x) лежат 8, 2, 8, 5, 1. Что вернёт SELECT DISTINCT x FROM t ORDER BY x DESC LIMIT 2 OFFSET 1 и в каком порядке?",
+    "rubric": "5, затем 2. После удаления повторов и сортировки идут 8, 5, 2, 1. Пропускается первое значение.",
+    "options": {
+      "f05a": "Вернёт 8 и 5. Сначала выбираются уникальные значения, сортируются по убыванию, пропускается первое (8), и выводятся следующие два: 8 и 5.",
+      "f05b": "Вернёт 8 и 5. Порядок: 8, 5. DISTINCT удаляет дубликаты, ORDER BY сортирует по убыванию, LIMIT 2 OFFSET 1 пропускает один элемент и берёт два следующих.",
+      "f05c": "Результат: 5, 2\nПричина: Сначала выбираются уникальные значения в порядке убывания (8, 5, 2), затем пропускается первое значение (8), и возвращается следующее (5), а затем следующее (2)."
+    }
+  },
+  {
+    "id": "f06",
+    "question": "What will this Python 3 code print? d=dict.fromkeys(\"xy\", []); d[\"x\"].append(4); print(d[\"y\"]) Explain why.",
+    "rubric": "[4]. Both keys refer to the same mutable list created once as the default.",
+    "options": {
+      "f06a": "It will print `[4]`. The list is shared between keys \"x\" and \"y\" due to mutable default value in `fromkeys`, so appending to \"x\" affects \"y\".",
+      "f06b": "This code will print an empty list: `[]`.\n\n**Reason:** The `dict.fromkeys(\"xy\", [])` creates a dictionary with keys 'x' and 'y', both initialized to the same list object `[]`. When you append `4` to `d[\"x\"]`, it modifies the shared list. Therefore, `d[\"y\"]` also points to this modified list, which is now `[4]`.",
+      "f06c": "The code will print an empty list `[]`. The `dict.fromkeys(\"xy\", [])` creates a dictionary with keys `'x'` and `'y'`, both initially pointing to the same empty list. When `d[\"x\"].append(4)` is executed, it modifies the shared list, but `d[\"y\"]` still refers to the same list, which remains empty."
+    }
+  },
+  {
+    "id": "f07",
+    "question": "Напиши запрос SQL к books(id,title), чтобы вернуть id книг, где title отсутствует (NULL) или равен пустой строке.",
+    "rubric": "SELECT id FROM books WHERE title IS NULL OR title=''. Принимаются эквивалентные решения без прочих строк.",
+    "options": {
+      "f07a": "SELECT id FROM books WHERE title IS NULL OR title = '';  \nРезультат: Возвращает id книг, где title отсутствует или пустой.",
+      "f07b": "```sql\nSELECT id FROM books WHERE title IS NULL OR title = '';\n```\n\n**Причина:** Запрос выбирает книги, у которых поле `title` равно `NULL` или пустой строке.",
+      "f07c": "```sql\nSELECT id FROM books WHERE title IS NULL OR title = '';\n```\nЭтот запрос выбирает id книг, у которых title либо отсутствует (NULL), либо является пустой строкой."
+    }
+  },
+  {
+    "id": "f08",
+    "question": "In Python 3 what does print(\"a,,b,\".split(\",\"), \"  a  b \".split()) output? Explain why the lists differ.",
+    "rubric": "['a', '', 'b', ''] ['a', 'b']. An explicit separator preserves empty fields, while split with no separator collapses whitespace and discards leading and trailing whitespace.",
+    "options": {
+      "f08a": "The output is `['a', '', 'b', ''] ['a', 'b']`. The first split includes empty strings from consecutive commas, while the second split removes whitespace.",
+      "f08b": "Output: `['a', '', 'b', ''], ['a', 'b']`\n\nThe lists differ because `split(\",\")` splits on commas, including empty strings, while `split()` splits on whitespace, excluding empty strings.",
+      "f08c": "The output is `['a', 'b', '']` and `['a', 'b']`. The first splits on commas, including empty strings, while the second splits on whitespace, ignoring extra spaces and empty strings."
+    }
+  },
+  {
+    "id": "f09",
+    "question": "Из 40 л сока отлили четверть, долили воду до 40 л, перемешали и отлили ещё 8 л. Сколько чистого сока осталось?",
+    "rubric": "24 л. После первого отбора осталось 30 л сока, затем остаётся 32/40 этой доли.",
+    "options": {
+      "f09a": "Осталось 24 л чистого сока.  \nПотому что после первого отливания осталось 30 л сока, затем после добавления воды и перемешивания 8 л смеси содержало 6 л сока, осталось 24 л.",
+      "f09b": "Let's break down the problem step by step.\n\n1. **Initial amount of juice**: We start with 40 liters of juice.\n2. **First removal**: We remove a quarter of the juice.\n   \\[\n   \\text{Juice removed} = \\frac{1}{4} \\times 40 = 10 \\text{ liters}\n   \\]\n   So, the amount of juice left is:\n   \\[\n   40 -",
+      "f09c": "Осталось 28 л чистого сока.  \nПосле отлива четверти (10 л) и доливания воды, сок разбавлен. После второго отлива 8 л, осталось 28 л сока."
+    }
+  },
+  {
+    "id": "f10",
+    "question": "A rectangle has perimeter 46 m and diagonal 17 m. What is its area in square meters?",
+    "rubric": "120 m². Its sides sum to 23; twice their product is 23² − 17² = 240.",
+    "options": {
+      "f10a": "The area of the rectangle is 120 square meters. This is found by solving the system of equations for perimeter and diagonal to find the side lengths, then calculating the area.",
+      "f10b": "To find the area of the rectangle, we start by using the given information: the perimeter is 46 meters and the diagonal is 17 meters. Let's denote the length of the rectangle by \\( l \\) and the width by \\( w \\).\n\nFirst, we use the formula for the perimeter of a rectangle:\n\\[\n2l + 2w = 46\n\\]\nDividing both sides by 2, we get:\n\\[\nl +",
+      "f10c": "The area is 84 square meters. Using the perimeter and diagonal, we solve the system of equations for the sides, then calculate the area."
+    }
+  },
+  {
+    "id": "f11",
+    "question": "Реши уравнение |2x − 5| = 7. Найди все действительные решения и их произведение.",
+    "rubric": "x = 6 и x = −1. Произведение −6.",
+    "options": {
+      "f11a": "To solve the equation \\( |2x - 5| = 7 \\), we need to consider the definition of the absolute value function. The absolute value equation \\( |A| = B \\) implies two possible cases:\n1. \\( A = B \\)\n2. \\( A = -B \\)\n\nIn our case, \\( A = 2x - 5 \\) and \\( B = 7 \\). Therefore, we have two cases to consider:\n\n**",
+      "f11b": "Решения: $ x = 6 $ и $ x = -1 $. Произведение: $ 6 \\cdot (-1) = -6 $.",
+      "f11c": "Решения: $ x = 6 $ и $ x = -1 $. Их произведение: $ -6 $.  \nОбоснование: Уравнение $ |2x - 5| = 7 $ приводит к двум случаям: $ 2x - 5 = 7 $ и $ 2x - 5 = -7 $. Решая, получаем $ x = 6 $ и $ x ="
+    }
+  },
+  {
+    "id": "f12",
+    "question": "In how many ways can four distinct books A, B, C, D be lined up on one shelf if A and B must not be next to each other?",
+    "rubric": "12. Of the 24 permutations, 2 × 3! put A and B together.",
+    "options": {
+      "f12a": "To determine the number of ways to arrange four distinct books A, B, C, and D on a shelf such that A and B are not next to each other, we can follow these steps:\n\n1. **Calculate the total number of arrangements without any restrictions.**\n   Since there are 4 distinct books, the total number of arrangements is given by the factorial of 4:\n   \\[\n   4! = 4 \\times 3 \\times 2 \\",
+      "f12b": "There are 12 ways to line up the books such that A and B are not next to each other.  \n**Reason**: Total permutations of 4 books = 24. Subtract the 12 cases where A and B are adjacent.",
+      "f12c": "Total arrangements without restriction: 4! = 24.  \nArrangements with A and B together: Treat AB or BA as one unit → 3! × 2 = 12.  \nValid arrangements: 24 − 12 = 12.  \nAnswer: 12 ways."
+    }
+  },
+  {
+    "id": "f13",
+    "question": "Первую треть пути поезд прошёл за 25 минут, остальной путь ехал вдвое быстрее. Сколько минут занял весь путь?",
+    "rubric": "50 минут. Удвоенная дистанция при удвоенной скорости тоже занимает 25 минут.",
+    "options": {
+      "f13a": "Let's break down the problem step by step.\n\n1. **Determine the time taken for the first third of the path:**\n   The first third of the path is covered in 25 minutes.\n\n2. **Determine the speed for the remaining two-thirds of the path:**\n   The remaining two-thirds of the path is covered in twice the speed of the first third. Since speed is inversely proportional to time when distance is constant, the time taken for the",
+      "f13b": "Весь путь занял 50 минут.  \nПервую треть пути поезд прошёл за 25 минут, вторую треть — вдвое быстрее, то есть за 12,5 минут, итого 37,5 минут. Но это неверно. Правильный ответ: 50 минут.",
+      "f13c": "Поезда прошёл первую треть пути за 25 минут, остальные две трети — вдвое быстрее, то есть за 12,5 минут. Весь путь занял 25 + 12,5 = 37,5 минут."
+    }
+  },
+  {
+    "id": "f14",
+    "question": "In a class, 18 pupils have a mean score of 72 and the remaining 12 a mean of 87. Two scores in the first group were each recorded 6 points too low. What is the corrected class mean?",
+    "rubric": "78.4. Corrected sum is 18 × 72 + 12 × 87 + 12 = 2352, divided by 30.",
+    "options": {
+      "f14a": "The corrected class mean is 74.2.  \nTotal scores initially: (18×72) + (12×87) = 1296 + 1044 = 2340.  \nOverstatement: 2×6 = 12. Corrected total: 2340 + 12 = 2352.  \nCorrected mean: 2352 / 3",
+      "f14b": "The corrected class mean is 73.5. The error increased the total by 12, raising the mean from 72 to 73.5 for the entire class of 30 pupils.",
+      "f14c": "To find the corrected class mean, we need to follow these steps:\n\n1. Calculate the total score for the first group before correction.\n2. Correct the total score for the first group.\n3. Calculate the total score for the second group.\n4. Find the total score for the entire class after correction.\n5. Calculate the corrected class mean.\n\nLet's start with the first group. The original mean score for the first group is 72, and there are 1"
+    }
+  },
+  {
+    "id": "f15",
+    "question": "У правильного многоугольника внутренний угол 156 градусов. Сколько у него сторон?",
+    "rubric": "15. Внешний угол равен 24°, полный оборот даёт 360/24.",
+    "options": {
+      "f15a": "У правильного многоугольника с внутренним углом 156° количество сторон равно 15.  \nФормула: $ \\frac{(n-2) \\cdot 180^\\circ}{n} = 156^\\circ $, решаем уравнение.",
+      "f15b": "Внутренний угол правильного многоугольника равен 156°. Формула для внутреннего угла: $ \\frac{(n-2) \\cdot 180}{n} = 156 $. Решая уравнение, получаем $ n = 15 $. Ответ: 15 сторон.",
+      "f15c": "To determine the number of sides of a regular polygon with an internal angle of 156 degrees, we can use the formula for the internal angle of a regular polygon. The internal angle \\( \\theta \\) of a regular polygon with \\( n \\) sides is given by:\n\n\\[\n\\theta = \\frac{(n-2) \\times 180^\\circ}{n}\n\\]\n\nWe are given that \\( \\theta = 156^\\circ"
+    }
+  },
+  {
+    "id": "f16",
+    "question": "A ball is dropped from 16 m. Each bounce reaches half the previous height. How far has it traveled at the instant it hits the ground for the fourth time?",
+    "rubric": "44 m. The first drop is 16 m, then the three complete bounces add 2 × (8 + 4 + 2).",
+    "options": {
+      "f16a": "The ball travels 16 m down, then 8 m up and 8 m down, then 4 m up and 4 m down, then 2 m up and 2 m down. Total distance = 16 + 8 + 8 + 4 + 4 + 2 + 2 = **36 m**.",
+      "f16b": "To determine the total distance traveled by the ball at the instant it hits the ground for the fourth time, we need to consider both the distances it falls and the distances it rises after each bounce.\n\n1. **Initial Drop:**\n   The ball is dropped from a height of 16 meters.\n   \\[\n   \\text{Distance fallen} = 16 \\text{ meters}\n   \\]\n\n2. **First Bounce:**\n   The ball rises to half",
+      "f16c": "The ball travels 36 meters.  \nFirst drop: 16 m, then bounces up and down 8 m, 4 m, 2 m. Total: 16 + 2*(8+4+2) = 36 m."
+    }
+  },
+  {
+    "id": "f17",
+    "question": "Чем отличается лунное затмение от солнечного? Назови, какое тело между двумя другими в каждом случае.",
+    "rubric": "При лунном между Солнцем и Луной находится Земля. При солнечном между Солнцем и Землёй находится Луна.",
+    "options": {
+      "f17a": "Лунное затмение — когда Земля между Солнцем и Луной, а солнечное — когда Луна между Землёй и Солнцем. В первом случае Земля затмевает Луну, во втором — Солнце затмевает Луну.",
+      "f17b": "Лунное затмение происходит, когда Земля находится между Солнцем и Луной. Солнечное затмение — когда Луна между Солнцем и Землёй."
+    }
+  },
+  {
+    "id": "f18",
+    "question": "In the idealized geometry of an equinox, an observer stands at latitude 40° N with a level horizon. In which direction does the Sun rise, and how many hours of daylight are there?",
+    "rubric": "Due east and approximately 12 hours under ordinary midlatitude conditions.",
+    "options": {
+      "f18a": "On the equinox, the Sun rises exactly east. At 40° N latitude, daylight lasts 12 hours.  \n**Reason:** Equinox ensures equal day and night, and the Sun's path is symmetrical relative to the equator.",
+      "f18b": "At the equinox, the Sun rises exactly in the east. The number of daylight hours depends on latitude, but at 40° N, there are approximately 12 hours of daylight."
+    }
+  },
+  {
+    "id": "f19",
+    "question": "Из «стелить», «читать», «видеть» выбери глагол II спряжения. Дай и его форму 3-го лица мн. ч.",
+    "rubric": "Видеть — видят. «Стелить» и «читать» первого спряжения.",
+    "options": {
+      "f19a": "Глагол II спряжения — «видеть». Форма 3-го лица мн. ч. — «видят».",
+      "f19b": "Глагол II спряжения: **читать**. Форма 3-го лица мн. ч.: **читают**."
+    }
+  },
+  {
+    "id": "f20",
+    "question": "Change “Mina said, ‘I am ready now’” to indirect speech, using conventional tense backshift and changing “now” to the corresponding past-time expression.",
+    "rubric": "Mina said (that) she was ready then. Equivalent backshift and “at that time” also accepted.",
+    "options": {
+      "f20a": "Mina said she was ready then.  \nIndirect speech requires tense backshift and \"now\" becomes \"then\" to reflect past time.",
+      "f20b": "Mina said that she was ready then.  \n\"Then\" replaces \"now\" and \"was\" reflects the past tense backshift."
+    }
+  },
+  {
+    "id": "f21",
+    "question": "В каком порядке появились письменность, книгопечатание и фотография? Начни с самого раннего.",
+    "rubric": "Письменность, книгопечатание, фотография.",
+    "options": {
+      "f21a": "Письменность → книгопечатание → фотография. Письменность возникла первым, затем книгопечатание, и в конце — фотография.",
+      "f21b": "Письменность, затем книгопечатание, потом фотография. Письменность появилась раньше, затем книгопечатание в 15 веке, а фотография — в 19 веке."
+    }
+  },
+  {
+    "id": "f22",
+    "question": "Which ocean borders both the west coast of South America and the east coast of Australia? Name a country on the South American coast of that ocean.",
+    "rubric": "Pacific Ocean and Chile, Peru, Ecuador or Colombia.",
+    "options": {
+      "f22a": "The ocean is the South Pacific Ocean. A country on the South American coast is Chile. The South Pacific Ocean borders both the west coast of South America and the east coast of Australia.",
+      "f22b": "The Pacific Ocean borders both the west coast of South America and the east coast of Australia. A country on the South American coast of the Pacific Ocean is Peru."
+    }
+  },
+  {
+    "id": "f23",
+    "question": "Вода замёрзла в стакане без потерь. Как изменились масса и объём по сравнению с водой при 0 °C?",
+    "rubric": "Масса та же, объём увеличился, поскольку обычный лёд менее плотный.",
+    "options": {
+      "f23a": "Масса осталась прежней, объём увеличился. Вода при замерзании расширяется, поэтому объём увеличивается, но масса не изменяется.",
+      "f23b": "Масса не изменилась, объём увеличился. При замерзании вода расширяется, но масса остается постоянной."
+    }
+  },
+  {
+    "id": "f24",
+    "question": "Why does a bicycle in a lower gear require less force on the pedals to climb the same slope? What is the trade-off for the same forward speed?",
+    "rubric": "Lower gearing increases wheel torque for the same pedal force. The rider must pedal faster to maintain the same road speed.",
+    "options": {
+      "f24a": "A lower gear reduces the force needed on the pedals by increasing the distance the pedals travel per wheel rotation. The trade-off is that more pedal strokes are required to maintain the same forward speed.",
+      "f24b": "A lower gear reduces the force needed because it provides a mechanical advantage, making pedaling easier. The trade-off is that you must pedal faster to maintain the same speed."
+    }
+  },
+  {
+    "id": "f25",
+    "question": "В ящиках яблоки, груши и смесь. Все подписи неверны. Из какого вынуть фрукт, чтобы определить все три?",
+    "rubric": "С подписью «смесь». Там только один вид фруктов.",
+    "options": {
+      "f25a": "Взять фрукт из ящика с надписью \"смесь\". Если вытащили яблоко или грушу, то можно определить содержимое всех ящиков, так как подписи неверны.",
+      "f25b": "Нужно вынуть фрукт из ящика с смесью. Так как все подписи неверны, смесь не может быть смесью, значит, там только один вид фруктов. Это позволит определить содержимое всех ящиков."
+    }
+  },
+  {
+    "id": "f26",
+    "question": "A museum has rooms A, B, C, D. The only doors connect A to B, B to C, C to A, and C to D. Starting at A, can I walk through each door exactly once? Explain.",
+    "rubric": "No. C and D are the only odd-degree vertices, so the walk must start at one and end at the other. Equivalent reasoning accepted.",
+    "options": {
+      "f26a": "No. The graph has vertices A, B, C, D with edges AB, BC, CA, CD. Vertex C has degree 3, others have degree 1 or 2. A trail using each edge once requires all vertices to have even degree, except possibly two. Here, three vertices (A, B, C) have odd degrees, making an Euler trail impossible.",
+      "f26b": "No, you cannot walk through each door exactly once starting at A. This forms a graph with odd-degree vertices (A, B, C), making an Euler path impossible."
+    }
+  },
+  {
+    "id": "f27",
+    "question": "У Саши, Жени и Лены разные хобби: шахматы, танцы, бег. Саша не бегает. Женя танцует. Кто бегает и почему?",
+    "rubric": "Лена. Женя танцует, Саша исключён условием, остаётся Лена.",
+    "options": {
+      "f27a": "Лена бегает. Саша не бегает, Женя танцует, значит, бегает Лена.",
+      "f27b": "Лена бегает. Потому что Саша не бегает, а Женя танцует, значит, остается только Лена."
+    }
+  },
+  {
+    "id": "f28",
+    "question": "In a drawer some wooden puzzles are painted. Other puzzles may be metal. No painted puzzle is square. Must at least one puzzle in the drawer be non-square? Why?",
+    "rubric": "Yes. At least one painted wooden puzzle exists, and that puzzle cannot be square.",
+    "options": {
+      "f28a": "Yes, at least one puzzle must be non-square. Since no painted puzzle is square, and there are wooden puzzles painted, those wooden puzzles are non-square.",
+      "f28b": "Yes. Because all painted puzzles are non-square, and there are puzzles that are metal (which may or may not be square). Since some puzzles are metal, and no painted puzzle is square, at least one puzzle must be non-square."
+    }
+  },
+  {
+    "id": "f29",
+    "question": "Звонки звучат каждые 9 и 12 минут. В 10:06 они совпали. Во сколько в следующий раз оба прозвучат вместе?",
+    "rubric": "10:42. Первая положительная общая длительность составляет 36 минут.",
+    "options": {
+      "f29a": "Оба звонка прозвучат вместе в 10:30.  \n**Причина:** НОК(9, 12) = 36. 10:06 + 24 минуты = 10:30.",
+      "f29b": "Следующее совпадение будет в 10:27.  \nРешение: НОК(9, 12) = 36 минут. 10:06 + 36 минут = 10:42, но 10:06 + 36 минут = 10:42, но 10:06 + 36 минут = 10:42",
+      "f29c": "To determine when the two coins will next coincide, we need to find the least common multiple (LCM) of their intervals, which are 9 minutes and 12 minutes. The LCM of two numbers is the smallest number that is a multiple of both.\n\nFirst, we find the prime factorizations of 9 and 12:\n- The prime factorization of 9 is \\(3^2\\).\n- The prime factorization of 12 is \\("
+    }
+  },
+  {
+    "id": "f30",
+    "question": "A librarian can carry two books per trip. A, B and C are on a cart. A must leave strictly before B, and C must travel with B. Give a valid minimum-trip schedule and why it is minimal.",
+    "rubric": "Trip one A, trip two B and C. Three books exceed capacity two, or the strict precedence requires at least two trips.",
+    "options": {
+      "f30a": "One valid minimum-trip schedule is: Trip 1: A and B; Trip 2: C and B. This is minimal because A must leave before B, and C must travel with B, requiring at least two trips.",
+      "f30b": "A valid schedule is: Trip 1: A and C; Trip 2: B. This is minimal because A must leave before B, and C must travel with B. Carrying A and C first satisfies both constraints, then B alone in the second trip."
+    }
+  },
+  {
+    "id": "f31",
+    "question": "Курьер идёт 4 квартала на восток, 3 на север, 1 на запад и 5 на юг. Где он относительно старта? Укажи оба смещения.",
+    "rubric": "На 3 квартала восточнее и 2 южнее исходной точки.",
+    "options": {
+      "f31a": "Курьер находится на 3 квартала на восток и 2 квартала на север от точки старта.",
+      "f31b": "Курьер окончательно сдвинулся на 3 квартала на север и 0 кварталов на восток. Итоговое смещение: 3 север, 0 восток."
+    }
+  },
+  {
+    "id": "f32",
+    "question": "You have a 4-minute and a 7-minute hourglass, both empty on top. Flip both at time zero. Which glass should you flip at minute 4 to mark minute 8, and why?",
+    "rubric": "The 4-minute glass. Its second complete run ends at minute eight.",
+    "options": {
+      "f32a": "Flip the 4-minute hourglass. At minute 4, the 4-minute glass stops, and the 7-minute glass has 3 minutes left. Flipping the 4-minute glass starts it again, and when the 7-minute glass finishes at 7, the 4-minute glass will have 1 minute left. Flip it again to measure the remaining 1 minute, totaling 8 minutes.",
+      "f32b": "Flip the 7-minute hourglass at minute 4. When the 7-minute hourglass has 3 minutes left, it will mark minute 8."
+    }
+  }
+]
