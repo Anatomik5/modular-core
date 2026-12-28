@@ -1,0 +1,9 @@
+{
+  "benchmarks/guidance_report.py": "a2c81e936223c4450758d254e4b69b95ae581918fa14bb077ced7d063a26e690",
+  "benchmarks/study03/control.lock.json": "78878e7bde5b45a771e77f5743ad166e3f19ce48ab8ed5a47f12b8d15d0bc18a",
+  "modular_core/guided/__init__.py": "31e49125bf279eec8ba36a51b8222f4b495ed385b6948b753d7f44e1dc50e8a4",
+  "modular_core/guided/__main__.py": "e81ca5746dc0ae80c97d347bc9ecc07378226ecb37a7285abc903479aef43766",
+  "modular_core/guided/arguments.py": "598fba956af63689c7b7c468e14689bee7dc5c4dda0f2766f4497157c7bfa62e",
+  "modular_core/guided/router.py": "8f34956b0b780454fec66e1771a72857a8d06a63930be3034517e3c7f26549a9",
+  "modular_core/guided/verifier.py": "c3decda415cbc79b65ac68df5a5401f6f8bda06c6f729036e8b10fcc9049dc90"
+}
