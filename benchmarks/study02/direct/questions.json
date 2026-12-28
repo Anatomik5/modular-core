@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d01",
+    "group": "units",
+    "question": "Переведи 83 см в мм."
+  },
+  {
+    "id": "d02",
+    "group": "units",
+    "question": "Сколько граммов в 53 кг?"
+  },
+  {
+    "id": "d03",
+    "group": "units",
+    "question": "Convert 27 MiB to KiB."
+  },
+  {
+    "id": "d04",
+    "group": "units",
+    "question": "How many seconds are in 11 hours?"
+  },
+  {
+    "id": "d05",
+    "group": "percent",
+    "question": "Найди 32% от 625."
+  },
+  {
+    "id": "d06",
+    "group": "percent",
+    "question": "Уменьши 975 на 28%."
+  },
+  {
+    "id": "d07",
+    "group": "percent",
+    "question": "Increase 760 by 35%."
+  },
+  {
+    "id": "d08",
+    "group": "percent",
+    "question": "Percentage change from 560 to 686?"
+  },
+  {
+    "id": "d09",
+    "group": "clock",
+    "question": "Сколько минут между 08:24 и 14:11?"
+  },
+  {
+    "id": "d10",
+    "group": "clock",
+    "question": "Сколько часов и минут с 21:56 до 03:29 следующего дня?"
+  },
+  {
+    "id": "d11",
+    "group": "clock",
+    "question": "How many minutes from 10:39 to 15:12?"
+  },
+  {
+    "id": "d12",
+    "group": "clock",
+    "question": "How many hours and minutes between 20:32 and 02:51 overnight?"
+  }
+]

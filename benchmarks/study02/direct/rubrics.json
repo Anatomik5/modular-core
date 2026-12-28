@@ -1,0 +1,14 @@
+{
+  "d01": "Полный балл за 830 мм. Единицу можно опустить.",
+  "d02": "Полный балл за 53000 граммов. Единицу можно опустить.",
+  "d03": "Full credit for 27648 KiB. The unit may be implicit.",
+  "d04": "Full credit for 39600 seconds. The unit may be implicit.",
+  "d05": "Полный балл за 200 или точное эквивалентное число.",
+  "d06": "Полный балл за итоговое число 702.",
+  "d07": "Full credit for a final value of 1026.",
+  "d08": "Full credit for 22.5%, +22.5% or a stated increase of 22.5%.",
+  "d09": "Полный балл за 347 минут. Единицу можно опустить.",
+  "d10": "Полный балл за 5 часов 33 минуты, в том числе за запись 5:33.",
+  "d11": "Full credit for 273 minutes. The unit may be implicit.",
+  "d12": "Full credit for 6 hours 19 minutes, including 6:19 as a duration."
+}
