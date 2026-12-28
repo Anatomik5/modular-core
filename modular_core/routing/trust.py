@@ -9,6 +9,17 @@ from modular_core.routing.policy import EVEN, ODD, OPERATIONS, OUTSIDE, guard, w
 
 
 _SQUARES = words(r"squares|squared|квадратов|квадраты|квадрата\w*")
+_KEEP = re.compile(
+    r"\b(?:(?:counting|including|keeping|with|keep|include) (?:all )?"
+    r"(?:duplicates|repeats|repetitions)|с учетом (?:всех )?(?:повторов|дубликатов)|"
+    r"(?:учитывая|учти|включая|сохраняя|сохрани) (?:все )?(?:повторы|дубликаты))\b"
+)
+_SUM_CONTEXT = re.compile(
+    r"(?:[\s.,?!:]|\b(?:please|find|calculate|sum|total|add|up|of|the|all|from|in|and|"
+    r"(?:only )?(?:even|odd)|numbers|values|elements|entries|list|"
+    r"сложи|сумм[ауы]|просуммируй|найди|вычисли|чему|равна|все|всех|в|из|и|"
+    r"(?:только )?(?:не)?четны[ех]|числа|чисел|значения|значений|элементы|элементов|списк[ае])\b)+"
+)
 _DISTINCT = re.compile(
     r"\b(?:remove|discard|ignore|eliminate|drop|skip|without|removing|ignoring|excluding)"
     r" (?:all |the )?(?:duplicates?|repeats?|repetitions?)\b|"
@@ -61,6 +72,11 @@ def _list_review(q, text, item):
     values = json.loads(LIST.search(q)[0])
     clause = " ".join(LIST.sub(" ", text).split())
     distinct = bool(_DISTINCT.search(clause))
+    # Explicit inclusion preserves multiplicity. Allow only a plain or parity sum
+    # so stripping this phrase cannot hide a second, unsupported instruction.
+    clause, keep = _KEEP.subn(" ", clause)
+    if keep and (distinct or not _SUM_CONTEXT.fullmatch(clause)):
+        return _drop("unsupported_modifier")
     clause = _DISTINCT.sub(" ", clause)
     squares = bool(_SQUARES(clause))
     if squares:

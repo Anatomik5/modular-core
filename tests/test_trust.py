@@ -1,8 +1,10 @@
 """Offline acceptance, replacement and abstention independently of the test set."""
 
+import json
 from random import Random
 import unittest
 
+from modular_core import Pipeline
 from modular_core.core.exchange import Result
 from modular_core.routing.plans import accept, compose
 from modular_core.core.records import describe
@@ -14,6 +16,33 @@ def record(q, raw, role="lists"):
 
 
 class Trust(unittest.TestCase):
+    def test_explicit_repetitions(self):
+        app = Pipeline()
+        for q, expected in [
+            ("Сложи [12, 12, -3, -3, 8] с учётом повторов.", 26),
+            ("Sum [12, 12, -3, -3, 8] counting repeats.", 26),
+            ("Sum only odd values in [12, 12, -3, -3, 8] including duplicates.", -6),
+            ("Сложи только чётные числа [12, 12, -3, -3, 8], учитывая повторы.", 32),
+            ("Sum [12, 12, -3, -3, 8] without duplicates.", 17),
+            ("Сложи [12, 12, -3, -3, 8] без повторов.", 17),
+        ]:
+            with self.subTest(q=q):
+                records = app.inspect(q).packet.records
+                self.assertEqual([json.loads(r)["value"] for r in records], [str(expected)])
+
+    def test_mixed_repetitions_abstain(self):
+        app = Pipeline()
+        for q in (
+            "Sum [11, 11, 8] counting repeats but remove duplicates.",
+            "Сложи [11, 11, 8] с учётом повторов и без повторов.",
+            "Sum [11, 11, 8] counting repeats occurring exactly once.",
+            "Сложи числа [11, 11, 8], встречающиеся ровно один раз, учитывая повторы.",
+            "Sum [11, 11, 8] including duplicates after scaling.",
+            "Сложи [11, 11, 8] с учётом повторов после преобразования.",
+        ):
+            with self.subTest(q=q):
+                self.assertFalse(app.inspect(q).packet.records)
+
     def test_simple_lists(self):
         for prefix, op in [
             ("Сложи числа", "SUM"),
