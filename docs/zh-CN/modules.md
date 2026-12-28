@@ -1,0 +1,54 @@
+[Русский](../modules.md) · [English](../en/modules.md) · [Deutsch](../de/modules.md) · **简体中文**
+
+[概览](README.md)  ·  [开发计划](roadmap.md)  ·  [架构](architecture.md)  ·  **模块**  ·  [评测](benchmarks.md)  ·  [参与贡献](contributing.md)
+
+> [!NOTE]
+> 本页由 AI 辅助从俄语翻译，可能存在偏差。如有疑问，请以[俄文原版](../modules.md)为准。
+
+# 接入模块
+
+下例使用一个只匹配特定问题的查询函数。移除该函数后，模型会再次收到原始问题。整个过程无需修改核心。
+
+```python
+import json
+from modular_core import Pipeline, Result
+
+def stock(question):
+    if question == "K7 套件中有多少个紧固件？":
+        return Result("fact", "kit.fasteners", "12", "K7 / inventory")
+
+app = Pipeline(tools=False)
+app.hub.mount("stock", stock)
+query = "K7 套件中有多少个紧固件？"
+packet = app.inspect(query).packet
+assert json.loads(packet.records[0])["value"] == "12"
+app.hub.remove("stock")
+assert app.inspect(query).prompt == query
+```
+
+## 接口约定
+
+使用 `mount` 注册可信函数。函数接收字符串，返回 `Result`、符合[数据结构](../expert-result-v1.schema.json)的字典，或在没有可用数据时返回 `None`。来源名称由应用指定。函数与应用具有相同权限。
+
+| 字段 | 含义 |
+|---|---|
+| `kind` | `fact`、`calculation`、`observation` 或 `inference` |
+| `key` | 值的含义，例如 `image.mean`。相同的键会触发冲突检查。 |
+| `value` | 字符串，最多 100 个 UTF-8 字节 |
+| `basis` | 来源或方法，最多 200 个 UTF-8 字节 |
+| `confidence` | 0 到 1 之间的数值。未知时使用 `None`。 |
+| `vector` | 可选的 Python 附件，包含向量空间描述，不进入 JSON。 |
+
+名称和键必须以小写 ASCII 字母开头，后续可使用小写 ASCII 字母、数字、点、连字符和下划线。最长 31 个字符。默认的 `tools` 占用 12 个槽位中的一个。使用 `Pipeline(tools=False)` 可以腾出全部 12 个槽位。
+
+## 图像和触觉
+
+[传感器示例](../../examples/sensors.py)计算单通道 8 位像素的平均亮度。识别物体需要单独的模块。
+
+手指模拟每一步都会更新温度、负荷和适应程度。所有数值均无量纲。预设偏差成本函数为 `t² + 0.5 × load²`。强度等于接触力。不适程度和疼痛均为未知。这些信号不能用来判断主观体验或人体健康状况。状态变化后，请移除旧观测并接入新观测。
+
+## 更换推理后端
+
+向 `Pipeline(models=...)` 传入实现 `complete(alias, system, prompt, max_tokens=96)` 方法的对象。返回的字典包含字符串 `text` 和取值为 `eos` 或 `limit` 的 `stop` 字段。规划阶段只接受完整生成的结果。通过 `planner` 指定规划模型，通过 `answer(question, writer="...")` 切换回答模型。每个后端都需要单独验证离线运行、资源释放和使用上限。
+
+调用 `Packet.vectors([space])` 时，权重指纹、引擎指纹、维度和提取方法必须一致。默认的文本后端不读取向量。

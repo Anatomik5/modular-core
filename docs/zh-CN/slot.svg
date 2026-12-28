@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 378" role="img" aria-labelledby="title desc">
+<title id="title">模型如何共用内存</title>
+<desc id="desc">规划模型和回答模型依次使用同一个模型槽位。</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-size:17px;fill:#e8effa}.muted{fill:#adbed5;font-size:15px}.label{fill:#78ddca;font-size:14px;letter-spacing:2px;font-weight:bold}.strong{font-size:23px;font-weight:600}</style>
+<rect width="1024" height="378" rx="18" fill="#101c30"/>
+<text class="label" x="34" y="39">MODULAR CORE   /   内存</text>
+<text class="strong" x="34" y="77">两种角色，一个活跃的模型服务</text>
+<path d="M222 108H975l-9 -5m9 5-9 5" stroke="#5f7595" fill="none"/>
+<text class="muted" x="34" y="114">时间</text>
+<g stroke="#2d405a" stroke-dasharray="5 6"><path d="M222 123v184M445 123v184M670 123v184M978 123v184"/></g>
+<text x="34" y="157">编排器</text>
+<text x="34" y="217">模型槽位</text>
+<text x="34" y="277">数据总线</text>
+<rect x="222" y="130" width="217" height="42" rx="7" fill="#283d5d"/><text x="330.5" y="157" text-anchor="middle">选择运算</text>
+<rect x="445" y="130" width="219" height="42" rx="7" fill="#283d5d"/><text x="554.5" y="157" text-anchor="middle">校验</text>
+<rect x="670" y="130" width="308" height="42" rx="7" fill="#283d5d"/><text x="824" y="157" text-anchor="middle">生成回答</text>
+<rect x="222" y="190" width="217" height="42" rx="7" fill="#165d60"/><text x="330.5" y="217" text-anchor="middle">规划模型*</text>
+<rect x="445" y="190" width="219" height="42" rx="7" fill="#19283f"/><text x="554.5" y="217" text-anchor="middle">计划已就绪</text>
+<rect x="670" y="190" width="308" height="42" rx="7" fill="#304b93"/><text x="824" y="217" text-anchor="middle">回答模型</text>
+<rect x="222" y="250" width="217" height="42" rx="7" fill="#213851"/><text x="330.5" y="277" text-anchor="middle">问题</text>
+<rect x="445" y="250" width="533" height="42" rx="7" fill="#213851"/><text x="711.5" y="277" text-anchor="middle">问题和通过校验的记录</text>
+<text class="muted" x="34" y="335">* 如果可以直接调用函数，则无需加载规划模型。时间轴仅作示意。</text>
+<text class="muted" x="34" y="358">切换模型时，先关闭原服务，再启动下一个。操作系统的文件缓存单独计算。</text>
+</svg>
