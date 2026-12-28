@@ -33,6 +33,19 @@ python -m benchmarks.selection_report final report benchmarks/study05/final
 
 ---
 
+### Was die Protokolle belegen
+
+Die Auswertung umfasst 81 gespeicherte Antworten auf 32 Fragen einschließlich fünf zusätzlicher Diagnoseaufrufe. Identische Anfragen an dasselbe Modell nutzten dieselbe Antwort. Die rückblickende Auswahl der besten bewerteten Antwort von 8B, Coder oder Math ergibt 19/32. Im Betrieb kennt der Router die Bewertungen nicht.
+
+Die Variante ohne Zulassungstest würde in der protokollierten Reihenfolge 16 Modellwechsel benötigen. Die Gesamtzeit dieser Sitzung wurde nicht gemessen. Gespeichert sind RSS-Spitzenwerte und Stichprobenzahlen, die Zeitreihen fehlen. Die Grenze von 96 Tokens für Math, verschiedene Quantisierungen, 32 interne Fragen und manuelle Bewertungen begrenzen die Aussagekraft. Bei f32 kann man in Minute vier auch die Sieben-Minuten-Sanduhr umdrehen. Die Referenz nennt nur die Vier-Minuten-Sanduhr. Die ursprünglichen Bewertungen bleiben erhalten.
+
+Ersetzen Sie `f05` durch eine beliebige Kennung bis `f32`. Diese Befehle benötigen nur die Standardbibliothek und starten kein Modell.
+
+```sh
+python -m benchmarks.inspect05
+python -m benchmarks.inspect05 f05
+```
+
 # Versuch 04 · Helfen kleine Beratungsmodelle?
 
 [Protokoll](../../benchmarks/study04/protocol.md) · [Fragen](../../benchmarks/study04/questions.json) · [Referenzen](../../benchmarks/study04/rubrics.json) · [Bewertungen](../../benchmarks/study04/reviews.json) · [Übersicht](../../benchmarks/study04/summary.json) · [Modellwechsel](../../benchmarks/study04/interactive.json)

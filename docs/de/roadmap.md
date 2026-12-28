@@ -7,6 +7,8 @@
 
 # Fahrplan
 
+**Stand nach 0.4.0.** Die Arbeit am Routing zwischen Sprachmodellen ruht. Die folgenden Abschnitte dokumentieren bisherige Ergebnisse und frühere Hypothesen. Es gibt dafür keinen Zeitplan.
+
 Für welche Aufgaben kann ein kleines lokales Modell mit Spezialmodulen ein größeres Modell auf demselben Rechner ersetzen? Entscheidend sind **Qualität der fertigen Antwort**, gesamte Antwortzeit und maximaler Speicherbedarf.
 
 ## Umgesetzt und geprüft
@@ -29,9 +31,15 @@ Mit `--specialists` stehen Einheiten, Prozentrechnung und Zeitspannen zur Verfü
 
 **Versuch 04.** Zwei kleine Modelle lieferten Hinweise. Unzuverlässige Vorschläge zu erkennen bleibt eine offene Aufgabe. An neuen Fragen sollen ein unabhängiger Entwurf mit anschließender Prüfung und die direkte Übergabe des Hinweises verglichen werden. Dabei zählen auch Verschlechterungen und die Kosten des zweiten Durchlaufs.
 
-**Versuch 05.** Ein Modell pro Frage wird nach getrennter Eignungsprüfung ausgewählt. Als Nächstes verschiedene Antwortlängen bei gleichen Gesamtkosten auf neuen Zulassungsaufgaben vergleichen.
+**Versuch 05.** Ein Modell pro Frage wird nach getrennter Eignungsprüfung ausgewählt.
 
-## Geplante Arbeiten nach Priorität
+## Wann lohnt sich ein neuer Versuch?
+
+Zuerst soll ein neues Programmiermodell 100 neue Aufgaben mit ausführbaren Tests bearbeiten. Vorgeschlagen sind mindestens 10 Prozentpunkte Vorsprung gegenüber 8B bei einem gepaarten Test mit p < 0,05 und höchstens 5 % abgebrochene Antworten. Andernfalls endet der Versuch vor Änderungen am Kern.
+
+Bei Erfolg werden vier Varianten vorab festgelegt und an 400 anderen Fragen verglichen, davon die Hälfte außerhalb der Programmierung. Verglichen werden 8B allein, das Fachmodell allein, 8B mit Routing und 14B. Weiterarbeit setzt mindestens 5 Prozentpunkte Vorsprung gegenüber 8B bei gepaartem p < 0,05 und höchstens einen Punkt Verlust außerhalb der Programmierung voraus. Gegenüber 14B müssen mindestens dieselbe Trefferzahl, mindestens 15 % weniger Spitzenspeicher und höchstens dieselbe p95-Antwortzeit einschließlich Modellwechsel erreicht werden. Dies sind Vorschläge für einen künftigen Test.
+
+## Früherer Forschungsplan
 
 | Etappe | Aufgabe | Abnahmekriterium |
 |---|---|---|

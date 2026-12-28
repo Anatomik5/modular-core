@@ -33,6 +33,19 @@ python -m benchmarks.selection_report final report benchmarks/study05/final
 
 ---
 
+### 日志能验证什么
+
+复算涉及 32 道题的 81 条回答，其中包含 5 次额外的诊断调用。不同方案对同一模型发出相同请求时共用一次生成结果。事后按已知评分从 8B、Coder 或 Math 的现有回答中逐题选优，可得 19/32。真实运行时路由器无法预知评分。
+
+按记录的题目顺序，不做准入筛选时需要切换模型 16 次。该会话的端到端耗时未实测。日志只保留 RSS 峰值和采样次数，缺少完整时间序列。Math 的 96 个词元上限、不同的量化方式、仅 32 道内部题目及人工评分均限制了结论的适用范围。例如，f32 在第 4 分钟也可以翻转 7 分钟沙漏，而参考答案只列出了 4 分钟沙漏。原有评分保持不变。
+
+可将 `f05` 换成从 `f01` 到 `f32` 的任意编号。这些命令只用标准库，不会运行模型。
+
+```sh
+python -m benchmarks.inspect05
+python -m benchmarks.inspect05 f05
+```
+
 # 实验 04 · 小型神经网络提供的建议有帮助吗？
 
 [方案](../../benchmarks/study04/protocol.md) · [问题](../../benchmarks/study04/questions.json) · [参考答案](../../benchmarks/study04/rubrics.json) · [评分](../../benchmarks/study04/reviews.json) · [汇总](../../benchmarks/study04/summary.json) · [模型切换](../../benchmarks/study04/interactive.json)

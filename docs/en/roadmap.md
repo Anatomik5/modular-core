@@ -4,6 +4,8 @@
 
 # Roadmap
 
+**Status after 0.4.0.** Work on routing between language models is on hold. The notes below preserve completed work and earlier hypotheses. There is no release schedule for these research directions.
+
 Which tasks can a small local model with specialists handle in place of a larger model on the same computer? The primary measures are **final answer quality**, end-to-end latency and peak memory.
 
 ## Implemented and checked
@@ -26,9 +28,15 @@ Use `--specialists` for conversions, percentages and clock intervals. In [trial 
 
 **Trial 04.** Two small neural advisors were tested. Rejecting unreliable hypotheses remains an open problem. On a fresh set compare independent drafting followed by checking with direct exposure to advice. Count spoiled answers and include the full cost of another pass.
 
-**Trial 05.** A single writer is selected with eligibility measured on separate tasks. Next, compare different answer budgets on a new qualification set with matched total costs.
+**Trial 05.** A single writer is selected with eligibility measured on separate tasks.
 
-## Planned work in priority order
+## When to reopen the experiment
+
+First test one new coding specialist on 100 fresh tasks with executable checks. The proposed threshold is a gain of at least 10 percentage points over 8B with paired p < 0.05 and no more than 5% truncated replies. Stop before changing the core if the candidate fails.
+
+If it passes, freeze four configurations for 400 different questions, half outside coding. Compare 8B alone, the specialist alone, routed 8B and 14B. Continue only with a gain of at least 5 points over 8B at paired p < 0.05, a loss of at most one point outside coding, a score at least as high as 14B, at least 15% less peak RAM than 14B and no higher end-to-end p95 latency including switches. These are proposed criteria for a future test.
+
+## Earlier research plan
 
 | Stage | Work | Acceptance criteria |
 |---|---|---|

@@ -30,6 +30,19 @@ python -m benchmarks.selection_report final report benchmarks/study05/final
 
 ---
 
+### What the logs can establish
+
+The recount uses 81 recorded answers to 32 questions, including five extra diagnostic calls. Identical requests to one model shared a generation across configurations. Picking the highest graded available reply from 8B, Coder or Math yields 19/32 in hindsight. A deployed router does not know the grades.
+
+The unscreened route would require 16 model changes in the recorded question order. End-to-end latency for that session was never measured. The logs retain peak RSS and sample counts without the full time series. The 96-token limit for Math, different quantization, 32 internal questions and manual grading constrain the conclusions. For example, on f32 flipping the seven-minute glass at minute four also works. The rubric lists only the four-minute glass. Original grades are unchanged.
+
+Replace `f05` with any ID through `f32` to inspect a single case. These commands use the standard library and do not run a model.
+
+```sh
+python -m benchmarks.inspect05
+python -m benchmarks.inspect05 f05
+```
+
 # Trial 04 · Do small neural advisors help?
 
 [Protocol](../../benchmarks/study04/protocol.md) · [Questions](../../benchmarks/study04/questions.json) · [References](../../benchmarks/study04/rubrics.json) · [Reviews](../../benchmarks/study04/reviews.json) · [Summary](../../benchmarks/study04/summary.json) · [Switching](../../benchmarks/study04/interactive.json)
