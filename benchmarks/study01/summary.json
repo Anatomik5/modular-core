@@ -1,0 +1,192 @@
+{
+  "arms": {
+    "four_plain": {
+      "full": 3,
+      "groups": {
+        "boundary": 1,
+        "calc": 0,
+        "dual": 0,
+        "general": 2
+      },
+      "changed": 0,
+      "truncated": 1,
+      "median_ms": 7945.31,
+      "p95_ms": 14305.73,
+      "cold_ms": 5611.08,
+      "peak_tree_mib": 2748.9,
+      "peak_server_mib": 2691.7
+    },
+    "four_plus": {
+      "full": 10,
+      "groups": {
+        "boundary": 0,
+        "calc": 5,
+        "dual": 3,
+        "general": 2
+      },
+      "changed": 13,
+      "truncated": 1,
+      "median_ms": 9607.02,
+      "p95_ms": 14911.51,
+      "cold_ms": 5488.38,
+      "peak_tree_mib": 2748.9,
+      "peak_server_mib": 2691.7
+    },
+    "eight_plain": {
+      "full": 9,
+      "groups": {
+        "boundary": 4,
+        "calc": 2,
+        "dual": 1,
+        "general": 2
+      },
+      "changed": 0,
+      "truncated": 1,
+      "median_ms": 20936.13,
+      "p95_ms": 37781.14,
+      "cold_ms": 9958.16,
+      "peak_tree_mib": 4656.8,
+      "peak_server_mib": 4599.4
+    },
+    "eight_plus": {
+      "full": 17,
+      "groups": {
+        "boundary": 3,
+        "calc": 6,
+        "dual": 6,
+        "general": 2
+      },
+      "changed": 13,
+      "truncated": 0,
+      "median_ms": 24180.26,
+      "p95_ms": 39840.83,
+      "cold_ms": 13056.44,
+      "peak_tree_mib": 4656.8,
+      "peak_server_mib": 4599.4
+    }
+  },
+  "pairs": {
+    "four_plus vs eight_plain": {
+      "wins": [
+        "q02",
+        "q03",
+        "q04",
+        "q15",
+        "q21",
+        "q23",
+        "q24"
+      ],
+      "losses": [
+        "q07",
+        "q08",
+        "q09",
+        "q11",
+        "q18",
+        "q22"
+      ],
+      "ties": 11,
+      "p": 1.0
+    },
+    "four_plus vs four_plain": {
+      "wins": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q06",
+        "q21",
+        "q23",
+        "q24"
+      ],
+      "losses": [
+        "q09"
+      ],
+      "ties": 15,
+      "p": 0.0390625
+    },
+    "eight_plus vs eight_plain": {
+      "wins": [
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q19",
+        "q20",
+        "q21",
+        "q23",
+        "q24"
+      ],
+      "losses": [
+        "q09"
+      ],
+      "ties": 14,
+      "p": 0.021484375
+    },
+    "four_plain vs eight_plain": {
+      "wins": [
+        "q15"
+      ],
+      "losses": [
+        "q01",
+        "q06",
+        "q07",
+        "q08",
+        "q11",
+        "q18",
+        "q22"
+      ],
+      "ties": 16,
+      "p": 0.0703125
+    },
+    "four_plus vs eight_plus": {
+      "wins": [
+        "q15"
+      ],
+      "losses": [
+        "q05",
+        "q07",
+        "q08",
+        "q11",
+        "q18",
+        "q19",
+        "q20",
+        "q22"
+      ],
+      "ties": 15,
+      "p": 0.0390625
+    },
+    "four_plain vs eight_plus": {
+      "wins": [
+        "q09",
+        "q15"
+      ],
+      "losses": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q11",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22",
+        "q23",
+        "q24"
+      ],
+      "ties": 6,
+      "p": 0.001312255859375
+    }
+  },
+  "gates": {
+    "total": true,
+    "general": true,
+    "memory": true,
+    "latency": true
+  },
+  "replicate": true
+}

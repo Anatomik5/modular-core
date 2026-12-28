@@ -33,12 +33,14 @@ Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. D
 - **Nachvollziehbare Eingaben.** Der Datenbus meldet Fehler und Konflikte. Sie sehen, welche Daten das Antwortmodell erhält, und können SQLite als dauerhaften Speicher einbinden.
 - **Lokale Ausführung.** Der Windows-Adapter hält pro Python-Interpreter einen Server aktiv. [GGUF-Modell starten](architecture.md).
 
-## Bisherige Ergebnisse
+## Wie wirken sich die Module aus?
 
-Bei 32 kurzen Aufgaben im Prototyp V40 lieferte Qwen3.5 4B **allein 19 und mit Modulen 26 vollständig richtige Antworten**. Qwen3 8B erreichte allein 19. Alle sieben zusätzlichen Treffer entfielen auf Rechenaufgaben. Bei den zwölf allgemeinen Fragen blieben die Modelleingaben unverändert.
+Bei 24 neuen Aufgaben stieg die Zahl vollständig richtiger Antworten **bei 4B von 3 auf 10** und **bei 8B von 9 auf 17**. Das Pluszeichen kennzeichnet den Einsatz von Modulen.
 
-Diese Messung stammt aus dem Vorgängerprojekt. Die Qualität im freien Dialog und die Vergleichbarkeit mit Modellen mit 70 bis 200 Milliarden Parametern sind für das aktuelle Paket noch offen. [Diagramm und Versuchsaufbau](benchmarks.md).
+![Vier Konfigurationen im Vergleich](trial01.svg)
+
+Die mediane Antwortzeit von 4B mit Modulen lag 54 % unter der von 8B allein. Der beobachtete Spitzenspeicherbedarf der 4B-Durchläufe war 41 % geringer. Eine richtige Antwort mehr belegt keine Überlegenheit. [Aufgaben, Bewertung und Grenzen](benchmarks.md).
 
 ## Nächste Schritte
 
-Zuerst vergleichen wir vier Konfigurationen mit neuen Aufgaben und messen die gesamte Antwortzeit sowie den Speicherbedarf. Danach prüfen wir die Vorauswahl der Module und den Erhalt gespeicherter Daten beim Modellwechsel. [Fahrplan und Prüfkriterien](roadmap.md).
+Bei der inklusiven Zählung von Tagen führte das Kalendermodul beide Modelle in die Irre. Als Nächstes prüfen wir vor dem Aufruf, ob ein Werkzeug zur Aufgabe passt, und wiederholen den Vergleich mit neuen Fällen. [Fahrplan](roadmap.md).

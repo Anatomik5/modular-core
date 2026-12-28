@@ -25,7 +25,7 @@ Für welche Aufgaben kann ein kleines lokales Modell mit Spezialmodulen ein grö
 
 | Etappe | Aufgabe | Abnahmekriterium |
 |---|---|---|
-| 01 · Ausgangsmessung | 4B und 8B jeweils mit und ohne Module an neuen Fragen vergleichen. Freie Antworten, Fragen ohne passendes Werkzeug und Aufgaben mit zwei Quellen aufnehmen. | Für alle vier Varianten liegen paarweise Gewinne und Verluste, Median und 95. Perzentil der gesamten Antwortzeit, Kaltstart und maximaler RAM-Bedarf einschließlich Gewichten vor. |
+| 01 · Erledigt | [Vier Konfigurationen bei 24 Aufgaben](benchmarks.md). | 96 Antworten bewertet. Die Kriterien für eine größere Wiederholung sind erfüllt. Kein Gewinn bei allgemeinen Fragen. |
 | 02 · Vorauswahl | Fähigkeiten und Kosten je Modul beschreiben. Die Vorauswahl mit dem Aufruf aller registrierten Funktionen vergleichen. | Weniger unnötige Aufrufe. Auf zurückgehaltenen Daten werden keine zusätzlichen benötigten Quellen übersehen und der Anteil vollständig richtiger Antworten bleibt mindestens gleich. |
 | 03 · Einfluss der Daten | Bei unveränderter Frage jeweils eine Beobachtung ändern. Richtige, fehlende und widersprüchliche Einträge vergleichen. | Sachgerechte Änderungen, Fehler durch falsche Einträge und Rückschritte bei allgemeinen Fragen sind getrennt ausgewiesen. |
 | 04 · Übertragbarer Speicher | Quelle, Ablaufdatum und Version speichern. Modell wechseln, Anwendung neu starten und einzelne Rechte entziehen. | Das neue Modell erhält aktuelle, freigegebene Fakten. Abgelaufene, gesperrte und fremde Einträge gelangen nicht in den Kontext. |

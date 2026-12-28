@@ -22,7 +22,7 @@ Which tasks can a small local model with specialists handle in place of a larger
 
 | Stage | Work | Acceptance criteria |
 |---|---|---|
-| 01 · Baseline | Compare 4B and 8B, each alone and with modules, on fresh prompts. Include open responses, requests with no relevant tool and tasks requiring two sources. | Report paired wins and losses, median and 95th percentile end-to-end latency, cold start and peak RAM including weights for all four configurations. |
+| 01 · Complete | [Four configurations on 24 tasks](benchmarks.md). | 96 replies graded. The screen supports a larger replication. No gain on general tasks. |
 | 02 · Select before calling | Describe each module’s capabilities and cost. Compare preselection with calling all registered functions. | Fewer unnecessary calls, no increase in missed sources and no drop in full-credit answers on held-out requests. |
 | 03 · Test reliance on evidence | Change one observation at a time while keeping the question fixed. Compare valid, missing and contradictory records. | Report correct changes in answers, errors induced by false records and regressions on general questions separately. |
 | 04 · Portable memory | Track source, expiry and revision. Change the writer, restart the host and revoke access to a subset of records. | The next model receives current, permitted facts. Expired, revoked and out-of-scope records stay out of context. |

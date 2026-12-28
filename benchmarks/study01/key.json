@@ -1,0 +1,146 @@
+{
+  "q03": {
+    "four_plus": "q03a",
+    "eight_plain": "q03b",
+    "four_plain": "q03c",
+    "eight_plus": "q03d"
+  },
+  "q01": {
+    "four_plain": "q01a",
+    "four_plus": "q01b",
+    "eight_plain": "q01c",
+    "eight_plus": "q01d"
+  },
+  "q04": {
+    "four_plain": "q04a",
+    "four_plus": "q04b",
+    "eight_plus": "q04c",
+    "eight_plain": "q04d"
+  },
+  "q21": {
+    "eight_plus": "q21a",
+    "eight_plain": "q21b",
+    "four_plus": "q21c",
+    "four_plain": "q21d"
+  },
+  "q05": {
+    "eight_plus": "q05a",
+    "eight_plain": "q05b",
+    "four_plain": "q05c",
+    "four_plus": "q05d"
+  },
+  "q13": {
+    "four_plain": "q13a",
+    "four_plus": "q13a",
+    "eight_plain": "q13b",
+    "eight_plus": "q13b"
+  },
+  "q18": {
+    "four_plain": "q18a",
+    "four_plus": "q18a",
+    "eight_plain": "q18b",
+    "eight_plus": "q18b"
+  },
+  "q23": {
+    "eight_plain": "q23a",
+    "four_plus": "q23b",
+    "eight_plus": "q23c",
+    "four_plain": "q23d"
+  },
+  "q12": {
+    "eight_plain": "q12a",
+    "eight_plus": "q12a",
+    "four_plain": "q12b",
+    "four_plus": "q12b"
+  },
+  "q08": {
+    "eight_plain": "q08a",
+    "eight_plus": "q08a",
+    "four_plain": "q08b",
+    "four_plus": "q08b"
+  },
+  "q24": {
+    "four_plain": "q24a",
+    "eight_plain": "q24b",
+    "four_plus": "q24c",
+    "eight_plus": "q24d"
+  },
+  "q09": {
+    "eight_plain": "q09a",
+    "four_plain": "q09b",
+    "four_plus": "q09c",
+    "eight_plus": "q09d"
+  },
+  "q20": {
+    "eight_plain": "q20a",
+    "four_plus": "q20b",
+    "four_plain": "q20c",
+    "eight_plus": "q20d"
+  },
+  "q19": {
+    "eight_plus": "q19a",
+    "four_plain": "q19b",
+    "four_plus": "q19c",
+    "eight_plain": "q19d"
+  },
+  "q16": {
+    "four_plain": "q16a",
+    "four_plus": "q16a",
+    "eight_plain": "q16b",
+    "eight_plus": "q16b"
+  },
+  "q14": {
+    "eight_plain": "q14a",
+    "eight_plus": "q14a",
+    "four_plain": "q14b",
+    "four_plus": "q14b"
+  },
+  "q22": {
+    "eight_plus": "q22a",
+    "four_plus": "q22b",
+    "four_plain": "q22c",
+    "eight_plain": "q22d"
+  },
+  "q15": {
+    "four_plain": "q15a",
+    "four_plus": "q15a",
+    "eight_plain": "q15b",
+    "eight_plus": "q15b"
+  },
+  "q02": {
+    "eight_plain": "q02a",
+    "eight_plus": "q02b",
+    "four_plus": "q02c",
+    "four_plain": "q02d"
+  },
+  "q11": {
+    "four_plain": "q11a",
+    "four_plus": "q11a",
+    "eight_plain": "q11b",
+    "eight_plus": "q11b"
+  },
+  "q17": {
+    "eight_plain": "q17a",
+    "eight_plus": "q17a",
+    "four_plain": "q17b",
+    "four_plus": "q17b"
+  },
+  "q06": {
+    "eight_plus": "q06a",
+    "eight_plain": "q06b",
+    "four_plus": "q06c",
+    "four_plain": "q06d"
+  },
+  "q07": {
+    "four_plain": "q07a",
+    "four_plus": "q07a",
+    "eight_plain": "q07b",
+    "eight_plus": "q07b"
+  },
+  "q10": {
+    "four_plain": "q10a",
+    "four_plus": "q10a",
+    "eight_plain": "q10b",
+    "eight_plus": "q10b"
+  }
+}

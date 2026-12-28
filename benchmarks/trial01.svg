@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="340" viewBox="0 0 1024 340" role="img" aria-labelledby="title">
+<title id="title">Испытание 01   /   24 запроса на русском и английском · Полные ответы из 24 · Медиана, секунды</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#f2f7ff;font-size:18px}.h{font-weight:600}.n{fill:#bfd0e4;font-size:16px}.accent{fill:#6be3c9;font-weight:600}</style>
+<rect width="1024" height="340" rx="18" fill="#101c30"/>
+<text class="accent" x="32" y="39">Испытание 01   /   24 запроса на русском и английском</text>
+<text class="h" x="166" y="84">Полные ответы из 24</text><text class="h" x="583" y="84">Медиана, секунды</text>
+<g transform="translate(0 106)">
+<text x="32" y="19" class="h">4B</text>
+<rect x="166" width="300" height="24" rx="5" fill="#233751"/><rect x="166" width="37.5" height="24" rx="5" fill="#89aff9"/><text x="483" y="19">3</text>
+<rect x="583" width="300" height="24" rx="5" fill="#233751"/><rect x="583" width="79.5" height="24" rx="5" fill="#89aff9"/><text x="900" y="19">7,95</text>
+</g>
+<g transform="translate(0 152)">
+<text x="32" y="19" class="h">4B +</text>
+<rect x="166" width="300" height="24" rx="5" fill="#233751"/><rect x="166" width="125" height="24" rx="5" fill="#63e3c8"/><text x="483" y="19">10</text>
+<rect x="583" width="300" height="24" rx="5" fill="#233751"/><rect x="583" width="96.1" height="24" rx="5" fill="#63e3c8"/><text x="900" y="19">9,61</text>
+</g>
+<g transform="translate(0 198)">
+<text x="32" y="19" class="h">8B</text>
+<rect x="166" width="300" height="24" rx="5" fill="#233751"/><rect x="166" width="112.5" height="24" rx="5" fill="#89aff9"/><text x="483" y="19">9</text>
+<rect x="583" width="300" height="24" rx="5" fill="#233751"/><rect x="583" width="209.4" height="24" rx="5" fill="#89aff9"/><text x="900" y="19">20,94</text>
+</g>
+<g transform="translate(0 244)">
+<text x="32" y="19" class="h">8B +</text>
+<rect x="166" width="300" height="24" rx="5" fill="#233751"/><rect x="166" width="212.5" height="24" rx="5" fill="#63e3c8"/><text x="483" y="19">17</text>
+<rect x="583" width="300" height="24" rx="5" fill="#233751"/><rect x="583" width="241.8" height="24" rx="5" fill="#63e3c8"/><text x="900" y="19">24,18</text>
+</g>
+<text x="32" y="310" class="n">Слева больше — лучше. Справа меньше — быстрее. Холодный запуск измерен отдельно.</text></svg>

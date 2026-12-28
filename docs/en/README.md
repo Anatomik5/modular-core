@@ -30,12 +30,14 @@ The built-in rules cover short English and Russian requests. The four documentat
 - **Traceable inputs.** Inspect which records reached the writer, which failed and which conflicted. Add SQLite storage when you need persistence.
 - **Local inference.** The Windows adapter keeps one server active per Python interpreter. [Run a GGUF model](architecture.md).
 
-## Why test this approach?
+## What changed with modules?
 
-On 32 short tasks in the V40 prototype, Qwen3.5 4B produced **19 fully correct answers alone and 26 with modules**. Standalone Qwen3 8B scored 19. All seven additional successes came from numerical tasks. The writer received identical inputs on the 12 general questions.
+On 24 fresh tasks, fully correct answers rose **from 3 to 10 for 4B** and **from 9 to 17 for 8B**. A plus sign marks the modular configurations.
 
-This is a historical result. Open-ended conversation quality and parity with 70–200B models remain untested for the current package. [See the chart and study design](benchmarks.md).
+![Four configurations compared](trial01.svg)
+
+Median latency for 4B with modules was 54% lower than for standalone 8B. The observed peak memory of the 4B sessions was 41% lower. A one-answer lead does not establish superiority. [Tasks, scores and limitations](benchmarks.md).
 
 ## What comes next
 
-First, compare four configurations on fresh tasks and measure end-to-end latency and memory. Then test module selection before execution and memory continuity when swapping models. [Roadmap and acceptance criteria](roadmap.md).
+A calendar result misled both writers on an inclusive date range. The next step is to check applicability before calling a tool and repeat the comparison on fresh cases. [Roadmap](roadmap.md).
