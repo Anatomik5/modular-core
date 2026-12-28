@@ -1,0 +1,460 @@
+[
+  {
+    "id": "n01",
+    "question": "Ира выше Жени. Женя выше Тани. Оля ниже Иры, но выше Жени. Кто второй по росту, если первым идёт самый высокий?",
+    "rubric": "Оля. Порядок от высокой к низкой — Ира, Оля, Женя, Таня.",
+    "options": {
+      "n01a": "Женя. Ира выше всех, а Оля ниже Жени, значит Женя второй.",
+      "n01b": "Оля.  \nИра — самая высокая. Оля выше Жени, но ниже Иры, значит, она вторая."
+    }
+  },
+  {
+    "id": "n02",
+    "question": "A coin is in one of boxes A, B and C. Just one claim is true among “in A”, “not in A” and “not in B”. Which box holds it? Explain.",
+    "rubric": "B. Exactly one of the first two is always true, so the third must be false. Equivalent case analysis accepted.",
+    "options": {
+      "n02a": "The coin is in box B. If it were in A, both \"in A\" and \"not in A\" would be true, violating the rule that only one claim is true.",
+      "n02b": "The coin is in box C. If the coin were in A, \"in A\" and \"not in B\" would both be true, violating the one-true-claim rule. If it were in B, \"not in A\" and \"not in B\" would both be true. Only if it's in C does exactly one claim (\"not in A\" and \"not in B\" are false, \"in A\" is false) hold."
+    }
+  },
+  {
+    "id": "n03",
+    "question": "Кто-то из 8 певцов танцует. Все певцы в зале. Следует ли, что в зале есть танцор? Почему?",
+    "rubric": "Да. Танцующий певец входит во множество певцов в зале.",
+    "options": {
+      "n03a": "Да, следует. Если кто-то из 8 певцов танцует, то этот певец является танцором. Поскольку все певцы в зале, то танцор также в зале.",
+      "n03b": "Да, следует. Если кто-то из певцов танцует, а все певцы в зале, то этот танцор находится в зале.",
+      "n03c": "Да, следует. Если кто-то из 8 певцов танцует, то этот танцор одновременно является певцом, находящимся в зале."
+    }
+  },
+  {
+    "id": "n04",
+    "question": "Each card has a letter on one face and a digit on the other. To test “every vowel has an even digit”, which of A, G, 2, 7 must I flip at minimum? Why?",
+    "rubric": "A and 7 only. Both could hide a vowel paired with an odd digit. The rule does not require the converse.",
+    "options": {
+      "n04a": "Flip A and 7. A checks if the vowel has an even digit; 7 checks if an odd digit has a vowel.",
+      "n04b": "You must flip A, 2, and 7. Flip A to check if its digit is even. Flip 2 and 7 to check if their letters are vowels. This tests the rule comprehensively.",
+      "n04c": "Flip A and 7. A checks if a vowel has an even digit; 7 checks if a non-even digit has a vowel."
+    }
+  },
+  {
+    "id": "n05",
+    "question": "В очереди Вера шестая с начала и девятая с конца. Сколько человек стоят строго после Веры?",
+    "rubric": "8. Девятое место с конца включает саму Веру.",
+    "options": {
+      "n05a": "В очереди Вера шестая с начала, значит, перед ней 5 человек. Она девятая с конца, значит, после нее 3 человека. Ответ: 3 человека.",
+      "n05b": "После Веры стоят 3 человека. В очереди 12 человек (6 + 9 - 1)."
+    }
+  },
+  {
+    "id": "n06",
+    "question": "On an island everyone either always lies or always tells the truth. Jo says “We both always lie” about Jo and Lee. Which type is each?",
+    "rubric": "Jo lies and Lee tells the truth. A truth-teller could not assert both lie, so Jo lies and the claim is false.",
+    "options": {
+      "n06a": "Jo is a liar, Lee is truthful. If Jo lied, then \"we both always lie\" is false, meaning at least one tells the truth (Lee). If Jo told the truth, both would lie, contradicting Jo's truthful statement.",
+      "n06b": "Jo lies; Lee tells the truth. If Jo lied, her statement is false, meaning at least one of them tells the truth.",
+      "n06c": "Lee always lies; Jo always tells the truth. If Lee lied, Jo's statement is false, meaning Jo tells the truth."
+    }
+  },
+  {
+    "id": "n07",
+    "question": "У каждого кота есть миска. Мисок три. Может ли быть четыре кота, если миски разрешено делить? Объясни.",
+    "rubric": "Да. Например, два кота используют одну миску, а остальные по одной. Эквивалентное объяснение принимается.",
+    "options": {
+      "n07a": "Нет. Если три миски, даже при делении, максимальное количество котов — три. Каждый кот должен иметь хотя бы одну миску. Четыре кота потребуют четыре миски.",
+      "n07b": "Нет, нельзя. Разделение мисок нарушает условие «у каждого кота есть миска».",
+      "n07c": "Да, может. Если миски делят, то три миски дают шесть «половинных» мисок, что позволяет разместить до шести котов, а не четыре."
+    }
+  },
+  {
+    "id": "n08",
+    "question": "A film, a play and a recital run on three successive evenings, one event per night. The play is after the film. The recital is neither first nor last. Give the order.",
+    "rubric": "Film, recital, play. The recital is in the middle and the play follows the film.",
+    "options": {
+      "n08a": "Film, recital, play. The recital is second (not first/last), and the play follows the film.",
+      "n08b": "Order: Film, Recital, Play. The play is after the film, and the recital is neither first nor last.",
+      "n08c": "Film first, then play, then recital. The play is after the film, and the recital is second.  \nFilm → Play → Recital."
+    }
+  },
+  {
+    "id": "n09",
+    "question": "В Python 3 выполняются a = [2, 5]; b = a; b += [9]; print(a). Что напечатает программа и почему?",
+    "rubric": "[2, 5, 9]. a и b указывают на один список, += изменяет его на месте. Нужны результат и причина.",
+    "options": {
+      "n09a": "Программа выведет `[2, 5]`. Потому что `b += [9]` добавляет элемент в список `b`, но так как `b` ссылается на тот же объект, что и `a`, изменение `b` влияет на `a`.",
+      "n09b": "[2, 5, 9]. Переменная b ссылается на тот же список, что и a, поэтому изменение через b += [9] модифицирует оригинальный список."
+    }
+  },
+  {
+    "id": "n10",
+    "question": "What does Python 3 print for print(sorted([\"bee\",\"ox\",\"ant\",\"go\"], key=len))?",
+    "rubric": "[\"ox\", \"go\", \"bee\", \"ant\"]. Sorting by length is stable for equal keys. Either quote style or an unambiguous ordered sequence is acceptable.",
+    "options": {
+      "n10a": "Python 3 prints `['ant', 'bee', 'go', 'ox']` because sorting by length orders words from shortest to longest.",
+      "n10b": "Python 3 prints ['ant', 'go', 'bee', 'ox']. The list is sorted by length, with ties broken by alphabetical order.",
+      "n10c": "['ant', 'bee', 'go', 'ox'] because sorting by length orders words from shortest to longest."
+    }
+  },
+  {
+    "id": "n11",
+    "question": "Что получится в Python 3 при вычислении [x*x for x in (5, 4, 3, 2) if x % 2]?",
+    "rubric": "[25, 9]. Остаток от деления на 2 ненулевой у 5 и 3, их квадраты идут в исходном порядке.",
+    "options": {
+      "n11a": "Результат: `[25, 16, 9, 4]`.\nПризнак истины `x % 2` для нечётных чисел — `1` (истина), для чётных — `0` (ложь).",
+      "n11b": "Результат: [25, 16].  \nПояснение: В списке только чётные числа (5, 4, 3, 2) — 5 и 4. Их квадраты: 25 и 16."
+    }
+  },
+  {
+    "id": "n12",
+    "question": "Table T has four rows. Column x contains 3, NULL, 3, 9. What single row does SELECT COUNT(*), COUNT(x), COUNT(DISTINCT x) FROM T return in SQL?",
+    "rubric": "(4, 3, 2), in this order. COUNT(x) skips NULL and DISTINCT also collapses duplicate 3.",
+    "options": {
+      "n12a": "4, 2, 2. COUNT(*) counts rows (4). COUNT(x) counts non-NULL values (3,3,9). COUNT(DISTINCT x) counts unique non-NULL values (3,9).",
+      "n12b": "4, 2, 2. COUNT(*) counts all rows (4); COUNT(x) counts non-NULL values (2); COUNT(DISTINCT x) counts unique values (2).",
+      "n12c": "The query returns (4, 3, 2).  \nCOUNT(*) counts all rows (4), COUNT(x) excludes NULLs (3), and COUNT(DISTINCT x) counts unique non-NULL values (3 and 9)."
+    }
+  },
+  {
+    "id": "n13",
+    "question": "Есть строка s = \"барракуда\". Как получить в Python 3 первую позицию буквы «р» с нуля? Дай выражение и результат.",
+    "rubric": "s.index(\"р\") или s.find(\"р\"), результат 2. Допустимо иное корректное выражение, вычисляющее индекс. Буква кириллическая.",
+    "options": {
+      "n13a": "s = \"барракуда\"  \nпозиция = s.find('р')  \nрезультат: 2  \nОбоснование: `find` возвращает индекс первого вхождения символа, начиная с 0.",
+      "n13b": "`\"барракуда\".find(\"р\")` — результат: 1. Метод `find` возвращает индекс первого вхождения.",
+      "n13c": "Выражение: `s.index('р')`. Результат: 2.\nМетод `index` возвращает индекс первого вхождения, а `count` — количество."
+    }
+  },
+  {
+    "id": "n14",
+    "question": "In JavaScript, let a = [1, 2]; let b = a.map(x => x * 3); b.pop(); What are a and b now?",
+    "rubric": "a = [1, 2] and b = [3]. map makes another array and pop removes its last element.",
+    "options": {
+      "n14a": "a is [1, 2], b is [6].  \nmap creates a new array, pop modifies b, leaving a unchanged.",
+      "n14b": "a is [1, 2]; b is [3]. map creates a new array; pop removes the last element of b."
+    }
+  },
+  {
+    "id": "n15",
+    "question": "Что выведет Python 3 после d = {\"x\": 4}; print(d.get(\"y\", 7), len(d))? Объясни.",
+    "rubric": "7 и 1 в указанном порядке. get возвращает запасное значение без добавления отсутствующего ключа.",
+    "options": {
+      "n15a": "Выведет `7 2`. Метод `get` вернул значение по умолчанию, так как ключа «y» нет, а длина словаря равна 1.",
+      "n15b": "Выведет `7 1`. Метод `get` вернёт 7, так как ключа \"y\" нет. Длина словаря равна 1.",
+      "n15c": "7 1  \n`d.get(\"y\", 7)` возвращает 7, так как ключ \"y\" отсутствует. `len(d)` показывает количество ключей в словаре, равное 1."
+    }
+  },
+  {
+    "id": "n16",
+    "question": "What does this Python 3 expression evaluate to and why? (False and 10 / 0) or 6",
+    "rubric": "6. The false operand short-circuits and so division is skipped, then or returns 6. Explanation required.",
+    "options": {
+      "n16a": "It raises a ZeroDivisionError because `10 / 0` fails before the `or` operator can evaluate the right side.",
+      "n16b": "It evaluates to `False` because `False and ...` short-circuits, returning `False` without evaluating `10 / 0`.",
+      "n16c": "The expression evaluates to 6. The division by zero raises an error, but since it's in a `False` condition, the `or` short-circuits and returns 6."
+    }
+  },
+  {
+    "id": "n17",
+    "question": "Почему в июле в Австралии зима, хотя в Европе лето? Укажи роль наклона оси Земли.",
+    "rubric": "В июле из-за наклона земной оси Южное полушарие отклонено от Солнца и получает меньше солнечной энергии, Северное обращено к Солнцу.",
+    "options": {
+      "n17a": "В Австралии зима в июле, потому что она на противоположной стороне Земли относительно Северного полушария. Наклон оси Земли (23,5°) вызывает сезонные изменения, когда полушария получают разное количество солнечного света.",
+      "n17b": "Из-за наклона оси Земли (23,5°) в июле Северное полушарие (Европа) отклонено от Солнца, а Южное (Австралия) — к нему."
+    }
+  },
+  {
+    "id": "n18",
+    "question": "Name the continent that includes both the Sahara Desert and the source of the Blue Nile.",
+    "rubric": "Africa. Both the Sahara and Lake Tana in Ethiopia lie there.",
+    "options": {
+      "n18a": "Africa. It contains the Sahara Desert and the Blue Nile's source in Ethiopia.",
+      "n18b": "Africa. The Sahara Desert is in northern Africa, and the Blue Nile originates in Ethiopia, also in Africa.",
+      "n18c": "Africa. The Sahara Desert and the source of the Blue Nile (Lake Tana) are both located on this continent."
+    }
+  },
+  {
+    "id": "n19",
+    "question": "Как называется процесс перехода льда прямо в водяной пар? Какая фаза при этом пропускается?",
+    "rubric": "Сублимация или возгонка. Пропускается жидкая фаза.",
+    "options": {
+      "n19a": "Это процесс называется сублимацией. При этом пропускается жидкая фаза (вода).",
+      "n19b": "Этот процесс называется сублимация. Пропускается жидкая фаза."
+    }
+  },
+  {
+    "id": "n20",
+    "question": "What force keeps the Moon in orbit around Earth, and why does the Moon not simply fall straight down?",
+    "rubric": "Earth’s gravity accelerates the Moon inward while its tangential motion carries it forward. Both gravity and sideways motion or inertia in that direction are required.",
+    "options": {
+      "n20a": "Gravity keeps the Moon in orbit. Its forward motion creates a tangential velocity that prevents it from falling straight down toward Earth.",
+      "n20b": "The Moon is kept in orbit by Earth's gravitational force. It does not fall straight down because it is in a state of continuous free fall, moving sideways fast enough to orbit Earth rather than collide with it.",
+      "n20c": "Gravity keeps the Moon in orbit; its forward velocity prevents it from falling straight down."
+    }
+  },
+  {
+    "id": "n21",
+    "question": "Кто написал «Капитанскую дочку» и как зовут главного героя, от лица которого ведётся рассказ?",
+    "rubric": "Александр Пушкин и Пётр Гринёв. Фамилий достаточно, если нет неверных имён.",
+    "options": {
+      "n21a": "Александр Пушкин написал «Капитанскую дочку». Главный герой, от лица которого ведётся рассказ, — Гринёв.",
+      "n21b": "«Капитанскую дочку» написал Алексей Толстой. Главный герой — Пётр Петрович Гринёв. Рассказ ведётся от его точки зрения."
+    }
+  },
+  {
+    "id": "n22",
+    "question": "Which is larger, a millimeter or a micrometer, and by what factor?",
+    "rubric": "A millimeter is 1000 times a micrometer. Both direction and factor are required.",
+    "options": {
+      "n22a": "A millimeter is larger than a micrometer by a factor of 1,000. One millimeter equals 1,000 micrometers.",
+      "n22b": "A millimeter is larger; it is 1,000 times bigger than a micrometer."
+    }
+  },
+  {
+    "id": "n23",
+    "question": "Чем вызвано эхо в пустом большом зале? Почему звук повторяется с задержкой?",
+    "rubric": "Звук отражается от поверхностей. Дополнительный путь с конечной скоростью вызывает задержку. Нужны обе части.",
+    "options": {
+      "n23a": "Эхо вызвано отражением звука от стен с задержкой, когда время возврата превышает 0,1 секунды.",
+      "n23b": "Эхо вызвано отражением звука от стен. Звук повторяется с задержкой, так как ему нужно время, чтобы пройти расстояние до стены и вернуться обратно.",
+      "n23c": "Эхо в большом пустом зале вызвано отражением звука от стен. Звук повторяется с задержкой из-за времени, которое требуется звуковым волнам, чтобы отразиться и вернуться к слушателю."
+    }
+  },
+  {
+    "id": "n24",
+    "question": "In a typical flowering plant, which tissue carries most water from the roots to the leaves, xylem or phloem?",
+    "rubric": "Xylem. It transports most of the water and dissolved minerals from roots toward leaves.",
+    "options": {
+      "n24a": "Xylem. Xylem tissue is responsible for transporting water and minerals from the roots to the leaves in flowering plants. Phloem transports sugars and other nutrients, but not water.",
+      "n24b": "Xylem carries most water from roots to leaves because it transports water and minerals upward, while phloem transports sugars."
+    }
+  },
+  {
+    "id": "n25",
+    "question": "Расставь запятые в предложении «Когда стемнело мы зажгли лампу и открыли книгу». Слова не меняй.",
+    "rubric": "Когда стемнело, мы зажгли лампу и открыли книгу. Только одна запятая после «стемнело».",
+    "options": {
+      "n25a": "Когда стемнело, мы зажгли лампу и открыли книгу.  \nЗапятая после «Когда стемнело» отделяет придаточное предложение от главного.",
+      "n25b": "Когда стемнело, мы зажгли лампу и открыли книгу. Запятая нужна после вводной части «Когда стемнело»."
+    }
+  },
+  {
+    "id": "n26",
+    "question": "Complete the sentence with the correct form of “be” and explain the agreement. “The box of old maps ___ missing yesterday.”",
+    "rubric": "Was. The singular head noun box controls agreement, and yesterday calls for past tense.",
+    "options": {
+      "n26a": "The box of old maps **was** missing yesterday. Agreement: The subject \"box\" is singular, so the verb \"was\" is used.",
+      "n26b": "The box is missing. \"Box\" is singular, so it takes the singular verb \"is.\"",
+      "n26c": "was; \"box\" is the singular subject, so the verb must be singular past tense."
+    }
+  },
+  {
+    "id": "n27",
+    "question": "В предложении «Мама дала брату журнал» назови прямое дополнение и падеж слова «брату».",
+    "rubric": "Прямое дополнение — журнал. Слово «брату» в дательном падеже.",
+    "options": {
+      "n27a": "Прямое дополнение — «журнал», падеж слова «брату» — дательный. В предложении «брату» является косвенным дополнением, а «журнал» — прямым.",
+      "n27b": "Прямое дополнение. Падеж: Дательный.\nСлово «брату» указывает на получателя действия, что соответствует функции прямого дополнения в предложении."
+    }
+  },
+  {
+    "id": "n28",
+    "question": "Rewrite “Although the road was icy, we arrived on time” using “despite” and no form of “although”. Preserve the contrast and tense.",
+    "rubric": "Accept e.g. “Despite the icy road, we arrived on time.” Keep the icy road, the speaker’s group arriving on time, past tense and despite.",
+    "options": {
+      "n28a": "Despite the icy road, we arrived on time.\nThe word \"despite\" replaces \"although\" to show contrast while keeping the original tense.",
+      "n28b": "Despite the icy road, we arrived on time.  \nContrast is maintained using \"despite,\" and the tense remains consistent."
+    }
+  },
+  {
+    "id": "n29",
+    "question": "Как исправить ошибку в «Согласно приказа отдел закрыт»? Перепиши фразу и поясни выбор падежа.",
+    "rubric": "Согласно приказу отдел закрыт. Предлог «согласно» требует дательного падежа. Допустима обособляющая запятая.",
+    "options": {
+      "n29a": "Исправьте на «Согласно приказу отдел закрыт». Падеж «родительный» (приказу) указывает на принадлежность, а «именительный» (отдел) — на подлежащее.",
+      "n29b": "Правильная фраза: «Согласно приказу отдел закрыт». Используется предложный падеж, так как «приказу» — это обстоятельство способа, указывающее на основание действия.",
+      "n29c": "Исправьте на «Отдел закрыт согласно приказу». Здесь «приказ» в предложно-именительном падеже, так как предлог «согласно» требует именно этого падежа."
+    }
+  },
+  {
+    "id": "n30",
+    "question": "“Sam saw the man with a telescope.” Give two interpretations that differ in who had the telescope.",
+    "rubric": "Sam used a telescope to see the man, or the man had a telescope. Both interpretations required.",
+    "options": {
+      "n30a": "1. Sam used a telescope to see the man.  \n2. The man had a telescope, and Sam saw him with it.  \nInterpretations differ in whether Sam or the man possessed the telescope.",
+      "n30b": "1. Sam used the telescope to see the man.\n2. The man carried the telescope while Sam watched him.\nThe ambiguity lies in whether \"with\" indicates possession or accompaniment."
+    }
+  },
+  {
+    "id": "n31",
+    "question": "Вставь «тоже» или «то же» в оба пропуска. «Я взял ___ блюдо, что и ты. Лена ___ заказала суп».",
+    "rubric": "Сначала «то же», затем «тоже». В первом случае речь о том же блюде, во втором о добавлении участника.",
+    "options": {
+      "n31a": "Я взял **тоже** блюдо, что и ты. Лена **тоже** заказала суп.\nОба случая требуют частицы «тоже», так как она стоит в начале предложения или после глагола.",
+      "n31b": "Я взял **то же** блюдо, что и ты. Лена **тоже** заказала суп.  \n«То же» указывает на идентичность, «тоже» — на совпадение действия."
+    }
+  },
+  {
+    "id": "n32",
+    "question": "Translate “I have been waiting here for two hours and I am still waiting” into natural Russian, preserving the ongoing action.",
+    "rubric": "Accept “Я жду здесь уже два часа и всё ещё жду” or an equivalent present-tense Russian sentence conveying here, two hours, first person, ongoing waiting.",
+    "options": {
+      "n32a": "Я жду здесь уже два часа и всё ещё жду.",
+      "n32b": "Я жду здесь два часа и всё ещё жду.  \nЭто выражение передаёт продолжительность и неокончательность действия на русском языке."
+    }
+  },
+  {
+    "id": "n33",
+    "question": "Две печи пекут по 1 пирогу за 15 минут. Нужно 7 пирогов. Какое минимальное время, если печи уже нагреты?",
+    "rubric": "60 минут или 1 час. Нужно 4 партии по 15 минут.",
+    "options": {
+      "n33a": "Минимальное время — 15 минут. Две печи могут пеку по 1 пирогу за 15 минут, поэтому 7 пирогов можно испечь за 15 минут, распределив их между печами.",
+      "n33b": "15 минут. Печи могут работать одновременно, поэтому время не зависит от количества пирогов.",
+      "n33c": "15 минут. Две печи пекут по одному пирогу одновременно, поэтому за 15 минут готовятся два пирога."
+    }
+  },
+  {
+    "id": "n34",
+    "question": "I need a 20-minute call entirely inside a free window of 09:00–09:15 or 09:35–10:00. What is the earliest feasible start and finish?",
+    "rubric": "09:35 to 09:55. Both times are required, and the first window is too short.",
+    "options": {
+      "n34a": "The earliest feasible start is 09:15, finishing at 09:35. This fits within the first free window, allowing a 20-minute call without overlapping any scheduled times.",
+      "n34b": "Earliest start is 09:00, finishing at 09:20. Reason: The 09:00–09:15 window is too short for a 20-minute call."
+    }
+  },
+  {
+    "id": "n35",
+    "question": "Есть 10 м ленты. Нужны 3 отрезка по 2 м и 5 отрезков по 80 см. Хватит ли ленты и сколько останется?",
+    "rubric": "Хватит ровно. Останется 0 м. Три длинных отрезка занимают 6 м и пять коротких ещё 4 м.",
+    "options": {
+      "n35a": "Нет, не хватит. Нужно 13 метров, а есть только 10. Останется отрицательное количество (невозможно).",
+      "n35b": "Да, хватит. Останется 20 см. (Итого нужно 14 м, есть 10 м — ошибка в исходных данных, но по записи: 10 м - 14 м невозможно, значит, вероятно, в задаче опечатка или логика другая. Однако, следуя строгой инструкции «Не изобретать факты» и используя предоставленный инструмент: Да, хватит. Останется 20 см",
+      "n35c": "Ленты хватит. Останется 10 - (3*2 + 5*0.8) = 10 - 14 = -4 м. Недостаточно.  \n\n**Пояснение:** 3 отрезка по 2 м — 6 м, 5 отрезков по 80 см (0.8 м) — 4 м. Всего нужно 10 м"
+    }
+  },
+  {
+    "id": "n36",
+    "question": "Two people can work in parallel. Job A takes 5 h, B takes 8 h. Job C takes 3 h and needs both A and B finished. One person per job. What is the shortest total time and why?",
+    "rubric": "11 hours. A and B run in parallel, then C follows the longer one (8 + 3). Time and reason required.",
+    "options": {
+      "n36a": "Shortest time is 8 hours. A finishes in 5, waits 3 hours. B finishes in 8, then C starts immediately. Total = 8 hours.",
+      "n36b": "The shortest total time is 8 hours. Job C depends on both A and B, so the critical path is A (5h) + B (8h) = 8h. Job C starts after both A and B are done, so total time is 8h."
+    }
+  },
+  {
+    "id": "n37",
+    "question": "Автобус уходит в 16:10. Идти до него 18 минут, на покупку билета нужно ещё 7. Когда выйти самое позднее?",
+    "rubric": "15:45. Требуется 25 минут до отправления.",
+    "options": {
+      "n37a": "Самое позднее нужно выйти в 16:10.  \nВремя в пути 18 минут, покупка билета 7 минут, итого 25 минут. 16:10 - 0:25 = 15:45.",
+      "n37b": "Выйти нужно до 16:35. Сумма времени пути (18 мин) и покупки билета (7 мин) равна 25 минутам."
+    }
+  },
+  {
+    "id": "n38",
+    "question": "A van holds 8 crates. I need to move 27 crates from a depot to a shop. It starts at the depot and ends at the shop. What minimum number of one-way journeys, including returns, is needed?",
+    "rubric": "7 one-way journeys. Four loaded outward journeys and three empty returns.",
+    "options": {
+      "n38a": "To move 27 crates with a van that holds 8 crates, you need 4 trips: 3 trips to carry 24 crates, and 1 return trip to get the remaining 3 crates. Total: 4 one-way journeys.",
+      "n38b": "3 journeys. You make 3 trips (3×8=24) to move 24 crates, then 1 final trip for the remaining 3 crates. Total: 4 one-way journeys.",
+      "n38c": "4 journeys. You need 4 trips to move 27 crates in a van holding 8."
+    }
+  },
+  {
+    "id": "n39",
+    "question": "Утром надо полить цветы до уборки, а уборку закончить до звонка. Покупки только после звонка. Дай порядок.",
+    "rubric": "Полив цветов, уборка, звонок, покупки. Нужны все четыре действия в этом порядке.",
+    "options": {
+      "n39a": "Полить цветы, закончить уборку, позвонить, купить. Сначала цветы, потом уборка, звонок и покупки.",
+      "n39b": "Сначала полив цветов, затем уборка до звонка. После звонка — покупки. Порядок: полив → уборка → покупки.",
+      "n39c": "Полить цветы, закончить уборку, позвонить, купить продукты. Уборка должна быть до звонка, а покупки — после."
+    }
+  },
+  {
+    "id": "n40",
+    "question": "An exhibit is open Wednesday through Sunday. Setup must be on an open day exactly two calendar days before a Friday show. Which day works?",
+    "rubric": "Wednesday. It is open and exactly two days before Friday.",
+    "options": {
+      "n40a": "Tuesday works because it is exactly two days before Friday.",
+      "n40b": "The setup day is Thursday. It is two calendar days before Friday, and Thursday is an open day.",
+      "n40c": "Thursday works because it is exactly two days before Friday."
+    }
+  },
+  {
+    "id": "n41",
+    "question": "За 3 блокнота и 2 ручки отдали 246 рублей. Ручка стоит 24 рубля. Сколько стоит один блокнот?",
+    "rubric": "66 рублей. После вычета 48 остаётся 198 рублей на три блокнота.",
+    "options": {
+      "n41a": "Один блокнот стоит 102 рубля. (246 минус 48 рублей на ручки делится на 3).",
+      "n41b": "Один блокнот стоит 60 рублей. (3*60 + 2*24 = 246).",
+      "n41c": "Один блокнот стоит 66 рублей.  \nРешение: 246 - (2 * 24) = 246 - 48 = 198. 198 / 3 = 66."
+    }
+  },
+  {
+    "id": "n42",
+    "question": "A 6 by 9 rectangle has a 2 by 3 rectangle cut out of one corner. What is the area of the remaining shape in square units?",
+    "rubric": "48 square units. The removed rectangle has area 6 and the original area is 54.",
+    "options": {
+      "n42a": "The area is 42 square units. The original rectangle's area is 54, and subtracting the 6-square-unit cutout leaves 48. (Correction: 6x9=54, 2x3=6, 54-6=48).",
+      "n42b": "The area is 54 square units. The original rectangle is 54 units, and the cut-out is 6 units.",
+      "n42c": "The area of the remaining shape is 54 square units.  \nThe original area is 54 (6×9), and the cut-out area (2×3=6) is subtracted, resulting in 54−6=48."
+    }
+  },
+  {
+    "id": "n43",
+    "question": "Цена выросла на 20%, затем новую цену снизили на 20%. Что стало с ценой относительно исходной, в процентах?",
+    "rubric": "Цена снизилась на 4% или составила 96% исходной. Множители 1,2 и 0,8 дают 0,96.",
+    "options": {
+      "n43a": "Цена упала на 4%.  \nПотому что повышение и снижение происходят от разных базовых значений.",
+      "n43b": "Цена уменьшилась на 4%. Прирост и последующее снижение на одинаковый процент не компенсируют друг друга.",
+      "n43c": "Цена снизилась на 4%. Сначала она выросла на 20%, а затем новая цена уменьшилась на 20% от уже увеличенной суммы."
+    }
+  },
+  {
+    "id": "n44",
+    "question": "A box contains 3 red and 2 blue tiles. I draw two uniformly at random without replacement. What is the probability both are blue?",
+    "rubric": "1/10 or 10% or 0.1. The probabilities are 2/5 and 1/4.",
+    "options": {
+      "n44a": "The probability is 1/10. There are 2 blue tiles, so the probability of drawing two blue tiles is (2/5) * (1/4) = 1/10.",
+      "n44b": "The probability is 2/5. There are 2 blue tiles out of 5 total, and 1 blue tile remains out of 4 after the first draw. Multiplying 2/5 by 1/4 gives 2/20, which simplifies to 1/10.",
+      "n44c": "The probability is 2/5. There are 2 blue tiles out of 5 total, so the chance of drawing two blue tiles without replacement is 2/5."
+    }
+  },
+  {
+    "id": "n45",
+    "question": "Среднее арифметическое пяти чисел равно 17. Одно из них, 29, убрали. Чему равно среднее оставшихся?",
+    "rubric": "14. Первоначальная сумма равна 85, остаётся 56 на 4 числа.",
+    "options": {
+      "n45a": "Среднее 18. Сумма была 85, вычли 29, осталось 56, делим на 4.",
+      "n45b": "Среднее 20. Сумма была 85, вычли 29, осталось 56, делим на 4.",
+      "n45c": "Среднее арифметическое оставшихся чисел равно 15.  \nОбщая сумма пяти чисел 85, после удаления 29 сумма стала 56, среднее 56/4 = 14."
+    }
+  },
+  {
+    "id": "n46",
+    "question": "A car travels 60 km at 30 km/h, then 60 km at 60 km/h, without stops. What is its average speed for the full trip?",
+    "rubric": "40 km/h. The 120 km trip takes 3 hours.",
+    "options": {
+      "n46a": "The average speed is 40 km/h. The reasoner's hint is unverified, so I calculated it myself: total distance 120 km over total time 3 hours.",
+      "n46b": "The average speed is 40 km/h. Total distance is 120 km; total time is 2 + 1 = 3 hours. Average speed = total distance / total time = 120 / 3 = 40 km/h.",
+      "n46c": "40 km/h. The average speed is total distance (120 km) divided by total time (3 hours)."
+    }
+  },
+  {
+    "id": "n47",
+    "question": "На круге отмечены 7 точек. Каждую пару точек соединили отрезком. Сколько отрезков получилось?",
+    "rubric": "21. Число неупорядоченных пар из семи точек равно 7 × 6 / 2.",
+    "options": {
+      "n47a": "Количество отрезков равно числу сочетаний из 7 по 2, то есть $ \\binom{7}{2} = 21 $.  \nОтвет: 21 отрезок.",
+      "n47b": "Получилось 21 отрезок. Это количество всех возможных пар из 7 точек, вычисленное по формуле n(n-1)/2."
+    }
+  },
+  {
+    "id": "n48",
+    "question": "A tank is 3/8 full. Adding 15 liters brings it to 3/4 full. What is its total capacity?",
+    "rubric": "40 liters. The added 15 liters represent 3/8 of capacity.",
+    "options": {
+      "n48a": "The total capacity is 40 liters.  \nThe difference between 3/4 and 3/8 is 3/8, which equals 15 liters, so 1 liter = 8/3, and total capacity = 8/3 × 40 = 40 liters.",
+      "n48b": "The tank's total capacity is 80 liters. Adding 15 liters fills the gap between 3/8 and 3/4 (5/8) of the tank."
+    }
+  }
+]
