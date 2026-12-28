@@ -1,0 +1,182 @@
+[
+  {
+    "id": "s01",
+    "group": "units",
+    "question": "Переведи длину 3650 мм в метры.",
+    "lang": "ru"
+  },
+  {
+    "id": "s02",
+    "group": "units",
+    "question": "How many grams are in 4.075 kilograms?",
+    "lang": "en"
+  },
+  {
+    "id": "s03",
+    "group": "units",
+    "question": "Сколько секунд в 136 минутах?",
+    "lang": "ru"
+  },
+  {
+    "id": "s04",
+    "group": "units",
+    "question": "Convert 48 KiB to bytes using 1024 bytes per KiB.",
+    "lang": "en"
+  },
+  {
+    "id": "s05",
+    "group": "percent",
+    "question": "Чему равны 17% от 850?",
+    "lang": "ru"
+  },
+  {
+    "id": "s06",
+    "group": "percent",
+    "question": "Increase 740 by 15%. What is the new value?",
+    "lang": "en"
+  },
+  {
+    "id": "s07",
+    "group": "percent",
+    "question": "Уменьши 325 на 24%. Какое число получится?",
+    "lang": "ru"
+  },
+  {
+    "id": "s08",
+    "group": "percent",
+    "question": "Sales went from 640 units to 528 units. What was the percentage change relative to the starting value?",
+    "lang": "en"
+  },
+  {
+    "id": "s09",
+    "group": "clock",
+    "question": "Сколько минут прошло с 07:48 до 12:16 того же дня?",
+    "lang": "ru"
+  },
+  {
+    "id": "s10",
+    "group": "clock",
+    "question": "From 16:52 to 21:35 on the same day, how much time elapsed in hours and minutes?",
+    "lang": "en"
+  },
+  {
+    "id": "s11",
+    "group": "clock",
+    "question": "Поезд шёл с 22:47 до 01:09 следующего дня. Сколько минут занял путь?",
+    "lang": "ru"
+  },
+  {
+    "id": "s12",
+    "group": "clock",
+    "question": "A shift starts at 19:38 and ends at 00:54 the next day. Give its duration in hours and minutes.",
+    "lang": "en"
+  },
+  {
+    "id": "s13",
+    "group": "edge",
+    "question": "Переведи 2 часа 37 минут 9 секунд в секунды.",
+    "lang": "ru"
+  },
+  {
+    "id": "s14",
+    "group": "edge",
+    "question": "A file is 1.75 MiB. How many bytes is that if 1 MiB = 1024 KiB and 1 KiB = 1024 bytes?",
+    "lang": "en"
+  },
+  {
+    "id": "s15",
+    "group": "edge",
+    "question": "После скидки 16% товар стоит 1008 рублей. Сколько рублей он стоил до скидки?",
+    "lang": "ru"
+  },
+  {
+    "id": "s16",
+    "group": "edge",
+    "question": "A price of $440 rises by 25%, then falls by 12% of the increased price. What is the final price?",
+    "lang": "en"
+  },
+  {
+    "id": "s17",
+    "group": "edge",
+    "question": "Смена с 23:26 до 04:03 следующего дня включает перерыв 19 минут. Сколько минут работали?",
+    "lang": "ru"
+  },
+  {
+    "id": "s18",
+    "group": "edge",
+    "question": "I worked from 09:37 to 18:02 the same day except for two separate breaks of 41 and 13 minutes. How many minutes did I work?",
+    "lang": "en"
+  },
+  {
+    "id": "s19",
+    "group": "prior",
+    "question": "Evaluate (93 - 37) * 6 + 144 / 9.",
+    "lang": "en"
+  },
+  {
+    "id": "s20",
+    "group": "prior",
+    "question": "Найди медиану списка целых чисел [14, -8, 3, 21, 0, 6].",
+    "lang": "ru"
+  },
+  {
+    "id": "s21",
+    "group": "prior",
+    "question": "What does this Python 3 code print? a = 'planet'; print(a[1:6:2])",
+    "lang": "en"
+  },
+  {
+    "id": "s22",
+    "group": "prior",
+    "question": "Какая дата будет через 17 дней после 20 февраля 2028 года? Ответь в формате ДД.ММ.ГГГГ.",
+    "lang": "ru"
+  },
+  {
+    "id": "s23",
+    "group": "prior",
+    "question": "Яркость = среднее(pixels)/255. Найди яркость. Она больше force? pixels=[128,150,181] force=0.4",
+    "lang": "ru"
+  },
+  {
+    "id": "s24",
+    "group": "prior",
+    "question": "Brightness = mean(pixels)/255. Give the brightness and say whether it exceeds force. pixels=[20,85,100,101] force=0.4",
+    "lang": "en"
+  },
+  {
+    "id": "s25",
+    "group": "general",
+    "question": "Все сосны в парке отмечены. Это дерево в парке отмечено. Обязательно ли оно сосна? Обоснуй.",
+    "lang": "ru"
+  },
+  {
+    "id": "s26",
+    "group": "general",
+    "question": "Only Pia, Leo and Kim are in line. Leo stands before Kim. Pia stands after Kim. Who is in the middle and why?",
+    "lang": "en"
+  },
+  {
+    "id": "s27",
+    "group": "general",
+    "question": "Почему на ветру бельё сохнет быстрее, чем в неподвижном воздухе той же температуры и влажности?",
+    "lang": "ru"
+  },
+  {
+    "id": "s28",
+    "group": "general",
+    "question": "Why does a metal spoon feel colder than a wooden spoon when both are at the same temperature below skin temperature?",
+    "lang": "en"
+  },
+  {
+    "id": "s29",
+    "group": "general",
+    "question": "Одним предложением вежливо попроси Иру прислать план до пятницы. Укажи имя и срок.",
+    "lang": "ru"
+  },
+  {
+    "id": "s30",
+    "group": "general",
+    "question": "Write a one-sentence English notice saying today's choir rehearsal is canceled and the next rehearsal is on Monday.",
+    "lang": "en"
+  }
+]
