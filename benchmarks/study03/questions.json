@@ -1,0 +1,194 @@
+[
+  {
+    "id": "h01",
+    "group": "units",
+    "question": "На схеме до пристани 0,847 км. Сколько это в метрах?",
+    "lang": "ru"
+  },
+  {
+    "id": "h02",
+    "group": "units",
+    "question": "My editor needs seconds for a recording that lasts 2.375 hours. What number should I enter?",
+    "lang": "en"
+  },
+  {
+    "id": "h03",
+    "group": "units",
+    "question": "Весы показали 6285 г, а в накладной нужны килограммы. Что записать?",
+    "lang": "ru"
+  },
+  {
+    "id": "h04",
+    "group": "units",
+    "question": "An icon takes up 73 KiB. How many bytes does it occupy?",
+    "lang": "en"
+  },
+  {
+    "id": "h05",
+    "group": "units",
+    "question": "Какую длину в миллиметрах выставить на резаке для полоски в 34,7 см?",
+    "lang": "ru"
+  },
+  {
+    "id": "h06",
+    "group": "units",
+    "question": "The recipe calls for 0.063 grams of saffron. What is that in milligrams?",
+    "lang": "en"
+  },
+  {
+    "id": "h07",
+    "group": "percentages",
+    "question": "На рюкзак за 2350 рублей дали скидку 22%. Сколько заплачу за него?",
+    "lang": "ru"
+  },
+  {
+    "id": "h08",
+    "group": "percentages",
+    "question": "A workshop charged $1640 last year and raised the fee by 13%. What is the new fee?",
+    "lang": "en"
+  },
+  {
+    "id": "h09",
+    "group": "percentages",
+    "question": "Из 1840 билетов волонтёрам выделили 7,5%. Сколько билетов им досталось?",
+    "lang": "ru"
+  },
+  {
+    "id": "h10",
+    "group": "percentages",
+    "question": "Weekly returns fell from 375 to 318. By what percentage did they fall?",
+    "lang": "en"
+  },
+  {
+    "id": "h11",
+    "group": "percentages",
+    "question": "Абонемент стоил 2250 рублей и подорожал на 14%. Какая теперь цена?",
+    "lang": "ru"
+  },
+  {
+    "id": "h12",
+    "group": "percentages",
+    "question": "We printed 825 flyers and handed out 28% of them. How many did we hand out?",
+    "lang": "en"
+  },
+  {
+    "id": "h13",
+    "group": "intervals",
+    "question": "Поставил хлеб в духовку в 08:57, достал в 11:24. Сколько минут он выпекался?",
+    "lang": "ru"
+  },
+  {
+    "id": "h14",
+    "group": "intervals",
+    "question": "My parking ticket shows entry at 13:44 and exit at 18:09. How many minutes was I parked?",
+    "lang": "en"
+  },
+  {
+    "id": "h15",
+    "group": "intervals",
+    "question": "Вчера в 21:49 я запустил копирование, сегодня в 01:04 оно завершилось. Сколько часов и минут это заняло?",
+    "lang": "ru"
+  },
+  {
+    "id": "h16",
+    "group": "intervals",
+    "question": "The ferry left at 23:17 and docked at 05:46 the next morning. How many minutes did the crossing take?",
+    "lang": "en"
+  },
+  {
+    "id": "h17",
+    "group": "intervals",
+    "question": "Сколько минут ушло на репетицию, если мы начали в 15:38 и закончили в 19:12?",
+    "lang": "ru"
+  },
+  {
+    "id": "h18",
+    "group": "intervals",
+    "question": "I was on the trail from 06:56 until 10:31. How long was my hike in hours and minutes?",
+    "lang": "en"
+  },
+  {
+    "id": "h19",
+    "group": "edge",
+    "question": "Доля свободных мест выросла с 16% до 24%. На сколько процентных пунктов она выросла?",
+    "lang": "ru"
+  },
+  {
+    "id": "h20",
+    "group": "edge",
+    "question": "A store advertises 18% off all lamps. Can I determine the exact dollar discount on my lamp from this alone? Explain briefly.",
+    "lang": "en"
+  },
+  {
+    "id": "h21",
+    "group": "edge",
+    "question": "У планки длиной 507 мм отпилили 7 см. Сколько миллиметров осталось?",
+    "lang": "ru"
+  },
+  {
+    "id": "h22",
+    "group": "edge",
+    "question": "Can you convert 325 grams of an unidentified powder to an exact volume in milliliters using only its mass? Why?",
+    "lang": "en"
+  },
+  {
+    "id": "h23",
+    "group": "edge",
+    "question": "Фильм начался в 20:10 вместо 19:35 и закончился в 22:04. Сколько минут он шёл?",
+    "lang": "ru"
+  },
+  {
+    "id": "h24",
+    "group": "edge",
+    "question": "I joined a call at 09:52 UTC and left at 12:17 UTC+2 on the same day. How many minutes was I on the call?",
+    "lang": "en"
+  },
+  {
+    "id": "h25",
+    "group": "legacy",
+    "question": "Найдите значение (249 + 37) * 18 - 192.",
+    "lang": "ru"
+  },
+  {
+    "id": "h26",
+    "group": "legacy",
+    "question": "Add up the numbers in [67, -83, 128, 43, -19, -41, 62].",
+    "lang": "en"
+  },
+  {
+    "id": "h27",
+    "group": "legacy",
+    "question": "Сложи чётные числа из [26, -17, 44, 9, -32, 26, 15, 80].",
+    "lang": "ru"
+  },
+  {
+    "id": "h28",
+    "group": "legacy",
+    "question": "What does Python print? print(sum([9, 13, 2, 18, 5, 21][::-2]))",
+    "lang": "en"
+  },
+  {
+    "id": "h29",
+    "group": "general",
+    "question": "Лифт останавливается лишь на чётных этажах. Мой этаж он пропустил. Точно ли у меня нечётный этаж? Почему?",
+    "lang": "ru"
+  },
+  {
+    "id": "h30",
+    "group": "general",
+    "question": "A sealed cold can develops water droplets on its outside in a warm room. Where does that water come from and why?",
+    "lang": "en"
+  },
+  {
+    "id": "h31",
+    "group": "general",
+    "question": "Перепишите «Редактор проверил рукопись» в страдательном залоге, сохранив время и исполнителя.",
+    "lang": "ru"
+  },
+  {
+    "id": "h32",
+    "group": "general",
+    "question": "A red key opens only the attic. A blue key opens both the attic and the shed. A key from this pair opened the shed. Which color is it and why?",
+    "lang": "en"
+  }
+]

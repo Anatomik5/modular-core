@@ -1,0 +1,8 @@
+{
+  "benchmarks/__init__.py": "5a58bee07453007555b663e75d906a9812c8d86880ef79acd33623139ad184b1",
+  "benchmarks/guidance.py": "657815386fbbf27f1714e17a21738c9f87ffb272ebcc8983718e3f8fd0462a04",
+  "benchmarks/study02/lock.json": "c26aa8c35c529f35930f7098e5448c8573f34ebeb6a5641f6de53aa102b92805",
+  "benchmarks/study03/protocol.md": "d8cbb946845b8994d0509fae72736a8645d7db80651e689a70b09ffe92f3382e",
+  "benchmarks/study03/questions.json": "ada52265a77a4c38f114147a73cd838bdde40f624c04985423bdd4821f359322",
+  "benchmarks/study03/rubrics.json": "82ffe4d1f5f8fca4f110d0a6d1d7b4bf81d51da0dcc2f0eb9b5fc8b97ccbf65e"
+}
