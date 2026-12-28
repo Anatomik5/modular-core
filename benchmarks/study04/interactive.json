@@ -1,0 +1,68 @@
+{
+  "question": "Why do shadows change length during the day?",
+  "runs": [
+    {
+      "total_ms": 12277.1675,
+      "steps": [
+        {
+          "model": "reasoner",
+          "elapsed_ms": 3036.9968
+        },
+        {
+          "model": "four",
+          "elapsed_ms": 9228.4542
+        }
+      ],
+      "response": {
+        "text": "Shadows change length because the sun's position in the sky changes throughout the day.",
+        "tokens": 18,
+        "stop": "eos",
+        "raw_text": "Shadows change length because the sun's position in the sky changes throughout the day.",
+        "verification": {
+          "status": "abstain",
+          "reason": "no_single_checked_record"
+        },
+        "ensemble": {
+          "planned": [
+            "reasoner"
+          ],
+          "delivered": [
+            "reasoner"
+          ],
+          "consulted": {
+            "reasoner": "kept"
+          }
+        }
+      }
+    },
+    {
+      "total_ms": 6131.7606,
+      "steps": [
+        {
+          "model": "four",
+          "elapsed_ms": 6124.2647
+        }
+      ],
+      "response": {
+        "text": "Shadows change length because the sun's position in the sky changes throughout the day.",
+        "tokens": 18,
+        "stop": "eos",
+        "raw_text": "Shadows change length because the sun's position in the sky changes throughout the day.",
+        "verification": {
+          "status": "abstain",
+          "reason": "no_single_checked_record"
+        },
+        "ensemble": {
+          "planned": [
+            "reasoner"
+          ],
+          "delivered": [
+            "reasoner"
+          ],
+          "consulted": {}
+        }
+      }
+    }
+  ],
+  "peak_bytes": 2882265088
+}

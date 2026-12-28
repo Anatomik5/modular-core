@@ -23,7 +23,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | Im Ergebnis steht `16`. Rechenoperation und Begründung lassen sich vor dem Modellaufruf prüfen. |
 | `examples.sensors` | Die mittlere Helligkeit der Probe beträgt `0.500`. Nach dem Entfernen des simulierten Fingers bleiben nur die Bilddaten übrig. |
-| `unittest` | 60 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
+| `unittest` | 71 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
 
 Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. Deshalb verwendet das Beispiel eine englische Frage.
 
@@ -32,6 +32,14 @@ Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. D
 - **Austauschbare Module.** Über die [Modulschnittstelle](modules.md) binden Sie eigene Funktionen ein. Beispiele zeigen Berechnungen, Kalenderdaten, einen lokalen Lagerbestand und zwei Sensoren.
 - **Nachvollziehbare Eingaben.** Der Datenbus meldet Fehler und Konflikte. Sie sehen, welche Daten das Antwortmodell erhält, und können SQLite als dauerhaften Speicher einbinden.
 - **Lokale Ausführung.** Der Windows-Adapter hält pro Python-Interpreter einen Server aktiv. [GGUF-Modell starten](architecture.md).
+
+## Helfen kleine Beratungsmodelle?
+
+Bei 48 neuen Fragen erzielte 4B mit Hinweisen **19/48**, die bisherige 4B **23/48** und 8B allein **25/48**. Die Hinweise korrigierten eine Antwort und verschlechterten fünf. `Ensemble` wird separat aktiviert. Die Standardanwendung bleibt unverändert.
+
+![Ergebnisse für 48 neue Fragen](neural.svg)
+
+[Einzelergebnisse](benchmarks.md) · [Ensemble](modules.md)
 
 ## Kann 4B mit Modulen eine einzelne 8B übertreffen?
 

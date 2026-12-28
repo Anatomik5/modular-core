@@ -100,3 +100,31 @@ assert check["status"] == "corrected" and "340 cm" in check["text"]
 `AnswerVerifier` vergleicht das genannte Ergebnis mit einer einzelnen nachvollziehbaren Rechnung. Bei einem eindeutigen Widerspruch gibt er die Rechnung zurück (`corrected`). `supported` bedeutet Übereinstimmung, `uncertain` eine unklare Aussage, `abstain` unzureichende Belege. In diesen drei Fällen bleibt der Text erhalten. Die Prüfung umfasst weder die gesamte Begründung noch das Verständnis der Frage.
 
 `answer()` speichert die ursprüngliche Antwort in `raw_text`, das Ergebnis in `text` und Entscheidung und Grund in `verification`. Eigene Komponenten für `router`, `extractor` oder `verifier` lassen sich einzeln einsetzen. `GuidedPipeline(verifier=None)` deaktiviert die Prüfung. Bestehende Anwendungen mit `Pipeline` bleiben unverändert.
+
+## Kleinere Modelle befragen
+
+Kopieren Sie die [Beispielkonfiguration](../../examples/models.example.toml) nach `models.local.toml` und passen Sie die lokalen Pfade an. Im interaktiven Betrieb benötigen Sie `writer` sowie die gewählten Modelle `reasoner` und `coder`. Ohne Konfiguration zeigt der Befehl nur den Plan.
+
+```sh
+python -m modular_core.ensemble "Why do shadows change length during the day?"
+python -m modular_core.ensemble "Why do shadows change length during the day?" --models models.local.toml
+```
+
+`Ensemble` prüft zunächst die Werkzeuge. Liegt ein Ergebnis oder ein Konflikt vor, entfällt die Rückfrage. Sonst wählt `select` nach Schlüsselwörtern, Kosten und Reihenfolge der Registrierung. `--budget 0` deaktiviert Rückfragen, `1` ist voreingestellt und `2` ermöglicht zwei Quellen mit Kosten von je einer Einheit. Der Server lädt die Modelle nacheinander.
+
+```python
+from modular_core.ensemble import Ensemble
+from modular_core.guided import GuidedPipeline
+
+app = Ensemble()
+q = "Why do shadows change length during the day?"
+job, = app.plan(q)
+assert job.alias == "reasoner"
+assert app.remember(job, {"text": "Consider the angle of sunlight.", "stop": "eos"})
+assert not app.pending(q)
+assert app.inspect(q).decision["ensemble"]["delivered"] == ["reasoner"]
+app.buffer.clear()
+assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
+```
+
+Eine kurze Hypothese gelangt als `inference` auf den Bus. Die Formatprüfung begrenzt die Kontextgröße und garantiert keine inhaltliche Richtigkeit. Die Modelle tauschen keine verborgenen Zustände aus. `AdviceBuffer` speichert bis zu 256 Einträge für eine Sitzung. Bei identischen Anfragen kann ein Hinweis wiederverwendet werden. Ändern Sie beim Austausch der Gewichte `revision` oder leeren Sie den Puffer. Verwenden Sie getrennte Puffer für verschiedene Nutzer.

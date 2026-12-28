@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="360" viewBox="0 0 1024 360" role="img">
+<title>Results on 48 fresh questions</title>
+<rect width="1024" height="360" rx="14" fill="#101d30"/>
+<g font-family="Segoe UI, sans-serif" fill="#f0f6ff">
+<text x="32" y="43" fill="#f4f8ff" font-size="24" font-weight="bold">Results on 48 fresh questions</text>
+<text x="319" y="88" fill="#b8cbdf" font-size="17" font-weight="normal">Fully correct / 48</text>
+<text x="717" y="88" fill="#b8cbdf" font-size="17" font-weight="normal">Median, s</text>
+<text x="875" y="88" fill="#b8cbdf" font-size="17" font-weight="normal">Peak, MiB</text>
+<text x="32" y="130" fill="#eff6ff" font-size="19" font-weight="normal">4B alone</text>
+<rect x="320" y="115" width="288" height="16" rx="5" fill="#263950"/>
+<rect x="320" y="115" width="138" height="16" rx="5" fill="#86acf1"/>
+<text x="624" y="130" fill="#86acf1" font-size="19" font-weight="bold">23</text>
+<text x="718" y="130" fill="#eef6ff" font-size="18" font-weight="normal">8.105</text>
+<text x="876" y="130" fill="#eef6ff" font-size="18" font-weight="normal">2749.2</text>
+<text x="32" y="180" fill="#eff6ff" font-size="19" font-weight="normal">4B with tools</text>
+<rect x="320" y="165" width="288" height="16" rx="5" fill="#263950"/>
+<rect x="320" y="165" width="138" height="16" rx="5" fill="#86acf1"/>
+<text x="624" y="180" fill="#86acf1" font-size="19" font-weight="bold">23</text>
+<text x="718" y="180" fill="#eef6ff" font-size="18" font-weight="normal">8.107</text>
+<text x="876" y="180" fill="#eef6ff" font-size="18" font-weight="normal">2749.2</text>
+<text x="32" y="230" fill="#f5b76c" font-size="19" font-weight="bold">4B with advice</text>
+<rect x="320" y="215" width="288" height="16" rx="5" fill="#263950"/>
+<rect x="320" y="215" width="114" height="16" rx="5" fill="#f5b76c"/>
+<text x="624" y="230" fill="#f5b76c" font-size="19" font-weight="bold">19</text>
+<text x="718" y="230" fill="#eef6ff" font-size="18" font-weight="normal">11.261</text>
+<text x="876" y="230" fill="#eef6ff" font-size="18" font-weight="normal">2749.2</text>
+<text x="32" y="280" fill="#eff6ff" font-size="19" font-weight="normal">8B alone</text>
+<rect x="320" y="265" width="288" height="16" rx="5" fill="#263950"/>
+<rect x="320" y="265" width="150" height="16" rx="5" fill="#60dbc9"/>
+<text x="624" y="280" fill="#60dbc9" font-size="19" font-weight="bold">25</text>
+<text x="718" y="280" fill="#eef6ff" font-size="18" font-weight="normal">18.386</text>
+<text x="876" y="280" fill="#eef6ff" font-size="18" font-weight="normal">4660.5</text>
+<text x="32" y="333" fill="#b8cbdf" font-size="15" font-weight="normal">Times include consultations. All 4B profiles shared a peak measurement. Models ran sequentially.</text>
+</g>
+</svg>

@@ -24,7 +24,7 @@ Use `--specialists` for conversions, percentages and clock intervals. In [trial 
 
 **Trial 03.** In `GuidedPipeline`, routing, argument extraction and numeric verification are separate. On the same 18 new target questions, the previous setup delivered 0 calculations and the new one delivered 12. The three specialists did not activate on the 14 transfer and control cases.
 
-**Next experiment.** Test inverse questions, mixed units, explicit requests to avoid calculation and missing conditions on fresh cases. Compare against abstention. Count harmful edits and losses on ordinary questions separately.
+**Trial 04.** Two small neural advisors were tested. Rejecting unreliable hypotheses remains an open problem. On a fresh set compare independent drafting followed by checking with direct exposure to advice. Count spoiled answers and include the full cost of another pass.
 
 ## Planned work in priority order
 

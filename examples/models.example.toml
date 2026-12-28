@@ -5,3 +5,11 @@ server = "./bin/llama-server.exe"
 [models]
 writer = "./weights/writer.gguf"
 planner = "./weights/planner.gguf"
+
+# Optional aliases for "python -m modular_core.ensemble".
+reasoner = "./weights/qwen2.5-1.5b-instruct.gguf"
+coder = "./weights/qwen2.5-coder-1.5b-instruct.gguf"
+
+# The trial runner uses four and eight as its writer aliases.
+four = "./weights/qwen3.5-4b.gguf"
+eight = "./weights/qwen3-8b.gguf"

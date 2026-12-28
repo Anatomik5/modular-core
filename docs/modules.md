@@ -97,3 +97,31 @@ assert check["status"] == "corrected" and "340 cm" in check["text"]
 `AnswerVerifier` сопоставляет числовой итог с одним воспроизводимым расчётом. При явном расхождении он возвращает расчёт (`corrected`). `supported` означает совпадение результата, `uncertain` — неясный ответ, `abstain` — недостаточно оснований для проверки. Последние три состояния сохраняют текст. Само объяснение и правильность понимания вопроса остаются за границами этой проверки.
 
 `answer()` сохраняет исходный текст в `raw_text`, итог в `text`, а решение и причину в `verification`. Передайте свой `router`, `extractor` или `verifier` по отдельности. Отключить проверку можно через `GuidedPipeline(verifier=None)`. Остальные приложения продолжают использовать `Pipeline` без изменений.
+
+## Консультации малых моделей
+
+Скопируйте [пример конфигурации](../examples/models.example.toml) в `models.local.toml` и укажите локальные пути. Для интерактивного режима достаточно основной модели `writer` и выбранных консультантов `reasoner`, `coder`. Без файла команда только показывает план.
+
+```sh
+python -m modular_core.ensemble "Why do shadows change length during the day?"
+python -m modular_core.ensemble "Why do shadows change length during the day?" --models models.local.toml
+```
+
+`Ensemble` сначала проверяет доступные инструменты. При готовой записи или конфликте он пропускает консультацию. В остальных случаях `select` учитывает ключевые слова, стоимость и порядок регистрации. `--budget 0` отключает советы, `1` задан по умолчанию, `2` допускает два источника с единичной стоимостью. Один сервер загружает модели по очереди.
+
+```python
+from modular_core.ensemble import Ensemble
+from modular_core.guided import GuidedPipeline
+
+app = Ensemble()
+q = "Why do shadows change length during the day?"
+job, = app.plan(q)
+assert job.alias == "reasoner"
+assert app.remember(job, {"text": "Consider the angle of sunlight.", "stop": "eos"})
+assert not app.pending(q)
+assert app.inspect(q).decision["ensemble"]["delivered"] == ["reasoner"]
+app.buffer.clear()
+assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
+```
+
+Короткая гипотеза передаётся через шину как `inference`. Ограничения формата защищают размер контекста, достоверность вывода остаётся неизвестной. Обмена скрытыми состояниями между моделями нет. `AdviceBuffer` хранит до 256 записей в текущем сеансе. Повторный идентичный запрос может использовать сохранённый совет. При замене весов меняйте `revision` или очищайте буфер. Не используйте один буфер для разных пользователей.

@@ -20,7 +20,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | The record contains `16`. Inspect the selected operation and its basis before calling a model. |
 | `examples.sensors` | The grayscale sample has a mean of `0.500`. Unplugging the simulated finger leaves only the image observation. |
-| `unittest` | 60 tests exercise the components without running a language model. |
+| `unittest` | 71 tests exercise the components without running a language model. |
 
 The built-in rules cover short English and Russian requests. The four documentation languages are independent of routing support.
 
@@ -29,6 +29,14 @@ The built-in rules cover short English and Russian requests. The four documentat
 - **Swappable modules.** Register a function through the [module interface](modules.md). Examples cover calculations, dates, local inventory and two sensors.
 - **Traceable inputs.** Inspect which records reached the writer, which failed and which conflicted. Add SQLite storage when you need persistence.
 - **Local inference.** The Windows adapter keeps one server active per Python interpreter. [Run a GGUF model](architecture.md).
+
+## Do small neural advisors help?
+
+On 48 fresh questions, 4B with advice scored **19/48**, the previous 4B **23/48** and plain 8B **25/48**. Advice fixed one answer and spoiled five. `Ensemble` is opt-in. The default application is unchanged.
+
+![Results on 48 fresh questions](neural.svg)
+
+[Detailed results](benchmarks.md) · [Ensemble](modules.md)
 
 ## Can a modular 4B beat an unaided 8B?
 

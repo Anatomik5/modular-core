@@ -5,6 +5,33 @@
 > [!NOTE]
 > Diese Seite wurde mithilfe von KI aus dem Russischen übersetzt. Bei Unklarheiten gilt die [russische Originalfassung](../../benchmarks/README.md).
 
+# Versuch 04 · Helfen kleine Beratungsmodelle?
+
+[Protokoll](../../benchmarks/study04/protocol.md) · [Fragen](../../benchmarks/study04/questions.json) · [Referenzen](../../benchmarks/study04/rubrics.json) · [Bewertungen](../../benchmarks/study04/reviews.json) · [Übersicht](../../benchmarks/study04/summary.json) · [Modellwechsel](../../benchmarks/study04/interactive.json)
+
+![Ergebnisse für 48 neue Fragen](neural.svg)
+
+| Variante | Richtig | RU /24 | EN /24 | Median, s | Spitze, MiB |
+|---|---:|---:|---:|---:|---:|
+| 4B allein | 23/48 | 10 | 13 | 8,105 | 2749,2 |
+| 4B mit Werkzeugen | 23/48 | 10 | 13 | 8,107 | 2749,2 |
+| 4B mit Hinweisen | 19/48 | 9 | 10 | 11,261 | 2749,2 |
+| 8B allein | 25/48 | 14 | 11 | 18,386 | 4660,5 |
+
+**Das Hauptziel wurde verfehlt.** Gegen Qwen3 8B allein erzielte Qwen3.5 4B mit Hinweisen 6 Siege, 12 Niederlagen und 30 Gleichstände (zweiseitiger exakter Vorzeichentest p = 0,238). Der Spitzenbedarf sank um 41 %, die Qualität stieg nicht. Je acht neue Fragen betrafen Logik, Code, Wissen, Sprache, Planung und Mathematik. Jede Gruppe enthielt vier russische und vier englische Fragen. Die bisherigen Werkzeuge lieferten keine Einträge. Daher waren die Eingaben beider 4B-Kontrollen identisch.
+
+**Beitrag.** Von Qwen2.5 Instruct 1,5B kamen 20 von 28 Hinweisen an. Kein Gewinn, vier Verluste (n06, n23, n26, n42). Qwen2.5 Coder Instruct 1,5B lieferte sechs von acht Hinweisen. Bei n13 wurde der Zeichenindex korrigiert, bei n15 eine falsche Wörterbuchgröße übernommen. Insgesamt ein Sieg, fünf Niederlagen und 42 Gleichstände gegenüber der bisherigen 4B (p = 0,219). Gleiche Bewertungen können unterschiedliche Texte betreffen. Falsche Hinweise bestanden die Formatprüfung. Das Verfahren bleibt experimentell.
+
+**Bewertung.** 158 Aufrufe ohne Kaltstarts. Identische Eingaben je Frage und Modell wurden wiederverwendet. Die verdeckten Bewertungen stimmten bei 120 von 122 Texten überein. Vor der Zuordnung wurden n25b und n39b für den richtigen Satz und die vollständige Reihenfolge im Fließtext anerkannt. Eine Ablehnung beider würde jede Variante einen Punkt kosten. Die Wortwahl deutete bisweilen auf eine Beratung hin. Kein Training oder Anpassen an Ergebnisse.
+
+**Aufwand.** Die Mediane im laufenden Stapelbetrieb enthalten Beratung und Prüfung. Für 48 Fragen benötigte die 4B mit Hinweisen 537 s gegenüber 403 s zuvor. Die drei 4B-Varianten teilen eine Spitzenmessung. Der Vergleich umfasst die nacheinander geladenen Beratungsmodelle und die Gewichte. Ein separater interaktiver Aufruf mit Modellwechsel dauerte 12,28 s, die Wiederholung mit gespeichertem Hinweis und geladener 4B 6,13 s. Für die Auswertung wird `psutil` benötigt.
+
+```sh
+python -m benchmarks.neural_report report benchmarks/study04
+```
+
+---
+
 # Versuch 03 · Kann 4B mit Modulen eine einzelne 8B übertreffen?
 
 [Protokoll](../../benchmarks/study03/protocol.md) · [Fragen](../../benchmarks/study03/questions.json) · [Referenzen](../../benchmarks/study03/rubrics.json) · [Kontrolle](../../benchmarks/study03/control.jsonl) · [Neue Variante](../../benchmarks/study03/guided.jsonl) · [Bewertung](../../benchmarks/study03/reviews.json) · [Übersicht](../../benchmarks/study03/summary.json)

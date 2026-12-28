@@ -100,3 +100,31 @@ assert check["status"] == "corrected" and "340 cm" in check["text"]
 `AnswerVerifier` 将回答中的数值与一条可复算的记录进行比较。出现明确冲突时，它返回计算过程（`corrected`）。`supported` 表示结果一致，`uncertain` 表示回答不明确，`abstain` 表示依据不足。后三种情况下均保留原文。检查范围不包括完整推理或对问题的理解。
 
 `answer()` 在 `raw_text` 中保存原始回答，在 `text` 中保存最终结果，在 `verification` 中保存判断和原因。可以分别替换 `router`、`extractor` 和 `verifier`。使用 `GuidedPipeline(verifier=None)` 即可关闭核对。原有的 `Pipeline` 应用保持不变。
+
+## 咨询小模型
+
+将[示例配置](../../examples/models.example.toml)复制到 `models.local.toml`，再填写本地路径。交互模式只需要 `writer` 和选中的 `reasoner`、`coder`。不提供配置文件时，命令只显示调用计划。
+
+```sh
+python -m modular_core.ensemble "Why do shadows change length during the day?"
+python -m modular_core.ensemble "Why do shadows change length during the day?" --models models.local.toml
+```
+
+`Ensemble` 首先检查工具。如果已有记录或出现冲突，就跳过咨询。否则 `select` 按关键词、成本和注册顺序选择模型。`--budget 0` 关闭咨询，默认值为 `1`，设为 `2` 时可以使用两个成本均为 1 的来源。服务器依次加载模型。
+
+```python
+from modular_core.ensemble import Ensemble
+from modular_core.guided import GuidedPipeline
+
+app = Ensemble()
+q = "Why do shadows change length during the day?"
+job, = app.plan(q)
+assert job.alias == "reasoner"
+assert app.remember(job, {"text": "Consider the angle of sunlight.", "stop": "eos"})
+assert not app.pending(q)
+assert app.inspect(q).decision["ensemble"]["delivered"] == ["reasoner"]
+app.buffer.clear()
+assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
+```
+
+简短假设作为 `inference` 通过总线传递。格式检查可限制上下文大小，但无法保证内容正确。模型之间不交换隐藏状态。`AdviceBuffer` 在单次会话内最多保存 256 条记录。相同问题可以复用已有建议。更换权重时请修改 `revision` 或清空缓冲区。不同用户应使用各自的缓冲区。

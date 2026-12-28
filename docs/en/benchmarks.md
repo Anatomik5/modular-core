@@ -2,6 +2,33 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  [Modules](modules.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
+# Trial 04 · Do small neural advisors help?
+
+[Protocol](../../benchmarks/study04/protocol.md) · [Questions](../../benchmarks/study04/questions.json) · [References](../../benchmarks/study04/rubrics.json) · [Reviews](../../benchmarks/study04/reviews.json) · [Summary](../../benchmarks/study04/summary.json) · [Switching](../../benchmarks/study04/interactive.json)
+
+![Results on 48 fresh questions](neural.svg)
+
+| Setup | Correct | RU /24 | EN /24 | Median, s | Peak, MiB |
+|---|---:|---:|---:|---:|---:|
+| 4B alone | 23/48 | 10 | 13 | 8.105 | 2749.2 |
+| 4B with tools | 23/48 | 10 | 13 | 8.107 | 2749.2 |
+| 4B with advice | 19/48 | 9 | 10 | 11.261 | 2749.2 |
+| 8B alone | 25/48 | 14 | 11 | 18.386 | 4660.5 |
+
+**The primary criterion was missed.** Against plain Qwen3 8B, Qwen3.5 4B with advice won 6, lost 12 and tied 30 (two-sided exact sign test p = 0.238). Peak memory fell by 41% but quality did not improve. Eight new questions each on logic, code, knowledge, language, planning and math, balanced between Russian and English within each group. The previous tools produced no records on this set, leaving the guided and plain 4B inputs identical.
+
+**Contribution.** Qwen2.5 Instruct 1.5B delivered 20 of 28 consultations with no wins and four losses (n06, n23, n26, n42). Qwen2.5 Coder Instruct 1.5B delivered six of eight. The character index improved on n13, but the writer adopted an incorrect dictionary size on n15. Overall, one win, five losses and 42 ties against guided 4B (p = 0.219). Equal grades can hide wording changes. Incorrect advice passed format checks. The feature remains experimental.
+
+**Evaluation.** 158 calls excluding cold starts. Identical inputs within one question and model were reused. Masked reviews agreed on 120 of 122 texts. Before decoding, n25b and n39b received credit for the correct sentence and complete order in prose. Rejecting both subtracts one point from each arm. Wording sometimes hinted at consultation. No training or outcome tuning.
+
+**Cost.** Warm batch medians include consultation and verification. Across 48 questions, 4B with advice took 537 s versus 403 s for the previous profile. The three 4B profiles share a peak measurement. The comparison includes sequential specialist runs and mapped weights. On one separate interactive example a cold switch took 12.28 s and the repeat with cached advice and a warm 4B took 6.13 s. Replay requires `psutil`.
+
+```sh
+python -m benchmarks.neural_report report benchmarks/study04
+```
+
+---
+
 # Trial 03 · Can a modular 4B beat an unaided 8B?
 
 [Protocol](../../benchmarks/study03/protocol.md) · [Questions](../../benchmarks/study03/questions.json) · [References](../../benchmarks/study03/rubrics.json) · [Controls](../../benchmarks/study03/control.jsonl) · [Guided](../../benchmarks/study03/guided.jsonl) · [Reviews](../../benchmarks/study03/reviews.json) · [Summary](../../benchmarks/study03/summary.json)

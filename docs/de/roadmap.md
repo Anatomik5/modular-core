@@ -27,7 +27,7 @@ Mit `--specialists` stehen Einheiten, Prozentrechnung und Zeitspannen zur Verfü
 
 **Versuch 03.** `GuidedPipeline` trennt Aufgabenauswahl, Argumenterkennung und Ergebnisprüfung. Bei denselben 18 neuen Fachfragen lieferte die vorherige Version 0 und die neue 12 Berechnungen. Bei den 14 Transfer- und Kontrollaufgaben blieben die drei Fachmodule inaktiv.
 
-**Nächster Versuch.** Umkehraufgaben, gemischte Einheiten, ausdrücklichen Verzicht auf Berechnungen und fehlende Angaben an neuen Fällen prüfen. Mit einem Verzicht auf die Berechnung vergleichen. Schädliche Korrekturen und Verluste bei allgemeinen Fragen getrennt zählen.
+**Versuch 04.** Zwei kleine Modelle lieferten Hinweise. Unzuverlässige Vorschläge zu erkennen bleibt eine offene Aufgabe. An neuen Fragen sollen ein unabhängiger Entwurf mit anschließender Prüfung und die direkte Übergabe des Hinweises verglichen werden. Dabei zählen auch Verschlechterungen und die Kosten des zweiten Durchlaufs.
 
 ## Geplante Arbeiten nach Priorität
 

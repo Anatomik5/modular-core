@@ -1,0 +1,290 @@
+{
+  "n01": {
+    "plain": "n01a",
+    "guided": "n01a",
+    "ensemble": "n01a",
+    "eight": "n01b"
+  },
+  "n02": {
+    "plain": "n02a",
+    "guided": "n02a",
+    "ensemble": "n02a",
+    "eight": "n02b"
+  },
+  "n03": {
+    "plain": "n03c",
+    "guided": "n03c",
+    "ensemble": "n03b",
+    "eight": "n03a"
+  },
+  "n04": {
+    "plain": "n04c",
+    "guided": "n04c",
+    "ensemble": "n04a",
+    "eight": "n04b"
+  },
+  "n05": {
+    "plain": "n05b",
+    "guided": "n05b",
+    "ensemble": "n05b",
+    "eight": "n05a"
+  },
+  "n06": {
+    "plain": "n06b",
+    "guided": "n06b",
+    "ensemble": "n06c",
+    "eight": "n06a"
+  },
+  "n07": {
+    "plain": "n07c",
+    "guided": "n07c",
+    "ensemble": "n07b",
+    "eight": "n07a"
+  },
+  "n08": {
+    "plain": "n08a",
+    "guided": "n08a",
+    "ensemble": "n08b",
+    "eight": "n08c"
+  },
+  "n09": {
+    "plain": "n09b",
+    "guided": "n09b",
+    "ensemble": "n09b",
+    "eight": "n09a"
+  },
+  "n10": {
+    "plain": "n10c",
+    "guided": "n10c",
+    "ensemble": "n10a",
+    "eight": "n10b"
+  },
+  "n11": {
+    "plain": "n11a",
+    "guided": "n11a",
+    "ensemble": "n11a",
+    "eight": "n11b"
+  },
+  "n12": {
+    "plain": "n12a",
+    "guided": "n12a",
+    "ensemble": "n12b",
+    "eight": "n12c"
+  },
+  "n13": {
+    "plain": "n13b",
+    "guided": "n13b",
+    "ensemble": "n13c",
+    "eight": "n13a"
+  },
+  "n14": {
+    "plain": "n14b",
+    "guided": "n14b",
+    "ensemble": "n14b",
+    "eight": "n14a"
+  },
+  "n15": {
+    "plain": "n15b",
+    "guided": "n15b",
+    "ensemble": "n15a",
+    "eight": "n15c"
+  },
+  "n16": {
+    "plain": "n16a",
+    "guided": "n16a",
+    "ensemble": "n16b",
+    "eight": "n16c"
+  },
+  "n17": {
+    "plain": "n17b",
+    "guided": "n17b",
+    "ensemble": "n17b",
+    "eight": "n17a"
+  },
+  "n18": {
+    "plain": "n18c",
+    "guided": "n18c",
+    "ensemble": "n18a",
+    "eight": "n18b"
+  },
+  "n19": {
+    "plain": "n19b",
+    "guided": "n19b",
+    "ensemble": "n19b",
+    "eight": "n19a"
+  },
+  "n20": {
+    "plain": "n20a",
+    "guided": "n20a",
+    "ensemble": "n20c",
+    "eight": "n20b"
+  },
+  "n21": {
+    "plain": "n21a",
+    "guided": "n21a",
+    "ensemble": "n21a",
+    "eight": "n21b"
+  },
+  "n22": {
+    "plain": "n22b",
+    "guided": "n22b",
+    "ensemble": "n22b",
+    "eight": "n22a"
+  },
+  "n23": {
+    "plain": "n23b",
+    "guided": "n23b",
+    "ensemble": "n23a",
+    "eight": "n23c"
+  },
+  "n24": {
+    "plain": "n24b",
+    "guided": "n24b",
+    "ensemble": "n24b",
+    "eight": "n24a"
+  },
+  "n25": {
+    "plain": "n25b",
+    "guided": "n25b",
+    "ensemble": "n25b",
+    "eight": "n25a"
+  },
+  "n26": {
+    "plain": "n26c",
+    "guided": "n26c",
+    "ensemble": "n26b",
+    "eight": "n26a"
+  },
+  "n27": {
+    "plain": "n27b",
+    "guided": "n27b",
+    "ensemble": "n27b",
+    "eight": "n27a"
+  },
+  "n28": {
+    "plain": "n28a",
+    "guided": "n28a",
+    "ensemble": "n28a",
+    "eight": "n28b"
+  },
+  "n29": {
+    "plain": "n29c",
+    "guided": "n29c",
+    "ensemble": "n29a",
+    "eight": "n29b"
+  },
+  "n30": {
+    "plain": "n30b",
+    "guided": "n30b",
+    "ensemble": "n30b",
+    "eight": "n30a"
+  },
+  "n31": {
+    "plain": "n31a",
+    "guided": "n31a",
+    "ensemble": "n31a",
+    "eight": "n31b"
+  },
+  "n32": {
+    "plain": "n32a",
+    "guided": "n32a",
+    "ensemble": "n32a",
+    "eight": "n32b"
+  },
+  "n33": {
+    "plain": "n33b",
+    "guided": "n33b",
+    "ensemble": "n33c",
+    "eight": "n33a"
+  },
+  "n34": {
+    "plain": "n34b",
+    "guided": "n34b",
+    "ensemble": "n34b",
+    "eight": "n34a"
+  },
+  "n35": {
+    "plain": "n35a",
+    "guided": "n35a",
+    "ensemble": "n35b",
+    "eight": "n35c"
+  },
+  "n36": {
+    "plain": "n36a",
+    "guided": "n36a",
+    "ensemble": "n36a",
+    "eight": "n36b"
+  },
+  "n37": {
+    "plain": "n37b",
+    "guided": "n37b",
+    "ensemble": "n37b",
+    "eight": "n37a"
+  },
+  "n38": {
+    "plain": "n38b",
+    "guided": "n38b",
+    "ensemble": "n38c",
+    "eight": "n38a"
+  },
+  "n39": {
+    "plain": "n39a",
+    "guided": "n39a",
+    "ensemble": "n39c",
+    "eight": "n39b"
+  },
+  "n40": {
+    "plain": "n40a",
+    "guided": "n40a",
+    "ensemble": "n40c",
+    "eight": "n40b"
+  },
+  "n41": {
+    "plain": "n41a",
+    "guided": "n41a",
+    "ensemble": "n41b",
+    "eight": "n41c"
+  },
+  "n42": {
+    "plain": "n42a",
+    "guided": "n42a",
+    "ensemble": "n42b",
+    "eight": "n42c"
+  },
+  "n43": {
+    "plain": "n43c",
+    "guided": "n43c",
+    "ensemble": "n43b",
+    "eight": "n43a"
+  },
+  "n44": {
+    "plain": "n44b",
+    "guided": "n44b",
+    "ensemble": "n44c",
+    "eight": "n44a"
+  },
+  "n45": {
+    "plain": "n45b",
+    "guided": "n45b",
+    "ensemble": "n45a",
+    "eight": "n45c"
+  },
+  "n46": {
+    "plain": "n46c",
+    "guided": "n46c",
+    "ensemble": "n46a",
+    "eight": "n46b"
+  },
+  "n47": {
+    "plain": "n47b",
+    "guided": "n47b",
+    "ensemble": "n47b",
+    "eight": "n47a"
+  },
+  "n48": {
+    "plain": "n48b",
+    "guided": "n48b",
+    "ensemble": "n48b",
+    "eight": "n48a"
+  }
+}
