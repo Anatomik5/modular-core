@@ -1,9 +1,11 @@
 import json
 import unittest
+from unittest.mock import patch
 from examples.sensors import grayscale, contact
 from modular_core import Pipeline, Result, Hub, Space, Vector
 from modular_core.experts.finger import State, step
 from modular_core.routing.select import prepare
+from modular_core.routing.plans import GUIDE
 from modular_core.core.exchange import digest
 
 
@@ -74,6 +76,58 @@ class Integration(unittest.TestCase):
         request = app.inspect("What is 17 * 23?")
         self.assertEqual(request.prompt, request.packet.text)
         self.assertEqual(len(request.packet.skipped), 2)
+
+    def test_instruction_cost_follows_delivered_calculation(self):
+        space = Space("b" * 64, 2, "demo", "a" * 64)
+        vector = Vector(space, (0.25, 0.75))
+        for text, conflict, accepted in [
+            ("Describe the observations.", False, False),
+            ("Sum [8, 7] twice.", False, False),
+            ("What is 17 * 23?", True, False),
+            ("What is 17 * 23?", False, True),
+        ]:
+            with self.subTest(text=text, conflict=conflict):
+                app = Pipeline()
+                calls = []
+
+                def observe(q, i):
+                    calls.append(i)
+                    return Result("observation", f"sensor{i}", "v" * 88, "я" * 68, vector=vector)
+
+                if conflict:
+                    app.hub.mount("other", lambda _: Result("fact", "answer", "200", "Other"))
+                for i in range(3):
+                    app.hub.mount(f"s{i}", lambda q, i=i: observe(q, i))
+                with patch.object(app, "_calculate", wraps=app._calculate) as calculate:
+                    request = app.inspect(text)
+                calculate.assert_called_once_with(text)
+                self.assertEqual(calls, [0, 1, 2])
+                packet = request.packet
+                sources = [json.loads(row)["source"] for row in packet.records]
+                expected = ["tools", "s0", "s1"] if accepted else ["s0", "s1", "s2"]
+                self.assertEqual(sources, expected)
+                self.assertEqual(
+                    packet.vectors([space]), {n: vector for n in expected if n != "tools"}
+                )
+                self.assertEqual(request.prompt, packet.prompt() + (GUIDE if accepted else ""))
+                self.assertLessEqual(len(request.prompt.encode()), 1100)
+
+    def test_per_source_costs_add_to_reserve_only_on_delivery(self):
+        hub = Hub()
+        hub.mount("one", lambda _: Result("fact", "a", "A", "данные"))
+        hub.mount("two", lambda _: Result("fact", "b", "B", "данные"))
+        text = "Данные?"
+        full = hub.prepare(text)
+        free = 1100 - len(full.prompt().encode())
+        costs = {"one": 10, "two": free - 17}
+        self.assertEqual(hub.prepare(text, reserve=7, source_costs=costs), full)
+        smaller = hub.prepare(text, reserve=8, source_costs=costs)
+        self.assertEqual(smaller.skipped, (("two", "budget"),))
+        later = hub.prepare(text, source_costs={"one": 1100})
+        self.assertEqual(later.records, full.records[1:])
+        for invalid in (-1, True, 1.5):
+            with self.assertRaises(ValueError):
+                hub.prepare(text, source_costs={"two": invalid})
 
     def test_bound_vectors(self):
         app = Pipeline(tools=False)

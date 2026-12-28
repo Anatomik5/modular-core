@@ -1,5 +1,6 @@
 """One per-source result format and one consumer boundary. No model catalogue."""
 
+from collections.abc import Mapping
 from contextlib import closing
 from dataclasses import dataclass
 from hashlib import sha256
@@ -153,9 +154,15 @@ class Hub:
         )
         self._experts.update(other._experts)
 
-    def prepare(self, q, *, reserve=0):
+    def prepare(self, q, *, reserve=0, source_costs=None):
+        """Reserve fixed bytes plus each delivered source's extra UTF-8 bytes."""
         q = question(q)
         require(type(reserve) is int and 0 <= reserve <= 1100 - len(q.encode()))
+        require(source_costs is None or isinstance(source_costs, Mapping))
+        costs = {} if source_costs is None else dict(source_costs)
+        for name, cost in costs.items():
+            require(name in self._experts and type(cost) is int and 0 <= cost <= 1100)
+        budget = 1100 - reserve
         found = []
         skipped = []
         received = {}
@@ -198,12 +205,12 @@ class Hub:
                 skipped.append((name, "conflict"))
                 continue
             line = dump(dict(source=name, **r.fields()))
-            if (
-                len((q + "\nTool records (JSON)\n[" + ",".join([*records, line]) + "]").encode())
-                > 1100 - reserve
-            ):
+            cost = costs.get(name, 0)
+            candidate = Packet(q, (*records, line), ())
+            if len(candidate.prompt().encode()) + cost > budget:
                 skipped.append((name, "budget"))
                 continue
+            budget -= cost
             records.append(line)
             if name in received:
                 attached.append((name, received[name]))

@@ -80,7 +80,7 @@ class Pipeline:
         request_hub = Hub()
         request_hub.mount("tools", provide)
         request_hub.extend(self.hub)
-        packet = request_hub.prepare(text, reserve=len(GUIDE.encode()))
+        packet = request_hub.prepare(text, source_costs={"tools": len(GUIDE.encode())})
         guide = GUIDE if any(json.loads(row)["source"] == "tools" for row in packet.records) else ""
         return Request(
             packet, validate_prompt(packet.prompt() + guide), decision or {"verdict": "error"}
