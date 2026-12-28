@@ -23,7 +23,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | Im Ergebnis steht `16`. Rechenoperation und Begründung lassen sich vor dem Modellaufruf prüfen. |
 | `examples.sensors` | Die mittlere Helligkeit der Probe beträgt `0.500`. Nach dem Entfernen des simulierten Fingers bleiben nur die Bilddaten übrig. |
-| `unittest` | 44 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
+| `unittest` | 60 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
 
 Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. Deshalb verwendet das Beispiel eine englische Frage.
 
@@ -32,6 +32,14 @@ Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. D
 - **Austauschbare Module.** Über die [Modulschnittstelle](modules.md) binden Sie eigene Funktionen ein. Beispiele zeigen Berechnungen, Kalenderdaten, einen lokalen Lagerbestand und zwei Sensoren.
 - **Nachvollziehbare Eingaben.** Der Datenbus meldet Fehler und Konflikte. Sie sehen, welche Daten das Antwortmodell erhält, und können SQLite als dauerhaften Speicher einbinden.
 - **Lokale Ausführung.** Der Windows-Adapter hält pro Python-Interpreter einen Server aktiv. [GGUF-Modell starten](architecture.md).
+
+## Kann 4B mit Modulen eine einzelne 8B übertreffen?
+
+Bei 32 neuen Fragen erreichte **4B mit Modulen 25 und 8B allein 18 Punkte**. Mit Modulen erzielten beide Modelle 25 Punkte. Die Differenz zwischen 4B mit Modulen und 8B allein verfehlte die vorab festgelegte Signifikanzschwelle im gepaarten Test. Bei den vier allgemeinen Fragen lagen alle Varianten zweimal richtig.
+
+![Einfluss der Module](guided.svg)
+
+[Ergebnisse und Grenzen](benchmarks.md) · [GuidedPipeline](modules.md)
 
 ## Was bringen zusätzliche Fachmodule?
 

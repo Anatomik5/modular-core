@@ -76,3 +76,27 @@ assert len(packet.records) == 1
 app.hub.remove("percentages")
 assert not app.inspect("Increase 80 by 15%.").packet.records
 ```
+
+## Freie Formulierungen und Ergebnisprüfung
+
+Erstellen Sie eine `GuidedPipeline` oder führen Sie dieses Beispiel aus. Ohne `--models` zeigt der Befehl die erkannte Aufgabe, die Argumente und den Datensatz des Fachmoduls. Mit `--models models.local.toml --writer writer` starten Sie das lokale Modell.
+
+```sh
+python -m modular_core.guided "How many centimeters are in a roll of 3.4 m of fabric?"
+```
+
+`SemanticRouter` wählt anhand von Wörtern und Kontext ein Fachgebiet. `ArgumentExtractor` ordnet Zahlen und Einheiten ihren Rollen zu und übergibt dem vorhandenen Rechner eine kurze Anfrage. Beide verwenden Regeln für Englisch und Russisch. Bei Mehrdeutigkeit kann der Datensatz fehlen.
+
+```python
+from modular_core.guided import GuidedPipeline
+
+app = GuidedPipeline()
+request = app.inspect("How many centimeters are in a roll of 3.4 m of fabric?")
+assert request.decision["guidance"]["route"] == "units"
+check = app.verify(request, "34 cm")
+assert check["status"] == "corrected" and "340 cm" in check["text"]
+```
+
+`AnswerVerifier` vergleicht das genannte Ergebnis mit einer einzelnen nachvollziehbaren Rechnung. Bei einem eindeutigen Widerspruch gibt er die Rechnung zurück (`corrected`). `supported` bedeutet Übereinstimmung, `uncertain` eine unklare Aussage, `abstain` unzureichende Belege. In diesen drei Fällen bleibt der Text erhalten. Die Prüfung umfasst weder die gesamte Begründung noch das Verständnis der Frage.
+
+`answer()` speichert die ursprüngliche Antwort in `raw_text`, das Ergebnis in `text` und Entscheidung und Grund in `verification`. Eigene Komponenten für `router`, `extractor` oder `verifier` lassen sich einzeln einsetzen. `GuidedPipeline(verifier=None)` deaktiviert die Prüfung. Bestehende Anwendungen mit `Pipeline` bleiben unverändert.

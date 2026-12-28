@@ -73,3 +73,27 @@ assert len(packet.records) == 1
 app.hub.remove("percentages")
 assert not app.inspect("Increase 80 by 15%.").packet.records
 ```
+
+## Natural phrasing and result checks
+
+Create a `GuidedPipeline` in your application or run the example below. Without `--models` the command shows the candidate task, bound arguments and specialist record. Add `--models models.local.toml --writer writer` to run a local model.
+
+```sh
+python -m modular_core.guided "How many centimeters are in a roll of 3.4 m of fabric?"
+```
+
+`SemanticRouter` uses words and context to choose a task family. `ArgumentExtractor` assigns numbers and units to roles and sends a short request to an existing solver. Both use English and Russian rules. Ambiguous requests can yield no record.
+
+```python
+from modular_core.guided import GuidedPipeline
+
+app = GuidedPipeline()
+request = app.inspect("How many centimeters are in a roll of 3.4 m of fabric?")
+assert request.decision["guidance"]["route"] == "units"
+check = app.verify(request, "34 cm")
+assert check["status"] == "corrected" and "340 cm" in check["text"]
+```
+
+`AnswerVerifier` compares the stated number with a single reproducible calculation. On a clear conflict it returns the calculation (`corrected`). `supported` means the result matches, `uncertain` marks an ambiguous claim and `abstain` means there is insufficient evidence. These three statuses preserve the text. The check covers neither the full explanation nor the interpretation of the question.
+
+`answer()` retains the original reply in `raw_text`, the final answer in `text` and the decision and reason in `verification`. Supply your own `router`, `extractor` or `verifier` independently. Use `GuidedPipeline(verifier=None)` to disable verification. Existing `Pipeline` applications keep their behavior.

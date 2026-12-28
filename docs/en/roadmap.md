@@ -22,7 +22,9 @@ Which tasks can a small local model with specialists handle in place of a larger
 
 Use `--specialists` for conversions, percentages and clock intervals. In [trial 02](benchmarks.md) the new providers changed writer input on only 2 of 12 targeted requests. Both writers already answered those correctly. Total scores on 30 fresh requests matched the prior configuration.
 
-**Next experiment** — separate intent recognition from calculation. Compare the current rules with a pluggable parser that supplies an operation, arguments and constraints. On unseen wording, measure useful calls, misleading records and final answer quality. Keep disclosed cases for regression testing.
+**Trial 03.** In `GuidedPipeline`, routing, argument extraction and numeric verification are separate. On the same 18 new target questions, the previous setup delivered 0 calculations and the new one delivered 12. The three specialists did not activate on the 14 transfer and control cases.
+
+**Next experiment.** Test inverse questions, mixed units, explicit requests to avoid calculation and missing conditions on fresh cases. Compare against abstention. Count harmful edits and losses on ordinary questions separately.
 
 ## Planned work in priority order
 

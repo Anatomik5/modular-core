@@ -73,3 +73,27 @@ assert len(packet.records) == 1
 app.hub.remove("percentages")
 assert not app.inspect("Increase 80 by 15%.").packet.records
 ```
+
+## Запрос своими словами и проверка результата
+
+Подключите `GuidedPipeline` вместо `Pipeline` в приложении или вызовите пример из терминала. Без `--models` видны выбранная задача, преобразованные аргументы и запись специалиста. Для локальной модели добавьте `--models models.local.toml --writer writer`.
+
+```sh
+python -m modular_core.guided "В рулоне 3,4 м ткани. Сколько это в сантиметрах?"
+```
+
+`SemanticRouter` выбирает тип задачи по словам и контексту. `ArgumentExtractor` определяет роли чисел и единиц и передаёт короткий запрос прежнему вычислителю. Оба компонента используют правила для русского и английского. Для неоднозначного запроса запись может отсутствовать.
+
+```python
+from modular_core.guided import GuidedPipeline
+
+app = GuidedPipeline()
+request = app.inspect("В рулоне 3,4 м ткани. Сколько это в сантиметрах?")
+assert request.decision["guidance"]["route"] == "units"
+check = app.verify(request, "Ответ 34 см.")
+assert check["status"] == "corrected" and "340 cm" in check["text"]
+```
+
+`AnswerVerifier` сопоставляет числовой итог с одним воспроизводимым расчётом. При явном расхождении он возвращает расчёт (`corrected`). `supported` означает совпадение результата, `uncertain` — неясный ответ, `abstain` — недостаточно оснований для проверки. Последние три состояния сохраняют текст. Само объяснение и правильность понимания вопроса остаются за границами этой проверки.
+
+`answer()` сохраняет исходный текст в `raw_text`, итог в `text`, а решение и причину в `verification`. Передайте свой `router`, `extractor` или `verifier` по отдельности. Отключить проверку можно через `GuidedPipeline(verifier=None)`. Остальные приложения продолжают использовать `Pipeline` без изменений.

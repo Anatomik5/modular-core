@@ -25,7 +25,9 @@ Für welche Aufgaben kann ein kleines lokales Modell mit Spezialmodulen ein grö
 
 Mit `--specialists` stehen Einheiten, Prozentrechnung und Zeitspannen zur Verfügung. In [Versuch 02](benchmarks.md) änderten die neuen Module die Modelleingabe nur bei 2 von 12 passenden Fragen. Beide Modelle beantworteten diese ohnehin richtig. Bei 30 neuen Aufgaben blieb die Gesamtpunktzahl gegenüber der vorherigen Konfiguration unverändert.
 
-**Nächster Versuch** — Absichtserkennung und Berechnung trennen. Die bisherigen Regeln mit einem austauschbaren Parser für Rechenart, Argumente und Bedingungen vergleichen. An neuen Formulierungen messen, welche Aufrufe helfen, welche Hinweise irreführen und wie sich die Antwortqualität ändert. Veröffentlichte Aufgaben bleiben Regressionstests.
+**Versuch 03.** `GuidedPipeline` trennt Aufgabenauswahl, Argumenterkennung und Ergebnisprüfung. Bei denselben 18 neuen Fachfragen lieferte die vorherige Version 0 und die neue 12 Berechnungen. Bei den 14 Transfer- und Kontrollaufgaben blieben die drei Fachmodule inaktiv.
+
+**Nächster Versuch.** Umkehraufgaben, gemischte Einheiten, ausdrücklichen Verzicht auf Berechnungen und fehlende Angaben an neuen Fällen prüfen. Mit einem Verzicht auf die Berechnung vergleichen. Schädliche Korrekturen und Verluste bei allgemeinen Fragen getrennt zählen.
 
 ## Geplante Arbeiten nach Priorität
 

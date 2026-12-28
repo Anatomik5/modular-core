@@ -1,0 +1,848 @@
+{
+  "primary": {
+    "wins": [
+      "h04",
+      "h08",
+      "h10",
+      "h13",
+      "h17",
+      "h25",
+      "h26",
+      "h28",
+      "h31"
+    ],
+    "losses": [
+      "h15",
+      "h32"
+    ],
+    "ties": 21,
+    "changed": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "h25",
+      "h26",
+      "h27",
+      "h28",
+      "h29",
+      "h30",
+      "h31",
+      "h32"
+    ],
+    "p": 0.0654296875
+  },
+  "scores": {
+    "four_plain": {
+      "total": 19,
+      "target": 13,
+      "transfer": 6,
+      "groups": {
+        "units": 4,
+        "percentages": 6,
+        "intervals": 3,
+        "edge": 4,
+        "legacy": 0,
+        "general": 2
+      },
+      "langs": {
+        "ru": 11,
+        "en": 8
+      },
+      "specialists": [],
+      "on_target": [],
+      "outside_target": [],
+      "limits": 1,
+      "median_ms": 8189.965,
+      "p95_ms": 12563.226
+    },
+    "four_prior": {
+      "total": 23,
+      "target": 13,
+      "transfer": 10,
+      "groups": {
+        "units": 4,
+        "percentages": 6,
+        "intervals": 3,
+        "edge": 4,
+        "legacy": 4,
+        "general": 2
+      },
+      "langs": {
+        "ru": 13,
+        "en": 10
+      },
+      "specialists": [],
+      "on_target": [],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 8193.198,
+      "p95_ms": 13595.305
+    },
+    "four_raw": {
+      "total": 24,
+      "target": 14,
+      "transfer": 10,
+      "groups": {
+        "units": 5,
+        "percentages": 6,
+        "intervals": 3,
+        "edge": 4,
+        "legacy": 4,
+        "general": 2
+      },
+      "langs": {
+        "ru": 13,
+        "en": 11
+      },
+      "specialists": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "on_target": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 8820.95,
+      "p95_ms": 13594.95
+    },
+    "four_guided": {
+      "total": 25,
+      "target": 15,
+      "transfer": 10,
+      "groups": {
+        "units": 5,
+        "percentages": 6,
+        "intervals": 4,
+        "edge": 4,
+        "legacy": 4,
+        "general": 2
+      },
+      "langs": {
+        "ru": 13,
+        "en": 12
+      },
+      "specialists": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "on_target": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 8820.952,
+      "p95_ms": 13594.954
+    },
+    "eight_plain": {
+      "total": 18,
+      "target": 11,
+      "transfer": 7,
+      "groups": {
+        "units": 4,
+        "percentages": 4,
+        "intervals": 3,
+        "edge": 4,
+        "legacy": 1,
+        "general": 2
+      },
+      "langs": {
+        "ru": 10,
+        "en": 8
+      },
+      "specialists": [],
+      "on_target": [],
+      "outside_target": [],
+      "limits": 2,
+      "median_ms": 17643.12,
+      "p95_ms": 30787.866
+    },
+    "eight_prior": {
+      "total": 20,
+      "target": 11,
+      "transfer": 9,
+      "groups": {
+        "units": 4,
+        "percentages": 4,
+        "intervals": 3,
+        "edge": 4,
+        "legacy": 3,
+        "general": 2
+      },
+      "langs": {
+        "ru": 11,
+        "en": 9
+      },
+      "specialists": [],
+      "on_target": [],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 17645.982,
+      "p95_ms": 26785.662
+    },
+    "eight_raw": {
+      "total": 25,
+      "target": 16,
+      "transfer": 9,
+      "groups": {
+        "units": 5,
+        "percentages": 5,
+        "intervals": 6,
+        "edge": 4,
+        "legacy": 3,
+        "general": 2
+      },
+      "langs": {
+        "ru": 13,
+        "en": 12
+      },
+      "specialists": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "on_target": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 17692.526,
+      "p95_ms": 26780.992
+    },
+    "eight_guided": {
+      "total": 25,
+      "target": 16,
+      "transfer": 9,
+      "groups": {
+        "units": 5,
+        "percentages": 5,
+        "intervals": 6,
+        "edge": 4,
+        "legacy": 3,
+        "general": 2
+      },
+      "langs": {
+        "ru": 13,
+        "en": 12
+      },
+      "specialists": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "on_target": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18"
+      ],
+      "outside_target": [],
+      "limits": 0,
+      "median_ms": 17692.863,
+      "p95_ms": 26780.995
+    }
+  },
+  "effects": {
+    "four": {
+      "previous": {
+        "wins": [
+          "h25",
+          "h26",
+          "h27",
+          "h28"
+        ],
+        "losses": [],
+        "ties": 28,
+        "changed": [
+          "h25",
+          "h26",
+          "h27",
+          "h28"
+        ]
+      },
+      "routing": {
+        "wins": [
+          "h04"
+        ],
+        "losses": [],
+        "ties": 31,
+        "changed": [
+          "h01",
+          "h04",
+          "h06",
+          "h07",
+          "h08",
+          "h11",
+          "h13",
+          "h14",
+          "h16",
+          "h17",
+          "h18"
+        ]
+      },
+      "verification": {
+        "wins": [
+          "h14"
+        ],
+        "losses": [],
+        "ties": 31,
+        "changed": [
+          "h14"
+        ]
+      },
+      "net": {
+        "wins": [
+          "h04",
+          "h14"
+        ],
+        "losses": [],
+        "ties": 30,
+        "changed": [
+          "h01",
+          "h04",
+          "h06",
+          "h07",
+          "h08",
+          "h11",
+          "h13",
+          "h14",
+          "h16",
+          "h17",
+          "h18"
+        ]
+      },
+      "checks": {
+        "h01": "supported",
+        "h02": "abstain",
+        "h03": "abstain",
+        "h04": "uncertain",
+        "h05": "supported",
+        "h06": "supported",
+        "h07": "supported",
+        "h08": "supported",
+        "h09": "abstain",
+        "h10": "abstain",
+        "h11": "supported",
+        "h12": "abstain",
+        "h13": "supported",
+        "h14": "corrected",
+        "h15": "abstain",
+        "h16": "supported",
+        "h17": "supported",
+        "h18": "supported",
+        "h19": "abstain",
+        "h20": "abstain",
+        "h21": "abstain",
+        "h22": "abstain",
+        "h23": "abstain",
+        "h24": "abstain",
+        "h25": "abstain",
+        "h26": "abstain",
+        "h27": "abstain",
+        "h28": "abstain",
+        "h29": "abstain",
+        "h30": "abstain",
+        "h31": "abstain",
+        "h32": "abstain"
+      }
+    },
+    "eight": {
+      "previous": {
+        "wins": [
+          "h25",
+          "h26"
+        ],
+        "losses": [],
+        "ties": 30,
+        "changed": [
+          "h25",
+          "h26",
+          "h27",
+          "h28"
+        ]
+      },
+      "routing": {
+        "wins": [
+          "h04",
+          "h08",
+          "h13",
+          "h16",
+          "h17"
+        ],
+        "losses": [],
+        "ties": 27,
+        "changed": [
+          "h01",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h11",
+          "h13",
+          "h14",
+          "h16",
+          "h17",
+          "h18"
+        ]
+      },
+      "verification": {
+        "wins": [],
+        "losses": [],
+        "ties": 32,
+        "changed": []
+      },
+      "net": {
+        "wins": [
+          "h04",
+          "h08",
+          "h13",
+          "h16",
+          "h17"
+        ],
+        "losses": [],
+        "ties": 27,
+        "changed": [
+          "h01",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h11",
+          "h13",
+          "h14",
+          "h16",
+          "h17",
+          "h18"
+        ]
+      },
+      "checks": {
+        "h01": "uncertain",
+        "h02": "abstain",
+        "h03": "abstain",
+        "h04": "uncertain",
+        "h05": "supported",
+        "h06": "uncertain",
+        "h07": "supported",
+        "h08": "supported",
+        "h09": "abstain",
+        "h10": "abstain",
+        "h11": "supported",
+        "h12": "abstain",
+        "h13": "supported",
+        "h14": "supported",
+        "h15": "abstain",
+        "h16": "supported",
+        "h17": "supported",
+        "h18": "supported",
+        "h19": "abstain",
+        "h20": "abstain",
+        "h21": "abstain",
+        "h22": "abstain",
+        "h23": "abstain",
+        "h24": "abstain",
+        "h25": "abstain",
+        "h26": "abstain",
+        "h27": "abstain",
+        "h28": "abstain",
+        "h29": "abstain",
+        "h30": "abstain",
+        "h31": "abstain",
+        "h32": "abstain"
+      }
+    }
+  },
+  "resources": {
+    "control_eight": {
+      "calls": 36,
+      "peak_tree_mib": 4658.7,
+      "peak_server_mib": 4600.4,
+      "cold_ms": 10424.3
+    },
+    "control_four": {
+      "calls": 36,
+      "peak_tree_mib": 2750.0,
+      "peak_server_mib": 2691.7,
+      "cold_ms": 5558.08
+    },
+    "guided_four": {
+      "calls": 12,
+      "peak_tree_mib": 2749.9,
+      "peak_server_mib": 2690.8,
+      "cold_ms": 5488.07
+    },
+    "guided_eight": {
+      "calls": 12,
+      "peak_tree_mib": 4656.7,
+      "peak_server_mib": 4598.7,
+      "cold_ms": 13035.92
+    }
+  },
+  "main": {
+    "four_guided vs eight_plain": {
+      "wins": [
+        "h04",
+        "h08",
+        "h10",
+        "h13",
+        "h17",
+        "h25",
+        "h26",
+        "h28",
+        "h31"
+      ],
+      "losses": [
+        "h15",
+        "h32"
+      ],
+      "ties": 21,
+      "changed": [
+        "h01",
+        "h02",
+        "h03",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h09",
+        "h10",
+        "h11",
+        "h12",
+        "h13",
+        "h14",
+        "h15",
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h25",
+        "h26",
+        "h27",
+        "h28",
+        "h29",
+        "h30",
+        "h31",
+        "h32"
+      ]
+    },
+    "four_guided vs four_plain": {
+      "wins": [
+        "h04",
+        "h14",
+        "h25",
+        "h26",
+        "h27",
+        "h28"
+      ],
+      "losses": [],
+      "ties": 26,
+      "changed": [
+        "h01",
+        "h04",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18",
+        "h25",
+        "h26",
+        "h27",
+        "h28"
+      ]
+    },
+    "four_guided vs eight_guided": {
+      "wins": [
+        "h10",
+        "h28",
+        "h31"
+      ],
+      "losses": [
+        "h15",
+        "h16",
+        "h32"
+      ],
+      "ties": 26,
+      "changed": [
+        "h01",
+        "h02",
+        "h03",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h09",
+        "h10",
+        "h11",
+        "h12",
+        "h13",
+        "h14",
+        "h15",
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h25",
+        "h26",
+        "h27",
+        "h28",
+        "h29",
+        "h30",
+        "h31",
+        "h32"
+      ]
+    },
+    "eight_plain vs four_plain": {
+      "wins": [
+        "h14",
+        "h15",
+        "h27",
+        "h32"
+      ],
+      "losses": [
+        "h08",
+        "h10",
+        "h13",
+        "h17",
+        "h31"
+      ],
+      "ties": 23,
+      "changed": [
+        "h01",
+        "h02",
+        "h03",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h09",
+        "h10",
+        "h11",
+        "h12",
+        "h13",
+        "h14",
+        "h15",
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h25",
+        "h26",
+        "h27",
+        "h28",
+        "h29",
+        "h30",
+        "h31",
+        "h32"
+      ]
+    },
+    "eight_plain vs eight_guided": {
+      "wins": [],
+      "losses": [
+        "h04",
+        "h08",
+        "h13",
+        "h16",
+        "h17",
+        "h25",
+        "h26"
+      ],
+      "ties": 25,
+      "changed": [
+        "h01",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h11",
+        "h13",
+        "h14",
+        "h16",
+        "h17",
+        "h18",
+        "h25",
+        "h26",
+        "h27",
+        "h28"
+      ]
+    },
+    "four_plain vs eight_guided": {
+      "wins": [
+        "h10",
+        "h31"
+      ],
+      "losses": [
+        "h04",
+        "h14",
+        "h15",
+        "h16",
+        "h25",
+        "h26",
+        "h27",
+        "h32"
+      ],
+      "ties": 22,
+      "changed": [
+        "h01",
+        "h02",
+        "h03",
+        "h04",
+        "h05",
+        "h06",
+        "h07",
+        "h08",
+        "h09",
+        "h10",
+        "h11",
+        "h12",
+        "h13",
+        "h14",
+        "h15",
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h25",
+        "h26",
+        "h27",
+        "h28",
+        "h29",
+        "h30",
+        "h31",
+        "h32"
+      ]
+    }
+  },
+  "comparisons": 256,
+  "calls": 96,
+  "unique": 96,
+  "agreement": 96
+}

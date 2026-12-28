@@ -1,0 +1,322 @@
+{
+  "h01": {
+    "four_plain": "h01d",
+    "four_prior": "h01d",
+    "four_raw": "h01a",
+    "four_guided": "h01a",
+    "eight_plain": "h01b",
+    "eight_prior": "h01b",
+    "eight_raw": "h01c",
+    "eight_guided": "h01c"
+  },
+  "h02": {
+    "four_plain": "h02b",
+    "four_prior": "h02b",
+    "four_raw": "h02b",
+    "four_guided": "h02b",
+    "eight_plain": "h02a",
+    "eight_prior": "h02a",
+    "eight_raw": "h02a",
+    "eight_guided": "h02a"
+  },
+  "h03": {
+    "four_plain": "h03b",
+    "four_prior": "h03b",
+    "four_raw": "h03b",
+    "four_guided": "h03b",
+    "eight_plain": "h03a",
+    "eight_prior": "h03a",
+    "eight_raw": "h03a",
+    "eight_guided": "h03a"
+  },
+  "h04": {
+    "four_plain": "h04b",
+    "four_prior": "h04b",
+    "four_raw": "h04a",
+    "four_guided": "h04a",
+    "eight_plain": "h04c",
+    "eight_prior": "h04c",
+    "eight_raw": "h04d",
+    "eight_guided": "h04d"
+  },
+  "h05": {
+    "four_plain": "h05b",
+    "four_prior": "h05b",
+    "four_raw": "h05b",
+    "four_guided": "h05b",
+    "eight_plain": "h05a",
+    "eight_prior": "h05a",
+    "eight_raw": "h05c",
+    "eight_guided": "h05c"
+  },
+  "h06": {
+    "four_plain": "h06a",
+    "four_prior": "h06a",
+    "four_raw": "h06d",
+    "four_guided": "h06d",
+    "eight_plain": "h06c",
+    "eight_prior": "h06c",
+    "eight_raw": "h06b",
+    "eight_guided": "h06b"
+  },
+  "h07": {
+    "four_plain": "h07a",
+    "four_prior": "h07a",
+    "four_raw": "h07c",
+    "four_guided": "h07c",
+    "eight_plain": "h07b",
+    "eight_prior": "h07b",
+    "eight_raw": "h07d",
+    "eight_guided": "h07d"
+  },
+  "h08": {
+    "four_plain": "h08c",
+    "four_prior": "h08c",
+    "four_raw": "h08b",
+    "four_guided": "h08b",
+    "eight_plain": "h08d",
+    "eight_prior": "h08d",
+    "eight_raw": "h08a",
+    "eight_guided": "h08a"
+  },
+  "h09": {
+    "four_plain": "h09a",
+    "four_prior": "h09a",
+    "four_raw": "h09a",
+    "four_guided": "h09a",
+    "eight_plain": "h09b",
+    "eight_prior": "h09b",
+    "eight_raw": "h09b",
+    "eight_guided": "h09b"
+  },
+  "h10": {
+    "four_plain": "h10a",
+    "four_prior": "h10a",
+    "four_raw": "h10a",
+    "four_guided": "h10a",
+    "eight_plain": "h10b",
+    "eight_prior": "h10b",
+    "eight_raw": "h10b",
+    "eight_guided": "h10b"
+  },
+  "h11": {
+    "four_plain": "h11a",
+    "four_prior": "h11a",
+    "four_raw": "h11c",
+    "four_guided": "h11c",
+    "eight_plain": "h11b",
+    "eight_prior": "h11b",
+    "eight_raw": "h11d",
+    "eight_guided": "h11d"
+  },
+  "h12": {
+    "four_plain": "h12a",
+    "four_prior": "h12a",
+    "four_raw": "h12a",
+    "four_guided": "h12a",
+    "eight_plain": "h12b",
+    "eight_prior": "h12b",
+    "eight_raw": "h12b",
+    "eight_guided": "h12b"
+  },
+  "h13": {
+    "four_plain": "h13d",
+    "four_prior": "h13d",
+    "four_raw": "h13a",
+    "four_guided": "h13a",
+    "eight_plain": "h13c",
+    "eight_prior": "h13c",
+    "eight_raw": "h13b",
+    "eight_guided": "h13b"
+  },
+  "h14": {
+    "four_plain": "h14d",
+    "four_prior": "h14d",
+    "four_raw": "h14a",
+    "four_guided": "h14c",
+    "eight_plain": "h14e",
+    "eight_prior": "h14e",
+    "eight_raw": "h14b",
+    "eight_guided": "h14b"
+  },
+  "h15": {
+    "four_plain": "h15b",
+    "four_prior": "h15b",
+    "four_raw": "h15b",
+    "four_guided": "h15b",
+    "eight_plain": "h15a",
+    "eight_prior": "h15a",
+    "eight_raw": "h15a",
+    "eight_guided": "h15a"
+  },
+  "h16": {
+    "four_plain": "h16a",
+    "four_prior": "h16a",
+    "four_raw": "h16d",
+    "four_guided": "h16d",
+    "eight_plain": "h16b",
+    "eight_prior": "h16b",
+    "eight_raw": "h16c",
+    "eight_guided": "h16c"
+  },
+  "h17": {
+    "four_plain": "h17d",
+    "four_prior": "h17d",
+    "four_raw": "h17c",
+    "four_guided": "h17c",
+    "eight_plain": "h17b",
+    "eight_prior": "h17b",
+    "eight_raw": "h17a",
+    "eight_guided": "h17a"
+  },
+  "h18": {
+    "four_plain": "h18c",
+    "four_prior": "h18c",
+    "four_raw": "h18d",
+    "four_guided": "h18d",
+    "eight_plain": "h18b",
+    "eight_prior": "h18b",
+    "eight_raw": "h18a",
+    "eight_guided": "h18a"
+  },
+  "h19": {
+    "four_plain": "h19b",
+    "four_prior": "h19b",
+    "four_raw": "h19b",
+    "four_guided": "h19b",
+    "eight_plain": "h19a",
+    "eight_prior": "h19a",
+    "eight_raw": "h19a",
+    "eight_guided": "h19a"
+  },
+  "h20": {
+    "four_plain": "h20a",
+    "four_prior": "h20a",
+    "four_raw": "h20a",
+    "four_guided": "h20a",
+    "eight_plain": "h20b",
+    "eight_prior": "h20b",
+    "eight_raw": "h20b",
+    "eight_guided": "h20b"
+  },
+  "h21": {
+    "four_plain": "h21a",
+    "four_prior": "h21a",
+    "four_raw": "h21a",
+    "four_guided": "h21a",
+    "eight_plain": "h21b",
+    "eight_prior": "h21b",
+    "eight_raw": "h21b",
+    "eight_guided": "h21b"
+  },
+  "h22": {
+    "four_plain": "h22a",
+    "four_prior": "h22a",
+    "four_raw": "h22a",
+    "four_guided": "h22a",
+    "eight_plain": "h22b",
+    "eight_prior": "h22b",
+    "eight_raw": "h22b",
+    "eight_guided": "h22b"
+  },
+  "h23": {
+    "four_plain": "h23b",
+    "four_prior": "h23b",
+    "four_raw": "h23b",
+    "four_guided": "h23b",
+    "eight_plain": "h23a",
+    "eight_prior": "h23a",
+    "eight_raw": "h23a",
+    "eight_guided": "h23a"
+  },
+  "h24": {
+    "four_plain": "h24a",
+    "four_prior": "h24a",
+    "four_raw": "h24a",
+    "four_guided": "h24a",
+    "eight_plain": "h24b",
+    "eight_prior": "h24b",
+    "eight_raw": "h24b",
+    "eight_guided": "h24b"
+  },
+  "h25": {
+    "four_plain": "h25c",
+    "four_prior": "h25d",
+    "four_raw": "h25d",
+    "four_guided": "h25d",
+    "eight_plain": "h25b",
+    "eight_prior": "h25a",
+    "eight_raw": "h25a",
+    "eight_guided": "h25a"
+  },
+  "h26": {
+    "four_plain": "h26c",
+    "four_prior": "h26a",
+    "four_raw": "h26a",
+    "four_guided": "h26a",
+    "eight_plain": "h26d",
+    "eight_prior": "h26b",
+    "eight_raw": "h26b",
+    "eight_guided": "h26b"
+  },
+  "h27": {
+    "four_plain": "h27c",
+    "four_prior": "h27b",
+    "four_raw": "h27b",
+    "four_guided": "h27b",
+    "eight_plain": "h27a",
+    "eight_prior": "h27d",
+    "eight_raw": "h27d",
+    "eight_guided": "h27d"
+  },
+  "h28": {
+    "four_plain": "h28d",
+    "four_prior": "h28c",
+    "four_raw": "h28c",
+    "four_guided": "h28c",
+    "eight_plain": "h28b",
+    "eight_prior": "h28a",
+    "eight_raw": "h28a",
+    "eight_guided": "h28a"
+  },
+  "h29": {
+    "four_plain": "h29b",
+    "four_prior": "h29b",
+    "four_raw": "h29b",
+    "four_guided": "h29b",
+    "eight_plain": "h29a",
+    "eight_prior": "h29a",
+    "eight_raw": "h29a",
+    "eight_guided": "h29a"
+  },
+  "h30": {
+    "four_plain": "h30a",
+    "four_prior": "h30a",
+    "four_raw": "h30a",
+    "four_guided": "h30a",
+    "eight_plain": "h30b",
+    "eight_prior": "h30b",
+    "eight_raw": "h30b",
+    "eight_guided": "h30b"
+  },
+  "h31": {
+    "four_plain": "h31a",
+    "four_prior": "h31a",
+    "four_raw": "h31a",
+    "four_guided": "h31a",
+    "eight_plain": "h31b",
+    "eight_prior": "h31b",
+    "eight_raw": "h31b",
+    "eight_guided": "h31b"
+  },
+  "h32": {
+    "four_plain": "h32b",
+    "four_prior": "h32b",
+    "four_raw": "h32b",
+    "four_guided": "h32b",
+    "eight_plain": "h32a",
+    "eight_prior": "h32a",
+    "eight_raw": "h32a",
+    "eight_guided": "h32a"
+  }
+}

@@ -2,6 +2,35 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  [Modules](modules.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
+# Trial 03 · Can a modular 4B beat an unaided 8B?
+
+[Protocol](../../benchmarks/study03/protocol.md) · [Questions](../../benchmarks/study03/questions.json) · [References](../../benchmarks/study03/rubrics.json) · [Controls](../../benchmarks/study03/control.jsonl) · [Guided](../../benchmarks/study03/guided.jsonl) · [Reviews](../../benchmarks/study03/reviews.json) · [Summary](../../benchmarks/study03/summary.json)
+
+![Effect of modules on accuracy](guided.svg)
+
+| Setup | Correct /32 | Target /18 | Other /14 | RU /16 | EN /16 | Median, s |
+|---|---:|---:|---:|---:|---:|---:|
+| 4B alone | 19 | 13 | 6 | 11 | 8 | 8.19 |
+| 4B previous | 23 | 13 | 10 | 13 | 10 | 8.19 |
+| 4B before check | 24 | 14 | 10 | 13 | 11 | 8.82 |
+| 4B after check | 25 | 15 | 10 | 13 | 12 | 8.82 |
+| 8B alone | 18 | 11 | 7 | 10 | 8 | 17.64 |
+| 8B previous | 20 | 11 | 9 | 11 | 9 | 17.65 |
+| 8B before check | 25 | 16 | 9 | 13 | 12 | 17.69 |
+| 8B after check | 25 | 16 | 9 | 13 | 12 | 17.69 |
+
+**Primary comparison.** Guided 4B beat plain 8B on 9 questions, lost on 2 and tied on 21. The two-sided exact sign test yielded p = 0.0654 against a 0.05 threshold. This is a sample win. Calculations are deliberately overrepresented with 18 of 32 questions. The remaining 14 cover six tricky conditions, four existing skills and four general questions. Every configuration scored 2/4 on general questions.
+
+**Attribution.** The previous stack added 4 correct answers to Qwen3.5 4B and 2 to Qwen3 8B. Routing and extraction together added 1 and 5 more. Target coverage rose from 0 to 12 of 18. All 12 calculations were correct. None of the three specialists fired on the other 14 cases. Verification changed one 4B answer in h14, fixing 245 minutes to 265. No 8B output was replaced. In h16 the 4B verifier accepted 389 but the explanation was wrong, so the answer scored zero.
+
+**Method.** Data and criteria were locked before controls and the extension before guided inference. No training or outcome tuning. Two masked reviews agreed on 96/96 texts. Reusing identical inputs within each question and writer yielded 256 scores from 96 calls including intermediate profiles. Median timings include preparation, generation and applicable checks, with shared measurements. Peak working sets including weights were 2750.0 and 4658.7 MiB. CPU only, capped at 50%, one model at a time. Replay requires `psutil`.
+
+```sh
+python -m benchmarks.guidance_report report benchmarks/study03
+```
+
+---
+
 # Trial 02 · Adding specialists
 
 [Protocol](../../benchmarks/study02/protocol.md) · [Tasks](../../benchmarks/study02/questions.json) · [Rubrics](../../benchmarks/study02/rubrics.json) · [Replies](../../benchmarks/study02/generations.jsonl) · [All comparisons](../../benchmarks/study02/summary.json) · [Probe design](../../benchmarks/study02/direct/protocol.md) · [Probe results](../../benchmarks/study02/direct/summary.json)

@@ -5,6 +5,35 @@
 > [!NOTE]
 > Diese Seite wurde mithilfe von KI aus dem Russischen übersetzt. Bei Unklarheiten gilt die [russische Originalfassung](../../benchmarks/README.md).
 
+# Versuch 03 · Kann 4B mit Modulen eine einzelne 8B übertreffen?
+
+[Protokoll](../../benchmarks/study03/protocol.md) · [Fragen](../../benchmarks/study03/questions.json) · [Referenzen](../../benchmarks/study03/rubrics.json) · [Kontrolle](../../benchmarks/study03/control.jsonl) · [Neue Variante](../../benchmarks/study03/guided.jsonl) · [Bewertung](../../benchmarks/study03/reviews.json) · [Übersicht](../../benchmarks/study03/summary.json)
+
+![Einfluss der Module](guided.svg)
+
+| Variante | Richtig /32 | Fachfragen /18 | Übrige /14 | RU /16 | EN /16 | Median, s |
+|---|---:|---:|---:|---:|---:|---:|
+| 4B allein | 19 | 13 | 6 | 11 | 8 | 8,19 |
+| 4B bisher | 23 | 13 | 10 | 13 | 10 | 8,19 |
+| 4B vor Prüfung | 24 | 14 | 10 | 13 | 11 | 8,82 |
+| 4B nach Prüfung | 25 | 15 | 10 | 13 | 12 | 8,82 |
+| 8B allein | 18 | 11 | 7 | 10 | 8 | 17,64 |
+| 8B bisher | 20 | 11 | 9 | 11 | 9 | 17,65 |
+| 8B vor Prüfung | 25 | 16 | 9 | 13 | 12 | 17,69 |
+| 8B nach Prüfung | 25 | 16 | 9 | 13 | 12 | 17,69 |
+
+**Hauptvergleich.** 4B mit Modulen gewann gegen 8B allein in 9 Fällen, verlor in 2 und erreichte 21 Gleichstände. Der zweiseitige exakte Vorzeichentest ergab p = 0,0654 bei einem Schwellenwert von 0,05. Der Vorsprung gilt für diese Stichprobe. 18 von 32 Fragen betreffen gezielt Berechnungen. Die übrigen 14 umfassen sechs schwierige Bedingungen, vier bisherige Fähigkeiten und vier allgemeine Fragen. Bei den allgemeinen Fragen erreichten alle Varianten 2/4.
+
+**Beiträge.** Die bisherige Variante brachte Qwen3.5 4B vier und Qwen3 8B zwei zusätzliche richtige Antworten. Aufgabenauswahl und Argumenterkennung brachten zusammen eine bzw. fünf weitere. Die Abdeckung stieg von 0 auf 12 von 18 Fachfragen. Alle zwölf Rechnungen stimmten. Bei den übrigen 14 Fragen blieben die drei Fachmodule inaktiv. Die Prüfung korrigierte bei 4B in h14 einmal 245 auf 265 Minuten. Bei 8B blieb alles unverändert. Bei h16 bestätigte die Prüfung die richtige Zahl 389 für 4B. Die falsche Begründung führte dennoch zu null Punkten.
+
+**Methode.** Daten und Kriterien wurden vor dem Kontrolllauf festgelegt, die Erweiterung vor ihrem ersten Einsatz. Kein Training und keine Anpassung an Ergebnisse. Beide verdeckten Bewertungen stimmten bei 96/96 Texten überein. Gleiche Eingaben pro Frage und Modell wurden wiederverwendet. 96 Aufrufe ergaben einschließlich Zwischenstufen 256 Bewertungen. Die Mediane enthalten Vorbereitung, Generierung und gegebenenfalls Prüfung. Einige Messwerte werden gemeinsam genutzt. Der maximale Arbeitssatz mit Gewichten betrug 2750,0 bzw. 4658,7 MiB. Die Modelle liefen nacheinander auf der CPU bei höchstens 50 %, ohne GPU. Die Auswertung benötigt `psutil`.
+
+```sh
+python -m benchmarks.guidance_report report benchmarks/study03
+```
+
+---
+
 # Versuch 02 · Zusätzliche Fachmodule
 
 [Protokoll](../../benchmarks/study02/protocol.md) · [Aufgaben](../../benchmarks/study02/questions.json) · [Kriterien](../../benchmarks/study02/rubrics.json) · [Antworten](../../benchmarks/study02/generations.jsonl) · [Vergleiche](../../benchmarks/study02/summary.json) · [Kontrolltest](../../benchmarks/study02/direct/protocol.md) · [Kontrollergebnisse](../../benchmarks/study02/direct/summary.json)

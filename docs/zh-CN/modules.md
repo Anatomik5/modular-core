@@ -76,3 +76,27 @@ assert len(packet.records) == 1
 app.hub.remove("percentages")
 assert not app.inspect("Increase 80 by 15%.").packet.records
 ```
+
+## 自然表述与结果核对
+
+在应用中创建 `GuidedPipeline`，或运行下方示例。不加 `--models` 时可以查看任务类型、提取的参数和模块记录。加上 `--models models.local.toml --writer writer` 即可使用本地模型。
+
+```sh
+python -m modular_core.guided "How many centimeters are in a roll of 3.4 m of fabric?"
+```
+
+`SemanticRouter` 根据词语和上下文选择任务类型。`ArgumentExtractor` 确定数字和单位所代表的含义，并向已有计算模块发送简短请求。两个组件均使用俄语和英语规则。遇到歧义时可能不会生成记录。
+
+```python
+from modular_core.guided import GuidedPipeline
+
+app = GuidedPipeline()
+request = app.inspect("How many centimeters are in a roll of 3.4 m of fabric?")
+assert request.decision["guidance"]["route"] == "units"
+check = app.verify(request, "34 cm")
+assert check["status"] == "corrected" and "340 cm" in check["text"]
+```
+
+`AnswerVerifier` 将回答中的数值与一条可复算的记录进行比较。出现明确冲突时，它返回计算过程（`corrected`）。`supported` 表示结果一致，`uncertain` 表示回答不明确，`abstain` 表示依据不足。后三种情况下均保留原文。检查范围不包括完整推理或对问题的理解。
+
+`answer()` 在 `raw_text` 中保存原始回答，在 `text` 中保存最终结果，在 `verification` 中保存判断和原因。可以分别替换 `router`、`extractor` 和 `verifier`。使用 `GuidedPipeline(verifier=None)` 即可关闭核对。原有的 `Pipeline` 应用保持不变。

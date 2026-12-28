@@ -20,7 +20,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | The record contains `16`. Inspect the selected operation and its basis before calling a model. |
 | `examples.sensors` | The grayscale sample has a mean of `0.500`. Unplugging the simulated finger leaves only the image observation. |
-| `unittest` | 44 tests exercise the components without running a language model. |
+| `unittest` | 60 tests exercise the components without running a language model. |
 
 The built-in rules cover short English and Russian requests. The four documentation languages are independent of routing support.
 
@@ -29,6 +29,14 @@ The built-in rules cover short English and Russian requests. The four documentat
 - **Swappable modules.** Register a function through the [module interface](modules.md). Examples cover calculations, dates, local inventory and two sensors.
 - **Traceable inputs.** Inspect which records reached the writer, which failed and which conflicted. Add SQLite storage when you need persistence.
 - **Local inference.** The Windows adapter keeps one server active per Python interpreter. [Run a GGUF model](architecture.md).
+
+## Can a modular 4B beat an unaided 8B?
+
+On 32 fresh questions **guided 4B scored 25 and plain 8B scored 18**. Both guided models scored 25. The paired difference between guided 4B and plain 8B fell short of the preset significance threshold. All four configurations answered two of the four general questions correctly.
+
+![Effect of modules on accuracy](guided.svg)
+
+[Results and limitations](benchmarks.md) · [GuidedPipeline](modules.md)
 
 ## Does adding specialists help?
 
