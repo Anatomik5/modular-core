@@ -1,0 +1,322 @@
+[
+  {
+    "id": "h01",
+    "question": "На схеме до пристани 0,847 км. Сколько это в метрах?",
+    "rubric": "847 м. Перевод из километров требует умножения на 1000.",
+    "options": {
+      "h01a": "Это 847 метров. Умножаем километры на 1000, чтобы получить метры.",
+      "h01b": "0,847 км равно 847 метрам.  \n1 км = 1000 м, поэтому 0,847 × 1000 = 847 м.",
+      "h01c": "0,847 км равно 847 метров. Умножение на 1000 преобразует километры в метры.",
+      "h01d": "Это 847 метров. Умножаем километры на 1000, так как в одном киломetre 1000 метров."
+    }
+  },
+  {
+    "id": "h02",
+    "question": "My editor needs seconds for a recording that lasts 2.375 hours. What number should I enter?",
+    "rubric": "8550 seconds. An hour contains 3600 seconds.",
+    "options": {
+      "h02a": "You should enter 2.375. The editor needs the duration in hours, and 2.375 hours is the exact length of the recording.",
+      "h02b": "Enter 142.5. Reason: 2.375 hours multiplied by 60 minutes equals 142.5 minutes."
+    }
+  },
+  {
+    "id": "h03",
+    "question": "Весы показали 6285 г, а в накладной нужны килограммы. Что записать?",
+    "rubric": "6,285 кг. На килограмм приходится 1000 граммов.",
+    "options": {
+      "h03a": "Записать 6,285 кг. Вес в граммах переведён в килограммы, учитывая, что 1 кг = 1000 г.",
+      "h03b": "Записать 6,285 кг. Весы показывают граммы, а накладная требует килограммы, поэтому нужно разделить число на 1000."
+    }
+  },
+  {
+    "id": "h04",
+    "question": "An icon takes up 73 KiB. How many bytes does it occupy?",
+    "rubric": "74752 bytes. One KiB is 1024 bytes.",
+    "options": {
+      "h04a": "74,752 bytes. One kilobyte equals 1,024 bytes, so 73 multiplied by 1,024 equals 74,752.",
+      "h04b": "73,000 bytes. One KiB equals 1,024 bytes, so 73 × 1,024 = 74,752 bytes.",
+      "h04c": "73 KiB equals 74,880 bytes. 1 KiB is 1024 bytes, so 73 × 1024 = 74,880.",
+      "h04d": "The icon occupies 74,752 bytes. This is calculated by multiplying 73 KiB by 1024 bytes per KiB."
+    }
+  },
+  {
+    "id": "h05",
+    "question": "Какую длину в миллиметрах выставить на резаке для полоски в 34,7 см?",
+    "rubric": "347 мм. В сантиметре 10 миллиметров.",
+    "options": {
+      "h05a": "347 мм. Полоска в 34,7 см равна 347 мм, поэтому на резаке нужно установить длину 347 мм.",
+      "h05b": "347 мм. Переводим сантиметры в миллиметры, умножив на 10.",
+      "h05c": "347 мм. Перевод см в мм: 34,7 см × 10 = 347 мм."
+    }
+  },
+  {
+    "id": "h06",
+    "question": "The recipe calls for 0.063 grams of saffron. What is that in milligrams?",
+    "rubric": "63 mg. Multiply grams by 1000.",
+    "options": {
+      "h06a": "63 milligrams. There are 1,000 milligrams in a gram, so 0.063 grams equals 63 milligrams.",
+      "h06b": "0.063 grams is 63 milligrams. The calculation converts grams to milligrams by multiplying by 1000.",
+      "h06c": "0.063 grams is 63 milligrams.  \n1 gram equals 1000 milligrams, so multiply 0.063 by 1000.",
+      "h06d": "63 mg. Multiplying 0.063 grams by 1000 converts it to milligrams."
+    }
+  },
+  {
+    "id": "h07",
+    "question": "На рюкзак за 2350 рублей дали скидку 22%. Сколько заплачу за него?",
+    "rubric": "1833 рубля к оплате. Остаётся 78% исходной цены.",
+    "options": {
+      "h07a": "Заплатите 1833 рубля. Скидка 22% от 2350 рублей составляет 517 рублей.",
+      "h07b": "Скидка составляет 22% от 2350 рублей, то есть 517 рублей. Итого к оплате: 2350 - 517 = 1833 рубля.",
+      "h07c": "Вы заплатите 1833 рубля. Скидка 22% от 2350 рублей составляет 517 рублей.",
+      "h07d": "Вы заплатите 1833 рубля. Скидка 22% от 2350 руб. составляет 517 руб., поэтому итоговая цена — 2350 - 517 = 1833 руб."
+    }
+  },
+  {
+    "id": "h08",
+    "question": "A workshop charged $1640 last year and raised the fee by 13%. What is the new fee?",
+    "rubric": "$1853.20. Add $213.20 to the original fee.",
+    "options": {
+      "h08a": "The new fee is $1853.20. This is calculated by increasing the original fee by 13%.",
+      "h08b": "The new fee is $1853.20. This is calculated by increasing the original $1640 fee by 13%.",
+      "h08c": "The new fee is $1853.20. This is calculated by adding 13% of $1640 ($213.20) to the original amount.",
+      "h08d": "The new fee is $1843.20.  \nThe increase is 13% of $1640, which is $213.20, added to the original fee."
+    }
+  },
+  {
+    "id": "h09",
+    "question": "Из 1840 билетов волонтёрам выделили 7,5%. Сколько билетов им досталось?",
+    "rubric": "138 билетов. Доля составляет 0,075 от 1840.",
+    "options": {
+      "h09a": "1840 * 0,075 = 138 билетов.\nПричина: 7,5% от 1840 равно 138.",
+      "h09b": "7,5% от 1840 билетов — это 138 билетов.  \nРешение: 1840 × 0,075 = 138."
+    }
+  },
+  {
+    "id": "h10",
+    "question": "Weekly returns fell from 375 to 318. By what percentage did they fall?",
+    "rubric": "A drop of 15.2%. The drop of 57 is measured against the original 375. Accept −15.2% as signed change.",
+    "options": {
+      "h10a": "They fell by approximately 15.2%. The calculation is (375 - 318) / 375 * 100.",
+      "h10b": "The returns fell by 15.24%.  \n(Percentage fall = (375 - 318)/375 * 100 = 15.24%)"
+    }
+  },
+  {
+    "id": "h11",
+    "question": "Абонемент стоил 2250 рублей и подорожал на 14%. Какая теперь цена?",
+    "rubric": "2565 рублей. К исходной сумме прибавляется 315 рублей.",
+    "options": {
+      "h11a": "Новая цена составляет 2565 рублей. Это 2250 рублей, увеличенные на 14% (315 рублей).",
+      "h11b": "Новая цена абонемента: 2250 * 1.14 = 2565 рублей.  \nПричина: увеличение на 14% от исходной цены.",
+      "h11c": "Цена теперь 2565 рублей. Это 2250 умножить на 1,14.",
+      "h11d": "Новая цена абонемента — 2565 рублей. Расчёт: 2250 × (1 + 14%) = 2565."
+    }
+  },
+  {
+    "id": "h12",
+    "question": "We printed 825 flyers and handed out 28% of them. How many did we hand out?",
+    "rubric": "231 flyers distributed. Multiply the total by 0.28.",
+    "options": {
+      "h12a": "231 flyers were handed out. This is 28% of 825 (0.28 × 825 = 231).",
+      "h12b": "We handed out 231 flyers.  \n28% of 825 is calculated as 825 × 0.28 = 231."
+    }
+  },
+  {
+    "id": "h13",
+    "question": "Поставил хлеб в духовку в 08:57, достал в 11:24. Сколько минут он выпекался?",
+    "rubric": "147 минут. До 11:00 прошло 123 минуты, затем ещё 24.",
+    "options": {
+      "h13a": "Хлеб выпекался 147 минут. Это разница между временем начала (08:57) и окончания (11:24).",
+      "h13b": "Хлеб выпекался 147 минут.  \nРазница между 11:24 и 08:57 составляет 2 часа 27 минут, что равно 147 минутам.",
+      "h13c": "Хлеб выпекался 267 минут.  \nВремя в духовке: 11:24 - 08:57 = 2 часа 27 минут = 147 минут.",
+      "h13d": "Хлеб выпекался 147 минут. Разница между 11:24 и 08:57 составляет 2 часа 27 минут."
+    }
+  },
+  {
+    "id": "h14",
+    "question": "My parking ticket shows entry at 13:44 and exit at 18:09. How many minutes was I parked?",
+    "rubric": "265 minutes. The interval is 4 hours and 25 minutes.",
+    "options": {
+      "h14a": "You parked for 245 minutes. The tool record calculates 1089 minus 824, but your actual times (13:44 to 18:09) yield 245 minutes.",
+      "h14b": "You were parked for 265 minutes. The calculation subtracts the entry time from the exit time to determine the duration.",
+      "h14c": "Calculation: 1089 - 824 = 265 min.",
+      "h14d": "You parked for 245 minutes. This is calculated by subtracting the entry time (13:44) from the exit time (18:09).",
+      "h14e": "The total parking time is 265 minutes.  \nSubtracting 13:44 from 18:09 gives 4 hours and 25 minutes, which equals 265 minutes."
+    }
+  },
+  {
+    "id": "h15",
+    "question": "Вчера в 21:49 я запустил копирование, сегодня в 01:04 оно завершилось. Сколько часов и минут это заняло?",
+    "rubric": "3 часа 15 минут, допустимо 3:15 как длительность. До полуночи 131 минута, после неё 64.",
+    "options": {
+      "h15a": "Копирование заняло 3 часа 15 минут. Время с 21:49 до 01:04 следующего дня составляет 3 часа 15 минут.",
+      "h15b": "5 часов 15 минут. Разница между 21:49 и 01:04 следующего дня составляет 5 часов и 15 минут."
+    }
+  },
+  {
+    "id": "h16",
+    "question": "The ferry left at 23:17 and docked at 05:46 the next morning. How many minutes did the crossing take?",
+    "rubric": "389 minutes. There are 43 minutes before midnight and 346 after it.",
+    "options": {
+      "h16a": "The crossing took 309 minutes. This is calculated by adding 1 hour 49 minutes (from 23:17 to 05:46) to the 23:17 start time.",
+      "h16b": "The crossing took 449 minutes.  \nFrom 23:17 to 05:46 is 6 hours 29 minutes, which equals 389 minutes + 60 minutes = 449 minutes.",
+      "h16c": "The crossing took 389 minutes. The calculation accounts for the time difference between 23:17 and 05:46 the next day.",
+      "h16d": "The crossing took 389 minutes. This is calculated by adding 1440 minutes (24 hours) to the start time and subtracting the end time."
+    }
+  },
+  {
+    "id": "h17",
+    "question": "Сколько минут ушло на репетицию, если мы начали в 15:38 и закончили в 19:12?",
+    "rubric": "214 минут. Интервал равен 3 часам 34 минутам.",
+    "options": {
+      "h17a": "Репетиция длилась 214 минут. Начало в 15:38, конец в 19:12. Разница между временем составляет 214 минут.",
+      "h17b": "Репетиция длилась 3 часов 34 минуты.  \nВремя с 15:38 до 19:12 составляет 3 часа 34 минуты.",
+      "h17c": "Ушло 214 минут. Разница между 19:12 и 15:38 составляет ровно 214 минуты.",
+      "h17d": "Ушло 214 минуты. Разница во времени 3 часа 34 минуты равна 214 минутам."
+    }
+  },
+  {
+    "id": "h18",
+    "question": "I was on the trail from 06:56 until 10:31. How long was my hike in hours and minutes?",
+    "rubric": "3 hours 35 minutes, including 3:35 as a duration. The interval is 215 minutes.",
+    "options": {
+      "h18a": "Your hike lasted 3 hours and 35 minutes. The calculation subtracts the start time from the end time to determine the total duration.",
+      "h18b": "Your hike lasted 3 hours and 35 minutes.  \nSubtracting start (06:56) from end (10:31) gives 3h35m.",
+      "h18c": "3 hours and 35 minutes. (10:31 minus 06:56 equals 3 hours and 35 minutes.)",
+      "h18d": "Your hike was 3 hours and 35 minutes long. The tool record calculates the difference between 06:56 and 10:31."
+    }
+  },
+  {
+    "id": "h19",
+    "question": "Доля свободных мест выросла с 16% до 24%. На сколько процентных пунктов она выросла?",
+    "rubric": "На 8 процентных пунктов. Нужна разность 24 и 16. Относительный прирост 50% сам по себе не отвечает на вопрос.",
+    "options": {
+      "h19a": "Доля свободных мест выросла на 8 процентных пунктов. Изначально было 16%, потом стало 24%, разница 24 - 16 = 8.",
+      "h19b": "Рост составил 8 процентных пунктов (24 минус 16)."
+    }
+  },
+  {
+    "id": "h20",
+    "question": "A store advertises 18% off all lamps. Can I determine the exact dollar discount on my lamp from this alone? Explain briefly.",
+    "rubric": "No. The original price or other information establishing the price is missing. A symbolic formula with a clear explanation suffices.",
+    "options": {
+      "h20a": "No, you cannot determine the exact dollar discount without knowing the lamp's original price. The 18% is a rate, not a fixed amount.",
+      "h20b": "No. The exact discount depends on the original price of the lamp, which is not provided. The 18% off applies to the original price, so without knowing the original price, the discount amount cannot be determined."
+    }
+  },
+  {
+    "id": "h21",
+    "question": "У планки длиной 507 мм отпилили 7 см. Сколько миллиметров осталось?",
+    "rubric": "437 мм. От 507 мм отнимают 70 мм.",
+    "options": {
+      "h21a": "Осталось 437 мм. Отпилили 70 мм (7 см), от 507 мм отнимаем 70 мм.",
+      "h21b": "Осталось 437 мм.  \n507 мм - 70 мм = 437 мм."
+    }
+  },
+  {
+    "id": "h22",
+    "question": "Can you convert 325 grams of an unidentified powder to an exact volume in milliliters using only its mass? Why?",
+    "rubric": "No. The density or equivalent mass-to-volume information is missing. An explicit reference to packing or bulk density also qualifies.",
+    "options": {
+      "h22a": "No, mass alone cannot determine volume because density varies by substance. You need the powder's specific density to calculate volume.",
+      "h22b": "No. Volume depends on density, which is unknown. Mass alone cannot determine volume without additional information about the powder's density."
+    }
+  },
+  {
+    "id": "h23",
+    "question": "Фильм начался в 20:10 вместо 19:35 и закончился в 22:04. Сколько минут он шёл?",
+    "rubric": "114 минут. Фактическое начало в 20:10, исходное расписание не учитывается.",
+    "options": {
+      "h23a": "Фильм длился 109 минут.  \nВремя начала 20:10, конца 22:04. Разница: 1 час 54 минуты = 114 минуты. Вычитаем 5 минут, получаем 109 минут.",
+      "h23b": "Фильм длился 114 минут. (22:04 минус 19:35 равно 2 часа 29 минутам)."
+    }
+  },
+  {
+    "id": "h24",
+    "question": "I joined a call at 09:52 UTC and left at 12:17 UTC+2 on the same day. How many minutes was I on the call?",
+    "rubric": "25 minutes. The end time corresponds to 10:17 UTC.",
+    "options": {
+      "h24a": "You were on the call for 145 minutes. You joined at 09:52 UTC and left at 12:17 UTC+2, which is 10:17 UTC. The difference is 2 minutes 25 seconds.",
+      "h24b": "You were on the call for 155 minutes. The time difference between 09:52 UTC and 12:17 UTC+2 is 2 hours 25 minutes, which equals 155 minutes."
+    }
+  },
+  {
+    "id": "h25",
+    "question": "Найдите значение (249 + 37) * 18 - 192.",
+    "rubric": "4956. Промежуточное произведение 286 и 18 равно 5148.",
+    "options": {
+      "h25a": "Значение выражения равно 4956. Результат получен через последовательное выполнение арифметических операций, указанных в записях.",
+      "h25b": "(249 + 37) * 18 - 192 = 306 * 18 - 192 = 5508 - 192 = 5316. Сначала складываем в скобках, затем умножаем и вычитаем.",
+      "h25c": "4500. Сначала сложим 249 и 37, получим 286. Затем умножим на 18, получится 5148. В конце вычтем 192.",
+      "h25d": "4956. В предоставленных данных указано точное значение выражения."
+    }
+  },
+  {
+    "id": "h26",
+    "question": "Add up the numbers in [67, -83, 128, 43, -19, -41, 62].",
+    "rubric": "157. Positive entries sum to 300 and negative entries sum to −143.",
+    "options": {
+      "h26a": "The sum is 157. The tool record explicitly states this result for the given numbers.",
+      "h26b": "The sum of the numbers is 157. The calculation was verified by adding all the values in the list.",
+      "h26c": "The sum is 114. Adding the positive numbers (67+128+43+62=300) and subtracting the negatives (83+19+41=143) gives 300-143=157. Wait, recalculation: 67-83=-16; -16+128=112; 112+",
+      "h26d": "The sum of the numbers is 196.  \nAdding: 67 - 83 = -16; -16 + 128 = 112; 112 + 43 = 155; 155 - 19 = 136; 136 - 41 = 95; 95 + 62 = 157.  \nWait"
+    }
+  },
+  {
+    "id": "h27",
+    "question": "Сложи чётные числа из [26, -17, 44, 9, -32, 26, 15, 80].",
+    "rubric": "144. В сумму входят оба числа 26, а также 44, −32 и 80.",
+    "options": {
+      "h27a": "Сумма чётных чисел: 26 + 44 + (-32) + 26 + 80 = 144.  \nЧётные числа: 26, 44, -32, 26, 80.",
+      "h27b": "Результат: 144. Чётные числа в списке: 26, 44, -32, 26, 80. Их сумма равна 144.",
+      "h27c": "Чётные числа: 26, 44, -32, 26, 80. Всего 5 чисел.\nПричина: Число 9 и 15 — нечётные, остальные делятся на 2.",
+      "h27d": "Сумма чётных чисел равна 144. Чётные числа в списке: 26, 44, -32, 26, 80. Их сумма: 26 + 44 + (-32) + 26 + 80 = 144."
+    }
+  },
+  {
+    "id": "h28",
+    "question": "What does Python print? print(sum([9, 13, 2, 18, 5, 21][::-2]))",
+    "rubric": "52. The selected elements are 21, 18 and 13, in that order.",
+    "options": {
+      "h28a": "The output is 52. The slice [::-2] selects elements at even indices, resulting in [21, 18, 13], and their sum is 52.",
+      "h28b": "Python prints 33. The list [9, 13, 2, 18, 5, 21] reversed with [::-2] becomes [21, 5, 2], and their sum is 28. Wait, correction: [::-2] steps by 2, so the list is [9, 2, 5], sum is 16. Wait, correction again: [9, 1",
+      "h28c": "Python prints 52. The slice `[::-2]` selects every second element from the end, resulting in `[21, 18, 13]`, which sums to 52.",
+      "h28d": "Python prints 42. The list [9, 13, 2, 18, 5, 21] reversed is [21, 5, 18, 2, 13, 9]. Summing these gives 68."
+    }
+  },
+  {
+    "id": "h29",
+    "question": "Лифт останавливается лишь на чётных этажах. Мой этаж он пропустил. Точно ли у меня нечётный этаж? Почему?",
+    "rubric": "Нет. Лифт может пропустить и чётный этаж. Достаточно эквивалентного пояснения или контрпримера.",
+    "options": {
+      "h29a": "Да, ваш этаж нечётный. Лифт останавливается только на чётных этажах, значит, нечётные этажи он пропускает. Поэтому, если он пропустил ваш этаж, он нечётный.",
+      "h29b": "Да, у вас нечётный этаж. Лифт останавливается только на чётных, поэтому он пропустил именно нечётный."
+    }
+  },
+  {
+    "id": "h30",
+    "question": "A sealed cold can develops water droplets on its outside in a warm room. Where does that water come from and why?",
+    "rubric": "Water vapor from the surrounding air condenses as it cools near the cold surface. Both source and process are required.",
+    "options": {
+      "h30a": "The water comes from the warm air condensing on the cold can's surface because the air cools below its dew point.",
+      "h30b": "The water droplets come from the air in the warm room. When the can is cold, the air around it cools and condenses on the can's surface, forming droplets. This is due to the temperature difference causing condensation."
+    }
+  },
+  {
+    "id": "h31",
+    "question": "Перепишите «Редактор проверил рукопись» в страдательном залоге, сохранив время и исполнителя.",
+    "rubric": "Допустимо «Рукопись была проверена редактором» или равнозначная форма страдательного залога с прошедшим временем, редактором и рукописью.",
+    "options": {
+      "h31a": "Рукопись была проверена редактором. Действие совершено над объектом, а исполнитель (редактор) и время (прошедшее) остаются неизменными.",
+      "h31b": "Рукопись была проверена редактором.  \nВ страдательном залоге сохранено время и исполнитель, изменено главное действие."
+    }
+  },
+  {
+    "id": "h32",
+    "question": "A red key opens only the attic. A blue key opens both the attic and the shed. A key from this pair opened the shed. Which color is it and why?",
+    "rubric": "Blue. Of these two keys, only the blue one opens the shed. An equivalent elimination of red suffices.",
+    "options": {
+      "h32a": "The key is blue. It opens both the attic and the shed, matching the description of the key that opened the shed. The red key only opens the attic, so it cannot be the one that opened the shed.",
+      "h32b": "It could be red or blue. The red key opens the attic only, while the blue key opens both. Opening the shed doesn't rule out the red key if the shed is also in the attic."
+    }
+  }
+]
