@@ -1,0 +1,18 @@
+{
+  "q01": "[2, 9, 5, 8]. Срез заменяет 4 и 6 на 9, вставка происходит перед 8.",
+  "q02": "7 rows. The two 1s pair with three 1s to give six rows. The matching 3 contributes one.",
+  "q03": "7 13 []. Аргументы вычисляются слева направо. next забирает 7, sum исчерпывает остаток.",
+  "q04": "list(dict.fromkeys(xs)) or another correct single expression preserving first occurrences.",
+  "q05": "SELECT team FROM sales GROUP BY team HAVING SUM(amount)>500. Допустимы равносильные запросы.",
+  "q06": "1 !ba. Both operations consume non-overlapping matches left to right.",
+  "q07": "[('a', 3), ('b', 4)]. zip по умолчанию останавливается с окончанием кратчайшего входа.",
+  "q08": "24 and 7.33. SUM uses the replacement 2 and AVG ignores the null value.",
+  "q09": "7,2 часа или 7 часов 12 минут. Общая скорость 5/36 заказа в час.",
+  "q10": "25 cm. The other leg is 24 cm and 7² + 24² = 25².",
+  "q11": "12. Всего играет 41, пересечение равно 29 + 24 − 41.",
+  "q12": "2/11. Of eleven ordered outcomes containing a six, (3,6) and (6,3) sum to nine.",
+  "q13": "210. Разность 4, крайние члены 3 и 39.",
+  "q14": "14. Replacing 20-cent coins by 50-cent ones adds 30 cents each to a base of 680 cents.",
+  "q15": "75 м². Одному сантиметру соответствует 2,5 м, площадь умножается на 2,5².",
+  "q16": "(-2, 2). The rotation gives (3, 2), then the x coordinate decreases by 5."
+}

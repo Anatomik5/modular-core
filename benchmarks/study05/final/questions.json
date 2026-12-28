@@ -1,0 +1,194 @@
+[
+  {
+    "id": "f01",
+    "group": "code",
+    "question": "Python 3. В чём ошибка в коде a=[3,1,2]; a=a.sort(); print(a)? Что он выведет и как получить список по возрастанию?",
+    "lang": "ru"
+  },
+  {
+    "id": "f02",
+    "group": "code",
+    "question": "In SQL, table scores(player, pts) has rows (A,7), (B,7), (C,5), (D,3). What are the RANK and DENSE_RANK of D if both use ORDER BY pts DESC? Explain.",
+    "lang": "en"
+  },
+  {
+    "id": "f03",
+    "group": "code",
+    "question": "Какое значение вернёт выражение Python 3 [f() for f in [lambda: i for i in range(3)]]? Объясни.",
+    "lang": "ru"
+  },
+  {
+    "id": "f04",
+    "group": "code",
+    "question": "Python 3.11. For a nonempty string s, write one expression that moves its last two characters to the front, leaving shorter strings unchanged.",
+    "lang": "en"
+  },
+  {
+    "id": "f05",
+    "group": "code",
+    "question": "SQLite. В t(x) лежат 8, 2, 8, 5, 1. Что вернёт SELECT DISTINCT x FROM t ORDER BY x DESC LIMIT 2 OFFSET 1 и в каком порядке?",
+    "lang": "ru"
+  },
+  {
+    "id": "f06",
+    "group": "code",
+    "question": "What will this Python 3 code print? d=dict.fromkeys(\"xy\", []); d[\"x\"].append(4); print(d[\"y\"]) Explain why.",
+    "lang": "en"
+  },
+  {
+    "id": "f07",
+    "group": "code",
+    "question": "Напиши запрос SQL к books(id,title), чтобы вернуть id книг, где title отсутствует (NULL) или равен пустой строке.",
+    "lang": "ru"
+  },
+  {
+    "id": "f08",
+    "group": "code",
+    "question": "In Python 3 what does print(\"a,,b,\".split(\",\"), \"  a  b \".split()) output? Explain why the lists differ.",
+    "lang": "en"
+  },
+  {
+    "id": "f09",
+    "group": "math",
+    "question": "Из 40 л сока отлили четверть, долили воду до 40 л, перемешали и отлили ещё 8 л. Сколько чистого сока осталось?",
+    "lang": "ru"
+  },
+  {
+    "id": "f10",
+    "group": "math",
+    "question": "A rectangle has perimeter 46 m and diagonal 17 m. What is its area in square meters?",
+    "lang": "en"
+  },
+  {
+    "id": "f11",
+    "group": "math",
+    "question": "Реши уравнение |2x − 5| = 7. Найди все действительные решения и их произведение.",
+    "lang": "ru"
+  },
+  {
+    "id": "f12",
+    "group": "math",
+    "question": "In how many ways can four distinct books A, B, C, D be lined up on one shelf if A and B must not be next to each other?",
+    "lang": "en"
+  },
+  {
+    "id": "f13",
+    "group": "math",
+    "question": "Первую треть пути поезд прошёл за 25 минут, остальной путь ехал вдвое быстрее. Сколько минут занял весь путь?",
+    "lang": "ru"
+  },
+  {
+    "id": "f14",
+    "group": "math",
+    "question": "In a class, 18 pupils have a mean score of 72 and the remaining 12 a mean of 87. Two scores in the first group were each recorded 6 points too low. What is the corrected class mean?",
+    "lang": "en"
+  },
+  {
+    "id": "f15",
+    "group": "math",
+    "question": "У правильного многоугольника внутренний угол 156 градусов. Сколько у него сторон?",
+    "lang": "ru"
+  },
+  {
+    "id": "f16",
+    "group": "math",
+    "question": "A ball is dropped from 16 m. Each bounce reaches half the previous height. How far has it traveled at the instant it hits the ground for the fourth time?",
+    "lang": "en"
+  },
+  {
+    "id": "f17",
+    "group": "general",
+    "question": "Чем отличается лунное затмение от солнечного? Назови, какое тело между двумя другими в каждом случае.",
+    "lang": "ru"
+  },
+  {
+    "id": "f18",
+    "group": "general",
+    "question": "In the idealized geometry of an equinox, an observer stands at latitude 40° N with a level horizon. In which direction does the Sun rise, and how many hours of daylight are there?",
+    "lang": "en"
+  },
+  {
+    "id": "f19",
+    "group": "general",
+    "question": "Из «стелить», «читать», «видеть» выбери глагол II спряжения. Дай и его форму 3-го лица мн. ч.",
+    "lang": "ru"
+  },
+  {
+    "id": "f20",
+    "group": "general",
+    "question": "Change “Mina said, ‘I am ready now’” to indirect speech, using conventional tense backshift and changing “now” to the corresponding past-time expression.",
+    "lang": "en"
+  },
+  {
+    "id": "f21",
+    "group": "general",
+    "question": "В каком порядке появились письменность, книгопечатание и фотография? Начни с самого раннего.",
+    "lang": "ru"
+  },
+  {
+    "id": "f22",
+    "group": "general",
+    "question": "Which ocean borders both the west coast of South America and the east coast of Australia? Name a country on the South American coast of that ocean.",
+    "lang": "en"
+  },
+  {
+    "id": "f23",
+    "group": "general",
+    "question": "Вода замёрзла в стакане без потерь. Как изменились масса и объём по сравнению с водой при 0 °C?",
+    "lang": "ru"
+  },
+  {
+    "id": "f24",
+    "group": "general",
+    "question": "Why does a bicycle in a lower gear require less force on the pedals to climb the same slope? What is the trade-off for the same forward speed?",
+    "lang": "en"
+  },
+  {
+    "id": "f25",
+    "group": "reasoning",
+    "question": "В ящиках яблоки, груши и смесь. Все подписи неверны. Из какого вынуть фрукт, чтобы определить все три?",
+    "lang": "ru"
+  },
+  {
+    "id": "f26",
+    "group": "reasoning",
+    "question": "A museum has rooms A, B, C, D. The only doors connect A to B, B to C, C to A, and C to D. Starting at A, can I walk through each door exactly once? Explain.",
+    "lang": "en"
+  },
+  {
+    "id": "f27",
+    "group": "reasoning",
+    "question": "У Саши, Жени и Лены разные хобби: шахматы, танцы, бег. Саша не бегает. Женя танцует. Кто бегает и почему?",
+    "lang": "ru"
+  },
+  {
+    "id": "f28",
+    "group": "reasoning",
+    "question": "In a drawer some wooden puzzles are painted. Other puzzles may be metal. No painted puzzle is square. Must at least one puzzle in the drawer be non-square? Why?",
+    "lang": "en"
+  },
+  {
+    "id": "f29",
+    "group": "reasoning",
+    "question": "Звонки звучат каждые 9 и 12 минут. В 10:06 они совпали. Во сколько в следующий раз оба прозвучат вместе?",
+    "lang": "ru"
+  },
+  {
+    "id": "f30",
+    "group": "reasoning",
+    "question": "A librarian can carry two books per trip. A, B and C are on a cart. A must leave strictly before B, and C must travel with B. Give a valid minimum-trip schedule and why it is minimal.",
+    "lang": "en"
+  },
+  {
+    "id": "f31",
+    "group": "reasoning",
+    "question": "Курьер идёт 4 квартала на восток, 3 на север, 1 на запад и 5 на юг. Где он относительно старта? Укажи оба смещения.",
+    "lang": "ru"
+  },
+  {
+    "id": "f32",
+    "group": "reasoning",
+    "question": "You have a 4-minute and a 7-minute hourglass, both empty on top. Flip both at time zero. Which glass should you flip at minute 4 to mark minute 8, and why?",
+    "lang": "en"
+  }
+]

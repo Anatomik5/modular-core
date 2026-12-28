@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q01",
+    "group": "code",
+    "question": "В Python 3 дано a=[2,4,6,8]; a[1:3]=[9]; a.insert(-1,5). Чему теперь равен список a?",
+    "lang": "ru"
+  },
+  {
+    "id": "q02",
+    "group": "code",
+    "question": "SQL table A has ids 1,1,2,3 and B has ids 1,1,1,3. How many rows does SELECT * FROM A JOIN B ON A.id=B.id return? Why?",
+    "lang": "en"
+  },
+  {
+    "id": "q03",
+    "group": "code",
+    "question": "Python 3. Что напечатает g=iter([7,9,4]); print(next(g), sum(g), list(g)) и почему?",
+    "lang": "ru"
+  },
+  {
+    "id": "q04",
+    "group": "code",
+    "question": "In Python 3.11, write one expression returning a list of the distinct strings in list xs in first-seen order. No imports.",
+    "lang": "en"
+  },
+  {
+    "id": "q05",
+    "group": "code",
+    "question": "В SQL есть sales(team,amount). Напиши запрос, который вернёт только имена команд с суммой amount более 500.",
+    "lang": "ru"
+  },
+  {
+    "id": "q06",
+    "group": "code",
+    "question": "What is printed by this Python 3 code? s=\"ababa\"; print(s.count(\"aba\"), s.replace(\"aba\",\"!\")) Explain the matching rule.",
+    "lang": "en"
+  },
+  {
+    "id": "q07",
+    "group": "code",
+    "question": "Что выведет Python 3 при print(list(zip(\"ab\", range(3,8))))? Почему число пар именно такое?",
+    "lang": "ru"
+  },
+  {
+    "id": "q08",
+    "group": "code",
+    "question": "In SQLite, T.x holds 4, NULL, 9, 9. What does SELECT SUM(COALESCE(x,2)), AVG(x) FROM T return? Give the average to two decimal places.",
+    "lang": "en"
+  },
+  {
+    "id": "q09",
+    "group": "math",
+    "question": "Станок А делает заказ за 12 ч, Б за 18 ч. За сколько часов они сделают его вместе при постоянной скорости?",
+    "lang": "ru"
+  },
+  {
+    "id": "q10",
+    "group": "math",
+    "question": "A right triangle has area 84 cm² and one leg is 7 cm. How long is its hypotenuse?",
+    "lang": "en"
+  },
+  {
+    "id": "q11",
+    "group": "math",
+    "question": "В клубе 46 участников. Из них 29 играют в шахматы, 24 в го, 5 не играют ни в одну из этих игр. Сколько играют в обе?",
+    "lang": "ru"
+  },
+  {
+    "id": "q12",
+    "group": "math",
+    "question": "I roll two independent fair six-sided dice. What is the probability that the sum is 9 given that at least one die shows 6?",
+    "lang": "en"
+  },
+  {
+    "id": "q13",
+    "group": "math",
+    "question": "В арифметической прогрессии третий член 11, восьмой 31. Чему равна сумма первых десяти членов?",
+    "lang": "ru"
+  },
+  {
+    "id": "q14",
+    "group": "math",
+    "question": "A jar contains only 20-cent and 50-cent coins. There are 34 coins totaling 11 dollars. How many 50-cent coins are there?",
+    "lang": "en"
+  },
+  {
+    "id": "q15",
+    "group": "math",
+    "question": "На схеме масштаба 1 к 250 площадь двора 12 см². Найди настоящую площадь в квадратных метрах.",
+    "lang": "ru"
+  },
+  {
+    "id": "q16",
+    "group": "math",
+    "question": "A point starts at (2, -3), rotates 90 degrees counterclockwise about the origin and then moves 5 units left. What are its final coordinates?",
+    "lang": "en"
+  }
+]

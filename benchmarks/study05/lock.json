@@ -1,0 +1,48 @@
+{
+  "sha256": {
+    "server": "92a460dda6ca7c0f19d1ca638c3a28872f55106096f4dd1840afc4875883f1fd",
+    "eight": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "code7": "1664fccab734674a50763490a8c6931b70e3f2f8ec10031b54806d30e5f956b6",
+    "math7": "7e03cee8c65b9ebf9ca14ddb010aca27b6b18e6c70f2779e94e7451d9529c091",
+    "fourteen": "346f4dcf6bd85dfc6145eeb0da8efdfacae879cb9b0c8fe5cad85e0ae0ae80ce"
+  },
+  "sources": [
+    {
+      "alias": "code7",
+      "repo": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
+      "rev": "1f629da0c8bed16b9e50cee91c70693650e66c35",
+      "name": "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
+      "size": 4683074336,
+      "sha": "1664fccab734674a50763490a8c6931b70e3f2f8ec10031b54806d30e5f956b6"
+    },
+    {
+      "alias": "math7",
+      "repo": "bartowski/Qwen2.5-Math-7B-Instruct-GGUF",
+      "rev": "22e2c9c42470193b2b643636564765c84bcb06cb",
+      "name": "Qwen2.5-Math-7B-Instruct-Q4_K_M.gguf",
+      "size": 4683074272,
+      "sha": "7e03cee8c65b9ebf9ca14ddb010aca27b6b18e6c70f2779e94e7451d9529c091"
+    },
+    {
+      "alias": "fourteen",
+      "repo": "unsloth/Qwen3-14B-GGUF",
+      "rev": "a04a82c4739b3ef5fa6da7d10261db2c67dd1985",
+      "name": "Qwen3-14B-UD-IQ3_XXS.gguf",
+      "size": 6013732224,
+      "sha": "346f4dcf6bd85dfc6145eeb0da8efdfacae879cb9b0c8fe5cad85e0ae0ae80ce"
+    }
+  ],
+  "files": {
+    "benchmarks/selection.py": "12c8d0047742dc07c986411ac07531fca8a9842416bfe27fb70fb3f816646d35",
+    "benchmarks/selection_report.py": "a092c3921d870621a7ac1240db6e45bde7795ed1d84b8c712983ba3ae52a25c2",
+    "benchmarks/study04/lock.json": "90a42d1a554b72f4f054445a558f9ba8b8e09f0a29c8b8485b3ad71993a9f112",
+    "benchmarks/study05/final/questions.json": "a63d5b32393c7b5e4d827d4e7de622a3532a8932bf7a51d132f53db673f94282",
+    "benchmarks/study05/final/rubrics.json": "36a234e10a47199f1fb519e11f006d9c3f7e52b13318fa6738ddb9ea76931015",
+    "benchmarks/study05/protocol.md": "6ce49c97968be6952cb3dc616cac9ec68b98730eda64f15a47f8deb0b63bf4d1",
+    "benchmarks/study05/qualification/questions.json": "ffb469f947c87431f724a7c9ac7a266c973f5caba9901249f111b3c3e1361ff9",
+    "benchmarks/study05/qualification/rubrics.json": "9ed4c4863f5304f76e9aff2dfc36226c1c6aac3f092bb1945e8e401d28df56eb",
+    "modular_core/qualified/__init__.py": "2badbcbde7cf6acba58e6dd5baa7d6835d0eb1960c86c20ef45f465020c5a181",
+    "modular_core/qualified/__main__.py": "65df9351286d5c36d6c3e1e86947df30494c5b7d778dbc12a16605c3233b2941",
+    "modular_core/qualified/profile.py": "4369e54ceb4e914fbba21d5c203712a296d4d8bd41e2fde64553691c4a754248"
+  }
+}
