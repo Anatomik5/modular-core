@@ -21,6 +21,12 @@ Für welche Aufgaben kann ein kleines lokales Modell mit Spezialmodulen ein grö
 
 [Änderung Nr. 1](https://github.com/Anatomik5/modular-core/issues/1) korrigierte Summen mit ausdrücklich erwünschten Wiederholungen. Bei 135 Logikprüfungen stieg die Zahl der richtigen Entscheidungen einschließlich begründeter Ablehnungen von 75 auf 135. [Änderung Nr. 2](https://github.com/Anatomik5/modular-core/issues/2) verhindert, dass ein inaktives Rechenmodul andere Daten verdrängt. Bei 21 Konfigurationspaaren sank die Zahl der Abweichungen von 11 auf 0. Diese Zahlen betreffen die beiden Korrekturen.
 
+## Reichweite der Fachmodule
+
+Mit `--specialists` stehen Einheiten, Prozentrechnung und Zeitspannen zur Verfügung. In [Versuch 02](benchmarks.md) änderten die neuen Module die Modelleingabe nur bei 2 von 12 passenden Fragen. Beide Modelle beantworteten diese ohnehin richtig. Bei 30 neuen Aufgaben blieb die Gesamtpunktzahl gegenüber der vorherigen Konfiguration unverändert.
+
+**Nächster Versuch** — Absichtserkennung und Berechnung trennen. Die bisherigen Regeln mit einem austauschbaren Parser für Rechenart, Argumente und Bedingungen vergleichen. An neuen Formulierungen messen, welche Aufrufe helfen, welche Hinweise irreführen und wie sich die Antwortqualität ändert. Veröffentlichte Aufgaben bleiben Regressionstests.
+
 ## Geplante Arbeiten nach Priorität
 
 | Etappe | Aufgabe | Abnahmekriterium |

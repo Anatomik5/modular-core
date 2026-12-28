@@ -2,6 +2,47 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  [Modules](modules.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
+# Trial 02 · Adding specialists
+
+[Protocol](../../benchmarks/study02/protocol.md) · [Tasks](../../benchmarks/study02/questions.json) · [Rubrics](../../benchmarks/study02/rubrics.json) · [Replies](../../benchmarks/study02/generations.jsonl) · [All comparisons](../../benchmarks/study02/summary.json) · [Probe design](../../benchmarks/study02/direct/protocol.md) · [Probe results](../../benchmarks/study02/direct/summary.json)
+
+![Trial 02 · Adding specialists](scale.svg)
+
+| Setup | Full /30 | Targeted /12 | RU /15 | EN /15 | Median, s | p95, s |
+|---|---:|---:|---:|---:|---:|---:|
+| 4B alone | 14 | 7 | 5 | 9 | 6.94 | 10.28 |
+| 4B prior | 15 | 7 | 5 | 10 | 6.95 | 11.51 |
+| 4B full | 15 | 7 | 5 | 10 | 7.12 | 11.51 |
+| 8B alone | 18 | 8 | 8 | 10 | 17.51 | 29.31 |
+| 8B prior | 20 | 8 | 9 | 11 | 17.52 | 29.31 |
+| 8B full | 20 | 8 | 9 | 11 | 17.73 | 29.31 |
+
+**Main set.** Thirty fresh questions split evenly between English and Russian. Four per new specialty and six each for harder conditions, legacy skills and general tasks. Qwen3.5 4B and Qwen3 8B received the same raw data. The prior modules fixed one answer for 4B and two for 8B, all from signal processing.
+
+The new specialists changed only two conversion inputs. Both writers already answered them correctly. Each writer recorded zero wins, zero losses and 30 ties against its prior configuration. The improvement criterion failed. The full profiles solved 1 and 3 of six harder cases and 6 and 4 of six general cases respectively.
+
+### Separate probe using supported wording
+
+| Writer | Alone | Prior | + units | + percentages | + intervals |
+|---|---:|---:|---:|---:|---:|
+| 4B | 9/12 | 9/12 | 9/12 | 10/12 | 10/12 |
+| 8B | 8/12 | 8/12 | 9/12 | 10/12 | 12/12 |
+
+After observing low coverage we registered 12 new tasks in supported formats. Code and weights remained fixed. Each column adds a module to the preceding profile. All 12 records were correct. For 4B, one percentage answer improved. For 8B, one conversion, one percentage and two intervals improved. No scores fell. On d11, 4B dismissed the correct 273 minutes. On d12 it reversed the interval endpoints in its explanation. The two sets measure different conditions. Their scores must stay separate.
+
+### Measurement
+
+Five profiles per writer yielded 300 combinations in the main set and 120 in the probe. Identical inputs for the same question and writer shared a reply. Excluding startup, there were 68 and 48 actual generations. Two masked reviews agreed on 67/68 and 48/48 replies. The disagreement was settled before decoding. No training or tuning on results.
+
+Time estimates combine measured preparation and the corresponding generation including local transport. Main study peak working sets were 2749.8 and 4657.4 MiB across profiles for each writer. Cold requests took 5.41–5.48 and 10.19–13.22 s respectively. CPU capped at 50%, GPU disabled. Recompute with `psutil` installed.
+
+```sh
+python -m benchmarks.scale_report report benchmarks/study02
+python -m benchmarks.direct report benchmarks/study02/direct
+```
+
+---
+
 # Trial 01 · Four configurations
 
 [Protocol](../../benchmarks/protocol.md) · [Questions](../../benchmarks/questions.json) · [Rubrics](../../benchmarks/rubrics.json) · [Replies](../../benchmarks/study01/answers.jsonl) · [All comparisons](../../benchmarks/study01/summary.json)

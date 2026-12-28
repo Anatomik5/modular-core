@@ -52,3 +52,27 @@ assert app.inspect(query).prompt == query
 向 `Pipeline(models=...)` 传入实现 `complete(alias, system, prompt, max_tokens=96)` 方法的对象。返回的字典包含字符串 `text` 和取值为 `eos` 或 `limit` 的 `stop` 字段。规划阶段只接受完整生成的结果。通过 `planner` 指定规划模型，通过 `answer(question, writer="...")` 切换回答模型。每个后端都需要单独验证离线运行、资源释放和使用上限。
 
 调用 `Packet.vectors([space])` 时，权重指纹、引擎指纹、维度和提取方法必须一致。默认的文本后端不读取向量。
+
+## 三个可选的专用模块
+
+在默认配置中添加 `--specialists` 即可注册三个本地函数。查看记录无需模型权重。此选项不能与 `--plain` 同时使用。
+
+```sh
+python -m modular_core "Convert 9 KiB to bytes." --specialists
+python -m modular_core "Increase 80 by 15%." --specialists
+python -m modular_core "How many minutes between 08:40 and 10:12?" --specialists
+```
+
+单位换算覆盖公制长度与质量、时间及二进制存储单位。百分比计算支持求某数的百分之几、增加、减少及相对变化。跨越午夜时必须明确说明。操作数须为非负数。规则只识别有限的俄语和英语表达。未匹配时函数返回 `None`。查看 `packet.records` 即可确认提示是否已传递。
+
+```python
+from modular_core import Pipeline
+from modular_core.experts.specialists import install
+
+app = Pipeline()
+install(app.hub)
+packet = app.inspect("Increase 80 by 15%.").packet
+assert len(packet.records) == 1
+app.hub.remove("percentages")
+assert not app.inspect("Increase 80 by 15%.").packet.records
+```

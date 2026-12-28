@@ -52,3 +52,27 @@ Ein Simulationsschritt aktualisiert Temperatur, Belastung und Anpassung des Fing
 Übergeben Sie an `Pipeline(models=...)` ein Objekt mit der Methode `complete(alias, system, prompt, max_tokens=96)`. Das Ergebnis ist ein Wörterbuch mit der Zeichenkette `text` und dem Feld `stop` mit dem Wert `eos` oder `limit`. Nur abgeschlossene Antworten sind als Plan zulässig. `planner` wählt das Planungsmodell, `answer(question, writer="...")` das Antwortmodell. Prüfen Sie Offlinebetrieb, Freigabe der Ressourcen und Limits gesondert.
 
 Für `Packet.vectors([space])` müssen die Fingerabdrücke von Gewichten und Laufzeitumgebung, Dimension und Extraktionsverfahren übereinstimmen. Das Standardmodell erhält nur Text.
+
+## Drei optionale Fachmodule
+
+Mit `--specialists` ergänzen Sie die Standardkonfiguration um drei lokale Funktionen. Die Einträge lassen sich ohne Modellgewichte prüfen. Der Schalter ist mit `--plain` nicht kombinierbar.
+
+```sh
+python -m modular_core "Convert 9 KiB to bytes." --specialists
+python -m modular_core "Increase 80 by 15%." --specialists
+python -m modular_core "How many minutes between 08:40 and 10:12?" --specialists
+```
+
+Die Umrechnung unterstützt metrische Längen und Massen, Zeit und binäre Speichergrößen. Die Prozentrechnung umfasst Anteile, Erhöhungen, Verringerungen und relative Änderungen. Ein Tageswechsel muss ausdrücklich angegeben werden. Die Operanden sind nicht negativ. Die Regeln erkennen eine begrenzte Auswahl englischer und russischer Formulierungen. Ohne Treffer liefert die Funktion `None`. Unter `packet.records` sehen Sie die übermittelten Einträge.
+
+```python
+from modular_core import Pipeline
+from modular_core.experts.specialists import install
+
+app = Pipeline()
+install(app.hub)
+packet = app.inspect("Increase 80 by 15%.").packet
+assert len(packet.records) == 1
+app.hub.remove("percentages")
+assert not app.inspect("Increase 80 by 15%.").packet.records
+```

@@ -1,0 +1,143 @@
+{
+  "generations": 48,
+  "distinct_replies": 48,
+  "scores": {
+    "four_plain": {
+      "full": 9,
+      "groups": {
+        "units": 4,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 6506.02
+    },
+    "four_prior": {
+      "full": 9,
+      "groups": {
+        "units": 4,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 6508.42
+    },
+    "four_units": {
+      "full": 9,
+      "groups": {
+        "units": 4,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 7234.12
+    },
+    "four_percentages": {
+      "full": 10,
+      "groups": {
+        "units": 4,
+        "percent": 4,
+        "clock": 2
+      },
+      "median_ms": 7726.03
+    },
+    "four_full": {
+      "full": 10,
+      "groups": {
+        "units": 4,
+        "percent": 4,
+        "clock": 2
+      },
+      "median_ms": 8735.95
+    },
+    "eight_plain": {
+      "full": 8,
+      "groups": {
+        "units": 3,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 17165.71
+    },
+    "eight_prior": {
+      "full": 8,
+      "groups": {
+        "units": 3,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 17167.65
+    },
+    "eight_units": {
+      "full": 9,
+      "groups": {
+        "units": 4,
+        "percent": 3,
+        "clock": 2
+      },
+      "median_ms": 17258.55
+    },
+    "eight_percentages": {
+      "full": 10,
+      "groups": {
+        "units": 4,
+        "percent": 4,
+        "clock": 2
+      },
+      "median_ms": 17446.23
+    },
+    "eight_full": {
+      "full": 12,
+      "groups": {
+        "units": 4,
+        "percent": 4,
+        "clock": 4
+      },
+      "median_ms": 19163.32
+    }
+  },
+  "effects": {
+    "four": {
+      "wins": [
+        "d07"
+      ],
+      "losses": [],
+      "ties": 11,
+      "changed": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d10",
+        "d11",
+        "d12"
+      ]
+    },
+    "eight": {
+      "wins": [
+        "d03",
+        "d05",
+        "d11",
+        "d12"
+      ],
+      "losses": [],
+      "ties": 8,
+      "changed": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d10",
+        "d11",
+        "d12"
+      ]
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "generations": 68,
+  "distinct_replies": 68,
+  "scores": {
+    "four_plain": {
+      "full": 14,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 1,
+        "edge": 1,
+        "prior": 0,
+        "general": 6
+      },
+      "language": {
+        "ru": 5,
+        "en": 9
+      },
+      "target": 7,
+      "median_ms": 6943.5,
+      "p95_ms": 10279.87,
+      "changed": 0,
+      "truncated": 0,
+      "skipped": 0
+    },
+    "four_prior": {
+      "full": 15,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 1,
+        "edge": 1,
+        "prior": 1,
+        "general": 6
+      },
+      "language": {
+        "ru": 5,
+        "en": 10
+      },
+      "target": 7,
+      "median_ms": 6945.58,
+      "p95_ms": 11512.86,
+      "changed": 2,
+      "truncated": 0,
+      "skipped": 0
+    },
+    "four_units": {
+      "full": 15,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 1,
+        "edge": 1,
+        "prior": 1,
+        "general": 6
+      },
+      "language": {
+        "ru": 5,
+        "en": 10
+      },
+      "target": 7,
+      "median_ms": 7117.72,
+      "p95_ms": 11513.31,
+      "changed": 4,
+      "truncated": 0,
+      "skipped": 0
+    },
+    "four_percentages": {
+      "full": 15,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 1,
+        "edge": 1,
+        "prior": 1,
+        "general": 6
+      },
+      "language": {
+        "ru": 5,
+        "en": 10
+      },
+      "target": 7,
+      "median_ms": 7117.93,
+      "p95_ms": 11513.73,
+      "changed": 4,
+      "truncated": 0,
+      "skipped": 0
+    },
+    "four_full": {
+      "full": 15,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 1,
+        "edge": 1,
+        "prior": 1,
+        "general": 6
+      },
+      "language": {
+        "ru": 5,
+        "en": 10
+      },
+      "target": 7,
+      "median_ms": 7117.75,
+      "p95_ms": 11513.06,
+      "changed": 4,
+      "truncated": 0,
+      "skipped": 0
+    },
+    "eight_plain": {
+      "full": 18,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 2,
+        "edge": 3,
+        "prior": 3,
+        "general": 4
+      },
+      "language": {
+        "ru": 8,
+        "en": 10
+      },
+      "target": 8,
+      "median_ms": 17513.03,
+      "p95_ms": 29305.13,
+      "changed": 0,
+      "truncated": 1,
+      "skipped": 0
+    },
+    "eight_prior": {
+      "full": 20,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 2,
+        "edge": 3,
+        "prior": 5,
+        "general": 4
+      },
+      "language": {
+        "ru": 9,
+        "en": 11
+      },
+      "target": 8,
+      "median_ms": 17515.31,
+      "p95_ms": 29307.87,
+      "changed": 2,
+      "truncated": 1,
+      "skipped": 0
+    },
+    "eight_units": {
+      "full": 20,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 2,
+        "edge": 3,
+        "prior": 5,
+        "general": 4
+      },
+      "language": {
+        "ru": 9,
+        "en": 11
+      },
+      "target": 8,
+      "median_ms": 17728.55,
+      "p95_ms": 29308.49,
+      "changed": 4,
+      "truncated": 1,
+      "skipped": 0
+    },
+    "eight_percentages": {
+      "full": 20,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 2,
+        "edge": 3,
+        "prior": 5,
+        "general": 4
+      },
+      "language": {
+        "ru": 9,
+        "en": 11
+      },
+      "target": 8,
+      "median_ms": 17731.64,
+      "p95_ms": 29307.74,
+      "changed": 4,
+      "truncated": 1,
+      "skipped": 0
+    },
+    "eight_full": {
+      "full": 20,
+      "groups": {
+        "units": 4,
+        "percent": 2,
+        "clock": 2,
+        "edge": 3,
+        "prior": 5,
+        "general": 4
+      },
+      "language": {
+        "ru": 9,
+        "en": 11
+      },
+      "target": 8,
+      "median_ms": 17729.17,
+      "p95_ms": 29307.79,
+      "changed": 4,
+      "truncated": 1,
+      "skipped": 0
+    }
+  },
+  "effects": {
+    "four": {
+      "wins": [],
+      "losses": [],
+      "ties": 30,
+      "changed": [
+        "s02",
+        "s03"
+      ],
+      "p": 1.0,
+      "adjusted_p": 1.0,
+      "positive": false,
+      "steps": {
+        "prior": {
+          "wins": [
+            "s24"
+          ],
+          "losses": [],
+          "ties": 29,
+          "changed": [
+            "s23",
+            "s24"
+          ]
+        },
+        "units": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": [
+            "s02",
+            "s03"
+          ]
+        },
+        "percentages": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": []
+        },
+        "full": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": []
+        }
+      }
+    },
+    "eight": {
+      "wins": [],
+      "losses": [],
+      "ties": 30,
+      "changed": [
+        "s02",
+        "s03"
+      ],
+      "p": 1.0,
+      "adjusted_p": 1.0,
+      "positive": false,
+      "steps": {
+        "prior": {
+          "wins": [
+            "s23",
+            "s24"
+          ],
+          "losses": [],
+          "ties": 28,
+          "changed": [
+            "s23",
+            "s24"
+          ]
+        },
+        "units": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": [
+            "s02",
+            "s03"
+          ]
+        },
+        "percentages": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": []
+        },
+        "full": {
+          "wins": [],
+          "losses": [],
+          "ties": 30,
+          "changed": []
+        }
+      }
+    }
+  },
+  "resources": {
+    "four": {
+      "peak_tree_mib": 2749.8,
+      "peak_server_mib": 2691.8,
+      "cold_ms": [
+        5477.59,
+        5408.09
+      ]
+    },
+    "eight": {
+      "peak_tree_mib": 4657.4,
+      "peak_server_mib": 4599.2,
+      "cold_ms": [
+        10189.75,
+        13216.61
+      ]
+    }
+  },
+  "pairs": {
+    "four_full vs four_plain": {
+      "wins": [
+        "s24"
+      ],
+      "losses": [],
+      "ties": 29,
+      "changed": [
+        "s02",
+        "s03",
+        "s23",
+        "s24"
+      ]
+    },
+    "eight_plain vs four_plain": {
+      "wins": [
+        "s05",
+        "s07",
+        "s12",
+        "s13",
+        "s14",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "losses": [
+        "s06",
+        "s08",
+        "s16",
+        "s29",
+        "s30"
+      ],
+      "ties": 16,
+      "changed": []
+    },
+    "eight_full vs four_plain": {
+      "wins": [
+        "s05",
+        "s07",
+        "s12",
+        "s13",
+        "s14",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s23",
+        "s24"
+      ],
+      "losses": [
+        "s06",
+        "s08",
+        "s16",
+        "s29",
+        "s30"
+      ],
+      "ties": 14,
+      "changed": [
+        "s02",
+        "s03",
+        "s23",
+        "s24"
+      ]
+    },
+    "eight_plain vs four_full": {
+      "wins": [
+        "s05",
+        "s07",
+        "s12",
+        "s13",
+        "s14",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "losses": [
+        "s06",
+        "s08",
+        "s16",
+        "s24",
+        "s29",
+        "s30"
+      ],
+      "ties": 15,
+      "changed": [
+        "s02",
+        "s03",
+        "s23",
+        "s24"
+      ]
+    },
+    "eight_full vs four_full": {
+      "wins": [
+        "s05",
+        "s07",
+        "s12",
+        "s13",
+        "s14",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s23"
+      ],
+      "losses": [
+        "s06",
+        "s08",
+        "s16",
+        "s29",
+        "s30"
+      ],
+      "ties": 15,
+      "changed": []
+    },
+    "eight_full vs eight_plain": {
+      "wins": [
+        "s23",
+        "s24"
+      ],
+      "losses": [],
+      "ties": 28,
+      "changed": [
+        "s02",
+        "s03",
+        "s23",
+        "s24"
+      ]
+    }
+  }
+}

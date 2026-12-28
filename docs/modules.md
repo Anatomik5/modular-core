@@ -49,3 +49,27 @@ assert app.inspect(query).prompt == query
 Передайте в `Pipeline(models=...)` объект с методом `complete(alias, system, prompt, max_tokens=96)`. Результат содержит строку `text` и поле `stop` со значением `eos` или `limit`. Для планирования принимаются только завершённые ответы. Аргумент `planner` выбирает планировщик, а `answer(question, writer="...")` выбирает модель ответа. У нового движка отдельно проверьте работу без сети, выгрузку и лимиты.
 
 Для `Packet.vectors([space])` должны совпасть отпечатки весов и движка, размерность и способ извлечения. Стандартный текстовый движок векторы не читает.
+
+## Три дополнительных специалиста
+
+Флаг `--specialists` подключает три локальные функции к обычной сборке. Веса для проверки записей не нужны. Одновременный выбор `--plain` запрещён.
+
+```sh
+python -m modular_core "Convert 9 KiB to bytes." --specialists
+python -m modular_core "Increase 80 by 15%." --specialists
+python -m modular_core "How many minutes between 08:40 and 10:12?" --specialists
+```
+
+Перевод единиц поддерживает метрические длину и массу, время и двоичные единицы данных. Проценты охватывают долю числа, увеличение, уменьшение и относительное изменение. Для интервала с переходом через полночь нужно явно указать следующие сутки. Операнды неотрицательные. Правила распознают ограниченный набор формулировок на русском и английском. При отсутствии совпадения функция возвращает `None`. Проверьте `packet.records`, чтобы понять, поступила ли подсказка.
+
+```python
+from modular_core import Pipeline
+from modular_core.experts.specialists import install
+
+app = Pipeline()
+install(app.hub)
+packet = app.inspect("Increase 80 by 15%.").packet
+assert len(packet.records) == 1
+app.hub.remove("percentages")
+assert not app.inspect("Increase 80 by 15%.").packet.records
+```

@@ -18,6 +18,12 @@ Which tasks can a small local model with specialists handle in place of a larger
 
 [Issue #1](https://github.com/Anatomik5/modular-core/issues/1) fixed sums that explicitly retain duplicates. Correct decisions and appropriate abstentions rose from 75 to 135 across 135 logic checks. [Issue #2](https://github.com/Anatomik5/modular-core/issues/2) stopped an idle calculator from crowding out other data. Mismatches fell from 11 to 0 across 21 configuration pairs. These checks cover the specific fixes.
 
+## Specialist coverage
+
+Use `--specialists` for conversions, percentages and clock intervals. In [trial 02](benchmarks.md) the new providers changed writer input on only 2 of 12 targeted requests. Both writers already answered those correctly. Total scores on 30 fresh requests matched the prior configuration.
+
+**Next experiment** — separate intent recognition from calculation. Compare the current rules with a pluggable parser that supplies an operation, arguments and constraints. On unseen wording, measure useful calls, misleading records and final answer quality. Keep disclosed cases for regression testing.
+
 ## Planned work in priority order
 
 | Stage | Work | Acceptance criteria |

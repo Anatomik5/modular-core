@@ -49,3 +49,27 @@ One finger simulation step updates temperature, load and adaptation. All scales 
 Pass an object implementing `complete(alias, system, prompt, max_tokens=96)` to `Pipeline(models=...)`. Return a dictionary with a `text` string and a `stop` value of `eos` or `limit`. Only completed responses qualify as plans. Select the planner via `planner` and switch writers with `answer(question, writer="...")`. Check offline operation, unloading and resource limits for each backend.
 
 For `Packet.vectors([space])`, the weight and engine fingerprints, dimension and extraction method must match. The default text backend does not consume vectors.
+
+## Three optional specialists
+
+Add `--specialists` to the standard configuration to register three local functions. Record inspection works without weights. This flag is incompatible with `--plain`.
+
+```sh
+python -m modular_core "Convert 9 KiB to bytes." --specialists
+python -m modular_core "Increase 80 by 15%." --specialists
+python -m modular_core "How many minutes between 08:40 and 10:12?" --specialists
+```
+
+Conversions cover metric length and mass, time and binary storage units. Percentages cover a portion of a number, increases, decreases and relative change. Overnight intervals require explicit wording. Operands are nonnegative. The rules recognize a limited set of Russian and English phrasings. Unmatched input returns `None`. Inspect `packet.records` to see whether the writer received a hint.
+
+```python
+from modular_core import Pipeline
+from modular_core.experts.specialists import install
+
+app = Pipeline()
+install(app.hub)
+packet = app.inspect("Increase 80 by 15%.").packet
+assert len(packet.records) == 1
+app.hub.remove("percentages")
+assert not app.inspect("Increase 80 by 15%.").packet.records
+```

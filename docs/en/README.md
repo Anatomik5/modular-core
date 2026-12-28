@@ -30,14 +30,18 @@ The built-in rules cover short English and Russian requests. The four documentat
 - **Traceable inputs.** Inspect which records reached the writer, which failed and which conflicted. Add SQLite storage when you need persistence.
 - **Local inference.** The Windows adapter keeps one server active per Python interpreter. [Run a GGUF model](architecture.md).
 
-## What changed with modules?
+## Does adding specialists help?
 
-On 24 fresh tasks, fully correct answers rose **from 3 to 10 for 4B** and **from 9 to 17 for 8B**. A plus sign marks the modular configurations.
+We added unit conversion, percentages and elapsed time. On 30 fresh questions **neither writer improved over the previous configuration**. The new providers recognized two of 12 targeted questions. Both writers already answered those two correctly.
 
-![Four configurations compared](trial01.svg)
+![Impact of additional specialists](scale.svg)
 
-Median latency for 4B with modules was 54% lower than for standalone 8B. The observed peak memory of the 4B sessions was 41% lower. A one-answer lead does not establish superiority. [Tasks, scores and limitations](benchmarks.md).
+In a separate test using supported templates, all 12 records were correct. That translated into one extra fully correct answer for 4B and four for 8B. [Standalone comparisons, latency and memory](benchmarks.md).
 
-## What comes next
+## Try the new modules
 
-A calendar result misled both writers on an inclusive date range. The next step is to check applicability before calling a tool and repeat the comparison on fresh cases. [Roadmap](roadmap.md).
+```sh
+python -m modular_core "Decrease 150 by 20%." --specialists
+```
+
+Look for `120` in `records`. Omitting the flag retains the previous configuration. [Module examples](modules.md) · [Routing roadmap](roadmap.md)

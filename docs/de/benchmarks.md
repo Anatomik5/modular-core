@@ -5,6 +5,47 @@
 > [!NOTE]
 > Diese Seite wurde mithilfe von KI aus dem Russischen übersetzt. Bei Unklarheiten gilt die [russische Originalfassung](../../benchmarks/README.md).
 
+# Versuch 02 · Zusätzliche Fachmodule
+
+[Protokoll](../../benchmarks/study02/protocol.md) · [Aufgaben](../../benchmarks/study02/questions.json) · [Kriterien](../../benchmarks/study02/rubrics.json) · [Antworten](../../benchmarks/study02/generations.jsonl) · [Vergleiche](../../benchmarks/study02/summary.json) · [Kontrolltest](../../benchmarks/study02/direct/protocol.md) · [Kontrollergebnisse](../../benchmarks/study02/direct/summary.json)
+
+![Versuch 02 · Zusätzliche Fachmodule](scale.svg)
+
+| Variante | Richtig /30 | Fachfragen /12 | RU /15 | EN /15 | Median, s | p95, s |
+|---|---:|---:|---:|---:|---:|---:|
+| 4B allein | 14 | 7 | 5 | 9 | 6,94 | 10,28 |
+| 4B bisher | 15 | 7 | 5 | 10 | 6,95 | 11,51 |
+| 4B erweitert | 15 | 7 | 5 | 10 | 7,12 | 11,51 |
+| 8B allein | 18 | 8 | 8 | 10 | 17,51 | 29,31 |
+| 8B bisher | 20 | 8 | 9 | 11 | 17,52 | 29,31 |
+| 8B erweitert | 20 | 8 | 9 | 11 | 17,73 | 29,31 |
+
+**Hauptversuch.** 30 neue Fragen, je 15 auf Englisch und Russisch. Vier je Fachgebiet und je sechs zu schwierigeren Bedingungen, bisherigen Fähigkeiten und allgemeinen Aufgaben. Qwen3.5 4B und Qwen3 8B erhielten dieselben Rohdaten. Die bisherigen Module verbesserten eine Antwort bei 4B und zwei bei 8B, jeweils durch Signalverarbeitung.
+
+Die neuen Module änderten die Eingabe nur bei zwei Umrechnungen. Beide Modelle lösten diese bereits richtig. Je Modell gab es gegenüber der bisherigen Variante null Siege, null Niederlagen und 30 Gleichstände. Das Verbesserungsziel wurde verfehlt. Bei den sechs schwierigen Aufgaben erzielten die erweiterten Modelle 1 und 3 Treffer, bei den sechs allgemeinen Fragen 6 und 4.
+
+### Separater Versuch mit unterstützten Formulierungen
+
+| Modell | Allein | Bisher | + Einheiten | + Prozent | + Zeit |
+|---|---:|---:|---:|---:|---:|
+| 4B | 9/12 | 9/12 | 9/12 | 10/12 | 10/12 |
+| 8B | 8/12 | 8/12 | 9/12 | 10/12 | 12/12 |
+
+Nach der geringen Erkennungsrate wurden separat zwölf neue Aufgaben mit unterstützten Vorlagen festgelegt. Code und Gewichte blieben unverändert. Jede Spalte ergänzt das vorige Profil um ein Modul. Alle zwölf Modulwerte waren korrekt. Bei 4B verbesserte sich eine Prozentaufgabe. 8B verbesserte eine Umrechnung, eine Prozentaufgabe und zwei Zeitspannen. Keine Bewertung sank. Bei d11 verwarf 4B die richtigen 273 Minuten. Bei d12 vertauschte es in der Erklärung Anfang und Ende. Beide Reihen prüfen unterschiedliche Bedingungen und bleiben getrennt.
+
+### Messung
+
+Fünf Profile je Modell ergaben 300 bzw. 120 Kombinationen. Identische Eingaben bei gleicher Aufgabe und gleichem Modell teilten sich eine Antwort. Ohne Startanfragen waren es 68 bzw. 48 Generierungen. Die beiden verblindeten Bewertungen stimmten bei 67/68 bzw. 48/48 Antworten überein. Die Abweichung wurde vor der Zuordnung geklärt. Kein Training und keine Anpassung anhand der Ergebnisse.
+
+Die Zeiten kombinieren die gemessene Vorbereitung mit der jeweiligen Generierung einschließlich lokaler Übertragung. Die höchsten Arbeitssätze im Hauptversuch betrugen über alle Profile je Modell 2749,8 und 4657,4 MiB. Die erste Anfrage samt Start dauerte 5,41–5,48 bzw. 10,19–13,22 s. CPU-Limit 50 %, GPU deaktiviert. Für die Neuberechnung ist `psutil` erforderlich.
+
+```sh
+python -m benchmarks.scale_report report benchmarks/study02
+python -m benchmarks.direct report benchmarks/study02/direct
+```
+
+---
+
 # Versuch 01 · Vier Konfigurationen
 
 [Protokoll](../../benchmarks/protocol.md) · [Aufgaben](../../benchmarks/questions.json) · [Kriterien](../../benchmarks/rubrics.json) · [Antworten](../../benchmarks/study01/answers.jsonl) · [Alle Vergleiche](../../benchmarks/study01/summary.json)

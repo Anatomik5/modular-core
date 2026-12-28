@@ -33,14 +33,18 @@ Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. D
 - **Nachvollziehbare Eingaben.** Der Datenbus meldet Fehler und Konflikte. Sie sehen, welche Daten das Antwortmodell erhält, und können SQLite als dauerhaften Speicher einbinden.
 - **Lokale Ausführung.** Der Windows-Adapter hält pro Python-Interpreter einen Server aktiv. [GGUF-Modell starten](architecture.md).
 
-## Wie wirken sich die Module aus?
+## Was bringen zusätzliche Fachmodule?
 
-Bei 24 neuen Aufgaben stieg die Zahl vollständig richtiger Antworten **bei 4B von 3 auf 10** und **bei 8B von 9 auf 17**. Das Pluszeichen kennzeichnet den Einsatz von Modulen.
+Neu sind Einheitenumrechnung, Prozentrechnung und Zeitspannen. Bei 30 neuen Fragen **verbesserte sich keines der Modelle gegenüber der bisherigen Konfiguration**. Die Module erkannten zwei von zwölf fachlich passenden Aufgaben. Beide Modelle lösten diese bereits richtig.
 
-![Vier Konfigurationen im Vergleich](trial01.svg)
+![Beitrag zusätzlicher Fachmodule](scale.svg)
 
-Die mediane Antwortzeit von 4B mit Modulen lag 54 % unter der von 8B allein. Der beobachtete Spitzenspeicherbedarf der 4B-Durchläufe war 41 % geringer. Eine richtige Antwort mehr belegt keine Überlegenheit. [Aufgaben, Bewertung und Grenzen](benchmarks.md).
+In einem separaten Test mit unterstützten Vorlagen waren alle zwölf Einträge korrekt. Bei 4B kam eine vollständig richtige Antwort hinzu, bei 8B waren es vier. [Einzelmodelle, Antwortzeiten und Speicher](benchmarks.md).
 
-## Nächste Schritte
+## Neue Module ausprobieren
 
-Bei der inklusiven Zählung von Tagen führte das Kalendermodul beide Modelle in die Irre. Als Nächstes prüfen wir vor dem Aufruf, ob ein Werkzeug zur Aufgabe passt, und wiederholen den Vergleich mit neuen Fällen. [Fahrplan](roadmap.md).
+```sh
+python -m modular_core "Decrease 150 by 20%." --specialists
+```
+
+Unter `records` erscheint `120`. Ohne den Schalter bleibt die bisherige Konfiguration erhalten. [Beispiele](modules.md) · [Fahrplan](roadmap.md)
