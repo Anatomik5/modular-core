@@ -1,0 +1,19 @@
+{
+  "files": {
+    "benchmarks/neural.py": "4b65f50753528c352a567e0326657838dc5f2458d8548fefb4a407de644382fa",
+    "benchmarks/study03/guided.lock.json": "701c11429f18c393d84a5b8aca184b062b459e854fe29c0346d59ab5eb2309e8",
+    "benchmarks/study04/protocol.md": "e8fad15ed248aeabf534da2a5824620f3f26fae04a99c3be48529937dfee8776",
+    "benchmarks/study04/questions.json": "70de1e0eb539fb7b2cf744b1d71468f3394f33e8867c742f9fc0f83477c86b2f",
+    "benchmarks/study04/rubrics.json": "ff9b4ed4295333d06a3a55e488ac2244f5669ba4622c0be646f17aa5bc27ba21",
+    "modular_core/ensemble/__init__.py": "ac7100139029093e288c36db1290a59865f167bd3b9b50a04f485cf40dccbddd",
+    "modular_core/ensemble/__main__.py": "3d6d9d8bcae8662dd1f8e5ae202c24607a9cb024cbd0aa36a9acd80d96e8ba4e",
+    "modular_core/ensemble/routing.py": "409304a187f6c3c845d5adc842436246fafd14e211b3c245e6499ce196b2ba66"
+  },
+  "sha256": {
+    "server": "92a460dda6ca7c0f19d1ca638c3a28872f55106096f4dd1840afc4875883f1fd",
+    "four": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+    "eight": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "reasoner": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "coder": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+  }
+}

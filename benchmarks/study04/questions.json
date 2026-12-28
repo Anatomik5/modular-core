@@ -1,0 +1,290 @@
+[
+  {
+    "id": "n01",
+    "group": "logic",
+    "question": "Ира выше Жени. Женя выше Тани. Оля ниже Иры, но выше Жени. Кто второй по росту, если первым идёт самый высокий?",
+    "lang": "ru"
+  },
+  {
+    "id": "n02",
+    "group": "logic",
+    "question": "A coin is in one of boxes A, B and C. Just one claim is true among “in A”, “not in A” and “not in B”. Which box holds it? Explain.",
+    "lang": "en"
+  },
+  {
+    "id": "n03",
+    "group": "logic",
+    "question": "Кто-то из 8 певцов танцует. Все певцы в зале. Следует ли, что в зале есть танцор? Почему?",
+    "lang": "ru"
+  },
+  {
+    "id": "n04",
+    "group": "logic",
+    "question": "Each card has a letter on one face and a digit on the other. To test “every vowel has an even digit”, which of A, G, 2, 7 must I flip at minimum? Why?",
+    "lang": "en"
+  },
+  {
+    "id": "n05",
+    "group": "logic",
+    "question": "В очереди Вера шестая с начала и девятая с конца. Сколько человек стоят строго после Веры?",
+    "lang": "ru"
+  },
+  {
+    "id": "n06",
+    "group": "logic",
+    "question": "On an island everyone either always lies or always tells the truth. Jo says “We both always lie” about Jo and Lee. Which type is each?",
+    "lang": "en"
+  },
+  {
+    "id": "n07",
+    "group": "logic",
+    "question": "У каждого кота есть миска. Мисок три. Может ли быть четыре кота, если миски разрешено делить? Объясни.",
+    "lang": "ru"
+  },
+  {
+    "id": "n08",
+    "group": "logic",
+    "question": "A film, a play and a recital run on three successive evenings, one event per night. The play is after the film. The recital is neither first nor last. Give the order.",
+    "lang": "en"
+  },
+  {
+    "id": "n09",
+    "group": "code",
+    "question": "В Python 3 выполняются a = [2, 5]; b = a; b += [9]; print(a). Что напечатает программа и почему?",
+    "lang": "ru"
+  },
+  {
+    "id": "n10",
+    "group": "code",
+    "question": "What does Python 3 print for print(sorted([\"bee\",\"ox\",\"ant\",\"go\"], key=len))?",
+    "lang": "en"
+  },
+  {
+    "id": "n11",
+    "group": "code",
+    "question": "Что получится в Python 3 при вычислении [x*x for x in (5, 4, 3, 2) if x % 2]?",
+    "lang": "ru"
+  },
+  {
+    "id": "n12",
+    "group": "code",
+    "question": "Table T has four rows. Column x contains 3, NULL, 3, 9. What single row does SELECT COUNT(*), COUNT(x), COUNT(DISTINCT x) FROM T return in SQL?",
+    "lang": "en"
+  },
+  {
+    "id": "n13",
+    "group": "code",
+    "question": "Есть строка s = \"барракуда\". Как получить в Python 3 первую позицию буквы «р» с нуля? Дай выражение и результат.",
+    "lang": "ru"
+  },
+  {
+    "id": "n14",
+    "group": "code",
+    "question": "In JavaScript, let a = [1, 2]; let b = a.map(x => x * 3); b.pop(); What are a and b now?",
+    "lang": "en"
+  },
+  {
+    "id": "n15",
+    "group": "code",
+    "question": "Что выведет Python 3 после d = {\"x\": 4}; print(d.get(\"y\", 7), len(d))? Объясни.",
+    "lang": "ru"
+  },
+  {
+    "id": "n16",
+    "group": "code",
+    "question": "What does this Python 3 expression evaluate to and why? (False and 10 / 0) or 6",
+    "lang": "en"
+  },
+  {
+    "id": "n17",
+    "group": "knowledge",
+    "question": "Почему в июле в Австралии зима, хотя в Европе лето? Укажи роль наклона оси Земли.",
+    "lang": "ru"
+  },
+  {
+    "id": "n18",
+    "group": "knowledge",
+    "question": "Name the continent that includes both the Sahara Desert and the source of the Blue Nile.",
+    "lang": "en"
+  },
+  {
+    "id": "n19",
+    "group": "knowledge",
+    "question": "Как называется процесс перехода льда прямо в водяной пар? Какая фаза при этом пропускается?",
+    "lang": "ru"
+  },
+  {
+    "id": "n20",
+    "group": "knowledge",
+    "question": "What force keeps the Moon in orbit around Earth, and why does the Moon not simply fall straight down?",
+    "lang": "en"
+  },
+  {
+    "id": "n21",
+    "group": "knowledge",
+    "question": "Кто написал «Капитанскую дочку» и как зовут главного героя, от лица которого ведётся рассказ?",
+    "lang": "ru"
+  },
+  {
+    "id": "n22",
+    "group": "knowledge",
+    "question": "Which is larger, a millimeter or a micrometer, and by what factor?",
+    "lang": "en"
+  },
+  {
+    "id": "n23",
+    "group": "knowledge",
+    "question": "Чем вызвано эхо в пустом большом зале? Почему звук повторяется с задержкой?",
+    "lang": "ru"
+  },
+  {
+    "id": "n24",
+    "group": "knowledge",
+    "question": "In a typical flowering plant, which tissue carries most water from the roots to the leaves, xylem or phloem?",
+    "lang": "en"
+  },
+  {
+    "id": "n25",
+    "group": "language",
+    "question": "Расставь запятые в предложении «Когда стемнело мы зажгли лампу и открыли книгу». Слова не меняй.",
+    "lang": "ru"
+  },
+  {
+    "id": "n26",
+    "group": "language",
+    "question": "Complete the sentence with the correct form of “be” and explain the agreement. “The box of old maps ___ missing yesterday.”",
+    "lang": "en"
+  },
+  {
+    "id": "n27",
+    "group": "language",
+    "question": "В предложении «Мама дала брату журнал» назови прямое дополнение и падеж слова «брату».",
+    "lang": "ru"
+  },
+  {
+    "id": "n28",
+    "group": "language",
+    "question": "Rewrite “Although the road was icy, we arrived on time” using “despite” and no form of “although”. Preserve the contrast and tense.",
+    "lang": "en"
+  },
+  {
+    "id": "n29",
+    "group": "language",
+    "question": "Как исправить ошибку в «Согласно приказа отдел закрыт»? Перепиши фразу и поясни выбор падежа.",
+    "lang": "ru"
+  },
+  {
+    "id": "n30",
+    "group": "language",
+    "question": "“Sam saw the man with a telescope.” Give two interpretations that differ in who had the telescope.",
+    "lang": "en"
+  },
+  {
+    "id": "n31",
+    "group": "language",
+    "question": "Вставь «тоже» или «то же» в оба пропуска. «Я взял ___ блюдо, что и ты. Лена ___ заказала суп».",
+    "lang": "ru"
+  },
+  {
+    "id": "n32",
+    "group": "language",
+    "question": "Translate “I have been waiting here for two hours and I am still waiting” into natural Russian, preserving the ongoing action.",
+    "lang": "en"
+  },
+  {
+    "id": "n33",
+    "group": "planning",
+    "question": "Две печи пекут по 1 пирогу за 15 минут. Нужно 7 пирогов. Какое минимальное время, если печи уже нагреты?",
+    "lang": "ru"
+  },
+  {
+    "id": "n34",
+    "group": "planning",
+    "question": "I need a 20-minute call entirely inside a free window of 09:00–09:15 or 09:35–10:00. What is the earliest feasible start and finish?",
+    "lang": "en"
+  },
+  {
+    "id": "n35",
+    "group": "planning",
+    "question": "Есть 10 м ленты. Нужны 3 отрезка по 2 м и 5 отрезков по 80 см. Хватит ли ленты и сколько останется?",
+    "lang": "ru"
+  },
+  {
+    "id": "n36",
+    "group": "planning",
+    "question": "Two people can work in parallel. Job A takes 5 h, B takes 8 h. Job C takes 3 h and needs both A and B finished. One person per job. What is the shortest total time and why?",
+    "lang": "en"
+  },
+  {
+    "id": "n37",
+    "group": "planning",
+    "question": "Автобус уходит в 16:10. Идти до него 18 минут, на покупку билета нужно ещё 7. Когда выйти самое позднее?",
+    "lang": "ru"
+  },
+  {
+    "id": "n38",
+    "group": "planning",
+    "question": "A van holds 8 crates. I need to move 27 crates from a depot to a shop. It starts at the depot and ends at the shop. What minimum number of one-way journeys, including returns, is needed?",
+    "lang": "en"
+  },
+  {
+    "id": "n39",
+    "group": "planning",
+    "question": "Утром надо полить цветы до уборки, а уборку закончить до звонка. Покупки только после звонка. Дай порядок.",
+    "lang": "ru"
+  },
+  {
+    "id": "n40",
+    "group": "planning",
+    "question": "An exhibit is open Wednesday through Sunday. Setup must be on an open day exactly two calendar days before a Friday show. Which day works?",
+    "lang": "en"
+  },
+  {
+    "id": "n41",
+    "group": "math",
+    "question": "За 3 блокнота и 2 ручки отдали 246 рублей. Ручка стоит 24 рубля. Сколько стоит один блокнот?",
+    "lang": "ru"
+  },
+  {
+    "id": "n42",
+    "group": "math",
+    "question": "A 6 by 9 rectangle has a 2 by 3 rectangle cut out of one corner. What is the area of the remaining shape in square units?",
+    "lang": "en"
+  },
+  {
+    "id": "n43",
+    "group": "math",
+    "question": "Цена выросла на 20%, затем новую цену снизили на 20%. Что стало с ценой относительно исходной, в процентах?",
+    "lang": "ru"
+  },
+  {
+    "id": "n44",
+    "group": "math",
+    "question": "A box contains 3 red and 2 blue tiles. I draw two uniformly at random without replacement. What is the probability both are blue?",
+    "lang": "en"
+  },
+  {
+    "id": "n45",
+    "group": "math",
+    "question": "Среднее арифметическое пяти чисел равно 17. Одно из них, 29, убрали. Чему равно среднее оставшихся?",
+    "lang": "ru"
+  },
+  {
+    "id": "n46",
+    "group": "math",
+    "question": "A car travels 60 km at 30 km/h, then 60 km at 60 km/h, without stops. What is its average speed for the full trip?",
+    "lang": "en"
+  },
+  {
+    "id": "n47",
+    "group": "math",
+    "question": "На круге отмечены 7 точек. Каждую пару точек соединили отрезком. Сколько отрезков получилось?",
+    "lang": "ru"
+  },
+  {
+    "id": "n48",
+    "group": "math",
+    "question": "A tank is 3/8 full. Adding 15 liters brings it to 3/4 full. What is its total capacity?",
+    "lang": "en"
+  }
+]
