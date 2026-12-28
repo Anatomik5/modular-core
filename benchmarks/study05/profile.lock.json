@@ -1,0 +1,16 @@
+{
+  "benchmarks/study05/profile.json": "adefac85e983de2019e2980c491d1cc4edab58038ec7eb7d8e6431224442ce05",
+  "benchmarks/study05/lock.json": "035816dcdc708d6f563a07cf6bc907f573e4aff2b41f61bb57316350268143db",
+  "benchmarks/study05/qualification/blind.json": "f1ecef220c9c98adaccf9670aa7b4fa7fcebb30b775106c7de5d8b822d38d8c4",
+  "benchmarks/study05/qualification/code7.json": "9c9d8aa7b58b59ae91c4ac4dac256ae70c25cfa3ed453c0e5be93284d838fb64",
+  "benchmarks/study05/qualification/code7.jsonl": "dafab8fe4eaa09192940d4488a784d31c47439c1e26bc5bfcc7d41fdaa92350f",
+  "benchmarks/study05/qualification/eight.json": "b8a4b3514f0e1215e8d42446b0f89dd3948d3c4e73f430c497eecd11401434f7",
+  "benchmarks/study05/qualification/eight.jsonl": "abeee88e7676313cd1ca3e43a4a6d79b30946215f70087dc699c99dbfe895ba7",
+  "benchmarks/study05/qualification/key.json": "2328ab8f8fb4148e70e56b78b08eb32034ad805ea2a580276ab9c1f95f1a70fa",
+  "benchmarks/study05/qualification/math7.json": "092c10e563690107a2b523b89bd2e023557f03c84a9954e98b60f212215a6f45",
+  "benchmarks/study05/qualification/math7.jsonl": "2b0789843ac38ffcadb09f678b135549cb8296347bd22e119dc712de9a0fb18c",
+  "benchmarks/study05/qualification/questions.json": "ffb469f947c87431f724a7c9ac7a266c973f5caba9901249f111b3c3e1361ff9",
+  "benchmarks/study05/qualification/reviews.json": "b9273f0befd2e637a0b4e9c344ed1322d1b3040ffc29bce4d3f70cea2ac14a71",
+  "benchmarks/study05/qualification/rubrics.json": "9ed4c4863f5304f76e9aff2dfc36226c1c6aac3f092bb1945e8e401d28df56eb",
+  "benchmarks/study05/qualification/summary.json": "09d341ea8f67d784a6e187878c598f59c1533960b1c2d00a97be17957f7d11a3"
+}

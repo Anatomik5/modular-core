@@ -1,0 +1,66 @@
+{
+  "q01": {
+    "eight": "q01b",
+    "code7": "q01a"
+  },
+  "q02": {
+    "eight": "q02a",
+    "code7": "q02b"
+  },
+  "q03": {
+    "eight": "q03a",
+    "code7": "q03b"
+  },
+  "q04": {
+    "eight": "q04a",
+    "code7": "q04b"
+  },
+  "q05": {
+    "eight": "q05b",
+    "code7": "q05a"
+  },
+  "q06": {
+    "eight": "q06b",
+    "code7": "q06a"
+  },
+  "q07": {
+    "eight": "q07a",
+    "code7": "q07b"
+  },
+  "q08": {
+    "eight": "q08a",
+    "code7": "q08b"
+  },
+  "q09": {
+    "eight": "q09b",
+    "math7": "q09a"
+  },
+  "q10": {
+    "eight": "q10a",
+    "math7": "q10b"
+  },
+  "q11": {
+    "eight": "q11a",
+    "math7": "q11b"
+  },
+  "q12": {
+    "eight": "q12b",
+    "math7": "q12a"
+  },
+  "q13": {
+    "eight": "q13b",
+    "math7": "q13a"
+  },
+  "q14": {
+    "eight": "q14b",
+    "math7": "q14a"
+  },
+  "q15": {
+    "eight": "q15b",
+    "math7": "q15a"
+  },
+  "q16": {
+    "eight": "q16b",
+    "math7": "q16a"
+  }
+}
