@@ -128,3 +128,34 @@ assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
 ```
 
 Eine kurze Hypothese gelangt als `inference` auf den Bus. Die Formatprüfung begrenzt die Kontextgröße und garantiert keine inhaltliche Richtigkeit. Die Modelle tauschen keine verborgenen Zustände aus. `AdviceBuffer` speichert bis zu 256 Einträge für eine Sitzung. Bei identischen Anfragen kann ein Hinweis wiederverwendet werden. Ändern Sie beim Austausch der Gewichte `revision` oder leeren Sie den Puffer. Verwenden Sie getrennte Puffer für verschiedene Nutzer.
+
+## Fachmodelle zulassen
+
+`QualifiedPipeline` wählt vor der Generierung ein Modell. Bei Mehrdeutigkeit oder fehlender Zulassung bleibt die Anfrage beim Basismodell. Die Modelle werden nacheinander geladen. Die Auswahl lässt sich ohne Gewichte prüfen.
+
+```sh
+python -m modular_core.qualified "What does Python print(1+2) output?" --profile benchmarks/study05/profile.json
+```
+
+Zum Generieren ergänzen Sie `--models models.local.toml` und tragen die [lokalen Pfade](../../examples/models.example.toml) ein. Das Profil aus Versuch 05 lässt nur `eight` zu. Die SHA-256-Prüfung bindet die Bewertung an bestimmte Gewichte. Nach einem Modellwechsel ist eine neue Prüfung erforderlich.
+
+Vergleichen Sie alle Kandidaten pro Gebiet mit dem Basismodell anhand derselben acht Fragen in gleicher Reihenfolge. Erforderlich sind fünf richtige Antworten, mindestens zwei Punkte Vorsprung und höchstens ein Verlust. Bei Punktgleichheit zählen weniger Verluste, geringerer gemessener Speicherbedarf und dann der Alias. Das Beispiel verwendet fiktive Bewertungen.
+
+```python
+from modular_core.qualified import QualifiedPipeline, qualify
+
+profile = qualify(
+    base="general",
+    peaks={"general": 4600, "specialist": 4300},
+    budget_mib=7500,
+    scores={"code": {
+        "general":    [1, 0, 0, 1, 0, 0, 1, 0],
+        "specialist": [1, 1, 0, 1, 1, 0, 1, 0],
+    }},
+)
+pipeline = QualifiedPipeline(profile)
+assert pipeline.route("Python: print(len([]))").alias == "specialist"
+assert pipeline.route("Why is the sky blue?").alias == "general"
+```
+
+Gemessene Spitzenwerte dienen der Vorauswahl. Windows begrenzt den Prozess. Regeln erkennen Fachgebiete. Eigene Funktionen lassen sich über `roles` zuordnen. Die abschließende Testreihe darf die Auswahl nicht beeinflussen.

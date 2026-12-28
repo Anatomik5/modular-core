@@ -13,3 +13,8 @@ coder = "./weights/qwen2.5-coder-1.5b-instruct.gguf"
 # The trial runner uses four and eight as its writer aliases.
 four = "./weights/qwen3.5-4b.gguf"
 eight = "./weights/qwen3-8b.gguf"
+
+# Trial 05. See benchmarks/study05/lock.json for the exact files.
+code7 = "./weights/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
+math7 = "./weights/Qwen2.5-Math-7B-Instruct-Q4_K_M.gguf"
+fourteen = "./weights/Qwen3-14B-UD-IQ3_XXS.gguf"

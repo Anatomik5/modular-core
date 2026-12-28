@@ -23,7 +23,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | 记录中的值为 `16`。调用模型之前就能查看所选运算和计算依据。 |
 | `examples.sensors` | 样本的平均亮度为 `0.500`。移除虚拟手指模块后，只保留图像观测值。 |
-| `unittest` | 71 项测试无需运行语言模型即可检查各组件。 |
+| `unittest` | 82 项测试无需运行语言模型即可检查各组件。 |
 
 内置规则目前只支持简短的英语和俄语请求，因此这里使用英语示例。路由器目前还不支持中文输入。
 
@@ -33,34 +33,18 @@ python -m unittest discover -s tests
 - **可追溯的输入。** 数据总线会标记错误和冲突。你可以查看哪些记录送达了回答模型，也可以接入 SQLite 持久化存储。
 - **本地推理。** 在 Windows 上，每个 Python 解释器同时只运行一个模型服务。[运行 GGUF 模型](architecture.md)。
 
-## 小型神经网络提供的建议有帮助吗？
+## 8B 搭配专用模型能超过 14B 吗？
 
-在 48 道新题中，接入咨询模块的 4B 答对 **19/48**，原配置 4B 答对 **23/48**，单独使用的 8B 答对 **25/48**。建议纠正了 1 道题，同时让 5 道原本正确的题出错。`Ensemble` 需单独启用。默认配置保持不变。
+在 32 道新题上，**经准入筛选的 8B 答对 18/32，单独使用的 14B 答对 19/32**。两个专用模型都没有达到准入标准，因此全部由 8B 回答。不筛选时答对 14/32。模型库包含标称 8B + 7B + 7B 的三款模型，每个问题只由一款模型回答。
 
-![48 道新题的结果](neural.svg)
+![每题仅由一个模型回答 · 32 道新题](qualified.svg)
 
-[详细结果](benchmarks.md) · [Ensemble](modules.md)
+[详细结果](benchmarks.md) · [QualifiedPipeline](modules.md)
 
-## 接入模块的 4B 能超过单独运行的 8B 吗？
-
-在 32 道新题中，**接入模块的 4B 答对 25 道，单独运行的 8B 答对 18 道**。接入模块后，两款模型均答对 25 道。接入模块的 4B 与单独运行的 8B 之间的差异未达到预设的配对检验显著性阈值。在 4 道通用题上，四种配置均答对 2 道。
-
-![模块对答题表现的影响](guided.svg)
-
-[结果与局限](benchmarks.md) · [GuidedPipeline](modules.md)
-
-## 增加专用模块有帮助吗？
-
-新加入了单位换算、百分比和时间间隔计算。在 30 道新题上，**两个模型的得分均与原配置相同**。在 12 道目标问题中，新模块只识别出 2 道，而这两道题原本都能答对。
-
-![新增模块的作用](scale.svg)
-
-在另一组使用支持模板的测试中，12 条计算记录全部正确。4B 因此多答对了 1 道题，8B 多答对了 4 道。[单模型对比、延迟和内存](benchmarks.md)。
-
-## 试用新模块
+## 查看模型选择
 
 ```sh
-python -m modular_core "Decrease 150 by 20%." --specialists
+python -m modular_core.qualified "What does Python print(len([])) output?" --profile benchmarks/study05/profile.json
 ```
 
-在 `records` 中可以看到 `120`。省略此选项即可保留原配置。[接入示例](modules.md) · [开发计划](roadmap.md)
+该命令无需加载权重即可显示选择结果。加上 `--models models.local.toml` 即可生成回答。[配置](modules.md) · [开发计划](roadmap.md)

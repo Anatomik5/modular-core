@@ -26,6 +26,8 @@ Use `--specialists` for conversions, percentages and clock intervals. In [trial 
 
 **Trial 04.** Two small neural advisors were tested. Rejecting unreliable hypotheses remains an open problem. On a fresh set compare independent drafting followed by checking with direct exposure to advice. Count spoiled answers and include the full cost of another pass.
 
+**Trial 05.** A single writer is selected with eligibility measured on separate tasks. Next, compare different answer budgets on a new qualification set with matched total costs.
+
 ## Planned work in priority order
 
 | Stage | Work | Acceptance criteria |

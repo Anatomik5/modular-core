@@ -5,6 +5,34 @@
 > [!NOTE]
 > Diese Seite wurde mithilfe von KI aus dem Russischen übersetzt. Bei Unklarheiten gilt die [russische Originalfassung](../../benchmarks/README.md).
 
+# Versuch 05 · Kann 8B mit Fachmodellen 14B übertreffen?
+
+[Protokoll](../../benchmarks/study05/protocol.md) · [Zulassung](../../benchmarks/study05/qualification/summary.json) · [Profil](../../benchmarks/study05/profile.json) · [Fragen](../../benchmarks/study05/final/questions.json) · [Referenzen](../../benchmarks/study05/final/rubrics.json) · [Bewertungen](../../benchmarks/study05/final/reviews.json) · [Übersicht](../../benchmarks/study05/final/summary.json)
+
+![Ein Modell pro Frage · 32 neue Aufgaben](qualified.svg)
+
+| Variante | Richtig | Code /8 | Mathe /8 | Allgemein /8 | Logik /8 | Spitze, MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 8B allein | 18/32 | 6 | 5 | 5 | 2 | 4656,1 |
+| 8B mit Zulassung | 18/32 | 6 | 5 | 5 | 2 | 4656,1 |
+| Ohne Zulassungstest | 14/32 | 4 | 3 | 5 | 2 | 4656,1 |
+| 14B allein | 19/32 | 5 | 4 | 7 | 3 | 5624,8 |
+
+Bei 32 neuen Fragen erreichte **8B mit Zulassungstest 18/32 und 14B allein 19/32**. Kein Fachmodell wurde zugelassen. Alle Antworten stammten daher von 8B. Ohne Zulassungstest waren es 14/32. Die Bibliothek enthält nominell 8B + 7B + 7B. Pro Anfrage antwortete ein Modell.
+
+**Zulassung.** Auf getrennten Aufgaben erzielte Qwen2.5 Coder 7B 4/8 gegenüber 2/8 bei Qwen3 8B. Erforderlich waren mindestens fünf richtige Antworten, zwei Punkte Vorsprung und höchstens ein Verlust. Qwen2.5 Math 7B erreichte 0/8 gegenüber 3/8. Beide Aufgabensätze und die Schwellenwerte standen vorab fest. Das Profil mit Prüfsummen der Gewichte wurde vor dem Abschlusstest fixiert. Kein Training.
+
+**Analyse.** Ohne Zulassungstest beantworteten Fachmodelle 12 Fragen. Bei f05 verbesserten sie die Antwort, bei f01, f02, f06, f09 und f11 verschlechterten sie diese. Erkannt wurden alle acht Codeaufgaben und drei von acht Mathematikaufgaben. Die Logikfrage f29 ging irrtümlich an Math. Auf allen Fachfragen im Abschlusstest erreichte Coder 4/8 gegenüber 6/8 bei 8B und Math 0/8 gegenüber 5/8. Math erreichte in allen 17 Aufrufen beider Serien die Grenze von 96 Tokens. Die Ergebnisse gelten für kurze Antworten. Längere Rechenwege bleiben ungeprüft.
+
+**Vergleich.** Gegen Qwen3 14B gab es 5 Siege, 6 Niederlagen und 21 Gleichstände (zweiseitiger exakter Vorzeichentest p = 1). Weder Überlegenheit noch Gleichwertigkeit sind belegt. 14B war mit UD-IQ3_XXS stärker komprimiert als die anderen Modelle mit Q4_K_M. Der Spitzenbedarf einschließlich Gewichten lag 17 % niedriger. Die Mediane schließen Laden und Modellwechsel aus. Identische Eingaben je Modell wurden wiederverwendet. Beide verdeckten Bewertungen stimmten bei 32/32 und 81/81 Texten überein. Jede Gruppe des Abschlusstests enthält vier russische und vier englische Fragen. Die Auswertung benötigt `psutil`.
+
+```sh
+python -m benchmarks.selection_report qualification report benchmarks/study05/qualification
+python -m benchmarks.selection_report final report benchmarks/study05/final
+```
+
+---
+
 # Versuch 04 · Helfen kleine Beratungsmodelle?
 
 [Protokoll](../../benchmarks/study04/protocol.md) · [Fragen](../../benchmarks/study04/questions.json) · [Referenzen](../../benchmarks/study04/rubrics.json) · [Bewertungen](../../benchmarks/study04/reviews.json) · [Übersicht](../../benchmarks/study04/summary.json) · [Modellwechsel](../../benchmarks/study04/interactive.json)

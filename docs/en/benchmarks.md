@@ -2,6 +2,34 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  [Modules](modules.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
+# Trial 05 · Can an 8B with specialists beat 14B?
+
+[Protocol](../../benchmarks/study05/protocol.md) · [Qualification](../../benchmarks/study05/qualification/summary.json) · [Profile](../../benchmarks/study05/profile.json) · [Questions](../../benchmarks/study05/final/questions.json) · [References](../../benchmarks/study05/final/rubrics.json) · [Reviews](../../benchmarks/study05/final/reviews.json) · [Summary](../../benchmarks/study05/final/summary.json)
+
+![One writer per question · 32 new tasks](qualified.svg)
+
+| Setup | Correct | Code /8 | Math /8 | General /8 | Logic /8 | Peak, MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 8B alone | 18/32 | 6 | 5 | 5 | 2 | 4656.1 |
+| 8B with admission | 18/32 | 6 | 5 | 5 | 2 | 4656.1 |
+| Ungated | 14/32 | 4 | 3 | 5 | 2 | 4656.1 |
+| 14B alone | 19/32 | 5 | 4 | 7 | 3 | 5624.8 |
+
+On 32 new questions **qualified 8B scored 18/32 and standalone 14B scored 19/32**. Neither specialist qualified, so 8B wrote every answer. Ungated dispatch scored 14/32. The library contains nominally 8B + 7B + 7B, with one active writer per request.
+
+**Admission.** On separate questions Qwen2.5 Coder 7B scored 4/8 versus 2/8 for Qwen3 8B. Admission required at least five correct, a net gain of two and at most one lost base success. Qwen2.5 Math 7B scored 0/8 versus 3/8. Both sets and thresholds were frozen beforehand. The weight-pinned profile was sealed before final inference. No training.
+
+**Attribution.** Ungated specialists wrote 12 answers, fixing f05 and spoiling f01, f02, f06, f09 and f11. Routing identified all eight code tasks and three out of eight math tasks, with reasoning case f29 misrouted to Math. On all final in-domain questions Coder scored 4/8 versus 6/8 for 8B. Math scored 0/8 versus 5/8. All 17 Math calls across both sets exhausted the 96-token budget. This tests short complete answers. Longer mathematical generation remains untested.
+
+**Comparison.** Against Qwen3 14B the qualified system recorded 5 wins, 6 losses and 21 ties (two-sided exact sign test p = 1). This establishes neither superiority nor equivalence. The 14B used more aggressive UD-IQ3_XXS compression, the others Q4_K_M. Peak working set with weights was 17% lower. Warm medians exclude loading and switching. Identical model inputs were reused. Two masked reviews agreed on 32/32 qualification texts and 81/81 final texts. Each final group contains four Russian and four English questions. Replay requires `psutil`.
+
+```sh
+python -m benchmarks.selection_report qualification report benchmarks/study05/qualification
+python -m benchmarks.selection_report final report benchmarks/study05/final
+```
+
+---
+
 # Trial 04 · Do small neural advisors help?
 
 [Protocol](../../benchmarks/study04/protocol.md) · [Questions](../../benchmarks/study04/questions.json) · [References](../../benchmarks/study04/rubrics.json) · [Reviews](../../benchmarks/study04/reviews.json) · [Summary](../../benchmarks/study04/summary.json) · [Switching](../../benchmarks/study04/interactive.json)

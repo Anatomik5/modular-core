@@ -1,0 +1,453 @@
+{
+  "agreement": 81,
+  "distinct": 81,
+  "calls": 81,
+  "peaks": {
+    "eight": 4656.1,
+    "code7": 4325.71,
+    "math7": 4326.14,
+    "fourteen": 5624.83
+  },
+  "primary": {
+    "wins": [
+      "f06",
+      "f08",
+      "f09",
+      "f13",
+      "f18"
+    ],
+    "losses": [
+      "f03",
+      "f10",
+      "f17",
+      "f19",
+      "f21",
+      "f28"
+    ],
+    "ties": 21,
+    "p": 1.0,
+    "less_ram": true,
+    "sample_win": false,
+    "increment": 0
+  },
+  "arms": {
+    "base": {
+      "total": 18,
+      "used": {
+        "eight": 32
+      },
+      "limits": 3,
+      "groups": {
+        "code": 6,
+        "general": 5,
+        "math": 5,
+        "reasoning": 2
+      },
+      "langs": {
+        "ru": 9,
+        "en": 9
+      },
+      "peak_mib": 4656.1,
+      "median_s": 30.799,
+      "p95_s": 59.239
+    },
+    "ungated": {
+      "total": 14,
+      "used": {
+        "code7": 8,
+        "math7": 4,
+        "eight": 20
+      },
+      "limits": 6,
+      "groups": {
+        "code": 4,
+        "general": 5,
+        "math": 3,
+        "reasoning": 2
+      },
+      "langs": {
+        "ru": 7,
+        "en": 7
+      },
+      "peak_mib": 4656.1,
+      "median_s": 28.541,
+      "p95_s": 55.439
+    },
+    "qualified": {
+      "total": 18,
+      "used": {
+        "eight": 32
+      },
+      "limits": 3,
+      "groups": {
+        "code": 6,
+        "general": 5,
+        "math": 5,
+        "reasoning": 2
+      },
+      "langs": {
+        "ru": 9,
+        "en": 9
+      },
+      "peak_mib": 4656.1,
+      "median_s": 30.8,
+      "p95_s": 59.239
+    },
+    "reference": {
+      "total": 19,
+      "used": {
+        "fourteen": 32
+      },
+      "limits": 0,
+      "groups": {
+        "code": 5,
+        "general": 7,
+        "math": 4,
+        "reasoning": 3
+      },
+      "langs": {
+        "ru": 11,
+        "en": 8
+      },
+      "peak_mib": 5624.83,
+      "median_s": 41.062,
+      "p95_s": 56.472
+    }
+  },
+  "domains": {
+    "code": {
+      "eight": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "code7": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "math": {
+      "eight": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "math7": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pairs": {
+    "ungated vs base": {
+      "wins": [
+        "f05"
+      ],
+      "losses": [
+        "f01",
+        "f02",
+        "f06",
+        "f09",
+        "f11"
+      ],
+      "ties": 26,
+      "p": 0.21875
+    },
+    "qualified vs base": {
+      "wins": [],
+      "losses": [],
+      "ties": 32,
+      "p": 1.0
+    },
+    "reference vs base": {
+      "wins": [
+        "f03",
+        "f10",
+        "f17",
+        "f19",
+        "f21",
+        "f28"
+      ],
+      "losses": [
+        "f06",
+        "f08",
+        "f09",
+        "f13",
+        "f18"
+      ],
+      "ties": 21,
+      "p": 1.0
+    },
+    "qualified vs ungated": {
+      "wins": [
+        "f01",
+        "f02",
+        "f06",
+        "f09",
+        "f11"
+      ],
+      "losses": [
+        "f05"
+      ],
+      "ties": 26,
+      "p": 0.21875
+    },
+    "reference vs ungated": {
+      "wins": [
+        "f01",
+        "f02",
+        "f03",
+        "f10",
+        "f11",
+        "f17",
+        "f19",
+        "f21",
+        "f28"
+      ],
+      "losses": [
+        "f05",
+        "f08",
+        "f13",
+        "f18"
+      ],
+      "ties": 19,
+      "p": 0.266845703125
+    },
+    "reference vs qualified": {
+      "wins": [
+        "f03",
+        "f10",
+        "f17",
+        "f19",
+        "f21",
+        "f28"
+      ],
+      "losses": [
+        "f06",
+        "f08",
+        "f09",
+        "f13",
+        "f18"
+      ],
+      "ties": 21,
+      "p": 1.0
+    }
+  },
+  "routes": {
+    "f01": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f02": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f03": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f04": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f05": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f06": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f07": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f08": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "code7",
+      "reference": "fourteen"
+    },
+    "f09": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "math7",
+      "reference": "fourteen"
+    },
+    "f10": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "math7",
+      "reference": "fourteen"
+    },
+    "f11": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "math7",
+      "reference": "fourteen"
+    },
+    "f12": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f13": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f14": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f15": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f16": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f17": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f18": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f19": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f20": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f21": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f22": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f23": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f24": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f25": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f26": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f27": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f28": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f29": {
+      "base": "eight",
+      "qualified": "eight",
+      "ungated": "math7",
+      "reference": "fourteen"
+    },
+    "f30": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f31": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    },
+    "f32": {
+      "base": "eight",
+      "ungated": "eight",
+      "qualified": "eight",
+      "reference": "fourteen"
+    }
+  },
+  "admitted": {}
+}

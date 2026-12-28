@@ -125,3 +125,34 @@ assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
 ```
 
 A short hypothesis crosses the bus as `inference`. Format checks limit context size but cannot guarantee accuracy. Hidden states are not exchanged. `AdviceBuffer` keeps up to 256 records for one session. An identical question can reuse a stored suggestion. Change `revision` or clear the buffer when replacing weights. Keep separate buffers per user.
+
+## Qualifying a specialist
+
+`QualifiedPipeline` selects a single writer before generation. Ambiguous requests and domains without qualified candidates stay with the base. Models load sequentially. Inspect the route without weights.
+
+```sh
+python -m modular_core.qualified "What does Python print(1+2) output?" --profile benchmarks/study05/profile.json
+```
+
+To generate, add `--models models.local.toml` and set the [local paths](../../examples/models.example.toml). The trial 05 profile admits only `eight`. SHA-256 checks bind the grades to specific weights. Requalify after changing a model.
+
+For each domain, compare every candidate to the base on the same eight questions in the same order. Admission requires five correct, a gain of at least two and at most one lost base success. Highest score wins, then fewer losses, lower measured memory and alias. This example uses synthetic grades.
+
+```python
+from modular_core.qualified import QualifiedPipeline, qualify
+
+profile = qualify(
+    base="general",
+    peaks={"general": 4600, "specialist": 4300},
+    budget_mib=7500,
+    scores={"code": {
+        "general":    [1, 0, 0, 1, 0, 0, 1, 0],
+        "specialist": [1, 1, 0, 1, 1, 0, 1, 0],
+    }},
+)
+pipeline = QualifiedPipeline(profile)
+assert pipeline.route("Python: print(len([]))").alias == "specialist"
+assert pipeline.route("Why is the sky blue?").alias == "general"
+```
+
+Measured peaks guide admission. Windows enforces process limits. Rules recognize domains. Supply custom predicates via the `roles` mapping. Keep final test cases out of selection.

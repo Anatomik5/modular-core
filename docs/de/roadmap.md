@@ -29,6 +29,8 @@ Mit `--specialists` stehen Einheiten, Prozentrechnung und Zeitspannen zur Verfü
 
 **Versuch 04.** Zwei kleine Modelle lieferten Hinweise. Unzuverlässige Vorschläge zu erkennen bleibt eine offene Aufgabe. An neuen Fragen sollen ein unabhängiger Entwurf mit anschließender Prüfung und die direkte Übergabe des Hinweises verglichen werden. Dabei zählen auch Verschlechterungen und die Kosten des zweiten Durchlaufs.
 
+**Versuch 05.** Ein Modell pro Frage wird nach getrennter Eignungsprüfung ausgewählt. Als Nächstes verschiedene Antwortlängen bei gleichen Gesamtkosten auf neuen Zulassungsaufgaben vergleichen.
+
 ## Geplante Arbeiten nach Priorität
 
 | Etappe | Aufgabe | Abnahmekriterium |

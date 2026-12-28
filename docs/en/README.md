@@ -20,7 +20,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | The record contains `16`. Inspect the selected operation and its basis before calling a model. |
 | `examples.sensors` | The grayscale sample has a mean of `0.500`. Unplugging the simulated finger leaves only the image observation. |
-| `unittest` | 71 tests exercise the components without running a language model. |
+| `unittest` | 82 tests exercise the components without running a language model. |
 
 The built-in rules cover short English and Russian requests. The four documentation languages are independent of routing support.
 
@@ -30,34 +30,18 @@ The built-in rules cover short English and Russian requests. The four documentat
 - **Traceable inputs.** Inspect which records reached the writer, which failed and which conflicted. Add SQLite storage when you need persistence.
 - **Local inference.** The Windows adapter keeps one server active per Python interpreter. [Run a GGUF model](architecture.md).
 
-## Do small neural advisors help?
+## Can an 8B with specialists beat 14B?
 
-On 48 fresh questions, 4B with advice scored **19/48**, the previous 4B **23/48** and plain 8B **25/48**. Advice fixed one answer and spoiled five. `Ensemble` is opt-in. The default application is unchanged.
+On 32 new questions **qualified 8B scored 18/32 and standalone 14B scored 19/32**. Neither specialist qualified, so 8B wrote every answer. Ungated dispatch scored 14/32. The library contains nominally 8B + 7B + 7B, with one active writer per request.
 
-![Results on 48 fresh questions](neural.svg)
+![One writer per question · 32 new tasks](qualified.svg)
 
-[Detailed results](benchmarks.md) · [Ensemble](modules.md)
+[Detailed results](benchmarks.md) · [QualifiedPipeline](modules.md)
 
-## Can a modular 4B beat an unaided 8B?
-
-On 32 fresh questions **guided 4B scored 25 and plain 8B scored 18**. Both guided models scored 25. The paired difference between guided 4B and plain 8B fell short of the preset significance threshold. All four configurations answered two of the four general questions correctly.
-
-![Effect of modules on accuracy](guided.svg)
-
-[Results and limitations](benchmarks.md) · [GuidedPipeline](modules.md)
-
-## Does adding specialists help?
-
-We added unit conversion, percentages and elapsed time. On 30 fresh questions **neither writer improved over the previous configuration**. The new providers recognized two of 12 targeted questions. Both writers already answered those two correctly.
-
-![Impact of additional specialists](scale.svg)
-
-In a separate test using supported templates, all 12 records were correct. That translated into one extra fully correct answer for 4B and four for 8B. [Standalone comparisons, latency and memory](benchmarks.md).
-
-## Try the new modules
+## Inspect the route
 
 ```sh
-python -m modular_core "Decrease 150 by 20%." --specialists
+python -m modular_core.qualified "What does Python print(len([])) output?" --profile benchmarks/study05/profile.json
 ```
 
-Look for `120` in `records`. Omitting the flag retains the previous configuration. [Module examples](modules.md) · [Routing roadmap](roadmap.md)
+Inspect the decision without loading weights. Add `--models models.local.toml` to generate. [Setup](modules.md) · [Roadmap](roadmap.md)

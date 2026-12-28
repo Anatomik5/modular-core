@@ -23,7 +23,7 @@ python -m unittest discover -s tests
 |---|---|
 | `modular_core` | Im Ergebnis steht `16`. Rechenoperation und Begründung lassen sich vor dem Modellaufruf prüfen. |
 | `examples.sensors` | Die mittlere Helligkeit der Probe beträgt `0.500`. Nach dem Entfernen des simulierten Fingers bleiben nur die Bilddaten übrig. |
-| `unittest` | 71 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
+| `unittest` | 82 Tests prüfen die Komponenten ohne laufendes Sprachmodell. |
 
 Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. Deshalb verwendet das Beispiel eine englische Frage.
 
@@ -33,34 +33,18 @@ Die eingebauten Regeln unterstützen kurze Anfragen auf Englisch und Russisch. D
 - **Nachvollziehbare Eingaben.** Der Datenbus meldet Fehler und Konflikte. Sie sehen, welche Daten das Antwortmodell erhält, und können SQLite als dauerhaften Speicher einbinden.
 - **Lokale Ausführung.** Der Windows-Adapter hält pro Python-Interpreter einen Server aktiv. [GGUF-Modell starten](architecture.md).
 
-## Helfen kleine Beratungsmodelle?
+## Kann 8B mit Fachmodellen 14B übertreffen?
 
-Bei 48 neuen Fragen erzielte 4B mit Hinweisen **19/48**, die bisherige 4B **23/48** und 8B allein **25/48**. Die Hinweise korrigierten eine Antwort und verschlechterten fünf. `Ensemble` wird separat aktiviert. Die Standardanwendung bleibt unverändert.
+Bei 32 neuen Fragen erreichte **8B mit Zulassungstest 18/32 und 14B allein 19/32**. Kein Fachmodell wurde zugelassen. Alle Antworten stammten daher von 8B. Ohne Zulassungstest waren es 14/32. Die Bibliothek enthält nominell 8B + 7B + 7B. Pro Anfrage antwortete ein Modell.
 
-![Ergebnisse für 48 neue Fragen](neural.svg)
+![Ein Modell pro Frage · 32 neue Aufgaben](qualified.svg)
 
-[Einzelergebnisse](benchmarks.md) · [Ensemble](modules.md)
+[Einzelergebnisse](benchmarks.md) · [QualifiedPipeline](modules.md)
 
-## Kann 4B mit Modulen eine einzelne 8B übertreffen?
-
-Bei 32 neuen Fragen erreichte **4B mit Modulen 25 und 8B allein 18 Punkte**. Mit Modulen erzielten beide Modelle 25 Punkte. Die Differenz zwischen 4B mit Modulen und 8B allein verfehlte die vorab festgelegte Signifikanzschwelle im gepaarten Test. Bei den vier allgemeinen Fragen lagen alle Varianten zweimal richtig.
-
-![Einfluss der Module](guided.svg)
-
-[Ergebnisse und Grenzen](benchmarks.md) · [GuidedPipeline](modules.md)
-
-## Was bringen zusätzliche Fachmodule?
-
-Neu sind Einheitenumrechnung, Prozentrechnung und Zeitspannen. Bei 30 neuen Fragen **verbesserte sich keines der Modelle gegenüber der bisherigen Konfiguration**. Die Module erkannten zwei von zwölf fachlich passenden Aufgaben. Beide Modelle lösten diese bereits richtig.
-
-![Beitrag zusätzlicher Fachmodule](scale.svg)
-
-In einem separaten Test mit unterstützten Vorlagen waren alle zwölf Einträge korrekt. Bei 4B kam eine vollständig richtige Antwort hinzu, bei 8B waren es vier. [Einzelmodelle, Antwortzeiten und Speicher](benchmarks.md).
-
-## Neue Module ausprobieren
+## Modellauswahl prüfen
 
 ```sh
-python -m modular_core "Decrease 150 by 20%." --specialists
+python -m modular_core.qualified "What does Python print(len([])) output?" --profile benchmarks/study05/profile.json
 ```
 
-Unter `records` erscheint `120`. Ohne den Schalter bleibt die bisherige Konfiguration erhalten. [Beispiele](modules.md) · [Fahrplan](roadmap.md)
+Die Entscheidung lässt sich ohne Gewichte prüfen. Zur Generierung `--models models.local.toml` ergänzen. [Einrichtung](modules.md) · [Fahrplan](roadmap.md)

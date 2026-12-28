@@ -5,6 +5,34 @@
 > [!NOTE]
 > 本页由 AI 辅助从俄语翻译，可能存在偏差。如有疑问，请以[俄文原版](../../benchmarks/README.md)为准。
 
+# 实验 05 · 8B 搭配专用模型能超过 14B 吗？
+
+[方案](../../benchmarks/study05/protocol.md) · [准入](../../benchmarks/study05/qualification/summary.json) · [配置](../../benchmarks/study05/profile.json) · [题目](../../benchmarks/study05/final/questions.json) · [参考答案](../../benchmarks/study05/final/rubrics.json) · [评分](../../benchmarks/study05/final/reviews.json) · [汇总](../../benchmarks/study05/final/summary.json)
+
+![每题仅由一个模型回答 · 32 道新题](qualified.svg)
+
+| 配置 | 正确 | 代码 /8 | 数学 /8 | 通用 /8 | 推理 /8 | 峰值（MiB） |
+|---|---:|---:|---:|---:|---:|---:|
+| 8B 单独使用 | 18/32 | 6 | 5 | 5 | 2 | 4656.1 |
+| 8B 加准入筛选 | 18/32 | 6 | 5 | 5 | 2 | 4656.1 |
+| 不筛选 | 14/32 | 4 | 3 | 5 | 2 | 4656.1 |
+| 14B 单独使用 | 19/32 | 5 | 4 | 7 | 3 | 5624.8 |
+
+在 32 道新题上，**经准入筛选的 8B 答对 18/32，单独使用的 14B 答对 19/32**。两个专用模型都没有达到准入标准，因此全部由 8B 回答。不筛选时答对 14/32。模型库包含标称 8B + 7B + 7B 的三款模型，每个问题只由一款模型回答。
+
+**准入测试**　在单独的准入题中，Qwen2.5 Coder 7B 答对 4/8，Qwen3 8B 答对 2/8。准入要求至少答对 5 道、净增 2 道以上，且最多只能错掉 1 道基础模型答对的题。Qwen2.5 Math 7B 答对 0/8，基础模型答对 3/8。两套题和准入条件事先固定。含权重校验值的配置在最终推理前锁定。没有训练。
+
+**分析**　不筛选时，专用模型回答了 12 道题，纠正了 f05，却使 f01、f02、f06、f09 和 f11 由对变错。路由识别了全部 8 道代码题和 8 道数学题中的 3 道，还将推理题 f29 误分给 Math。在全部对应领域的最终题目上，Coder 答对 4/8，8B 答对 6/8。Math 答对 0/8，8B 答对 5/8。两轮中 Math 的 17 次调用均达到 96 个词元的限制。本次仅测试短回答，不能据此判断较长数学推理的效果。
+
+**对比**　与 Qwen3 14B 相比，筛选后的配置取得 5 胜、6 负、21 平（双侧精确符号检验 p = 1）。这既不能证明领先，也不能证明等效。14B 使用压缩程度更高的 UD-IQ3_XXS，其余模型使用 Q4_K_M。含权重的峰值工作集减少了 17%。预热后的耗时中位数不包括模型加载与切换。相同模型的相同输入复用结果。两轮独立盲评在准入和最终测试中分别有 32/32 和 81/81 的评分一致。最终测试每组各有 4 道俄语题和 4 道英语题。复算需要 `psutil`。
+
+```sh
+python -m benchmarks.selection_report qualification report benchmarks/study05/qualification
+python -m benchmarks.selection_report final report benchmarks/study05/final
+```
+
+---
+
 # 实验 04 · 小型神经网络提供的建议有帮助吗？
 
 [方案](../../benchmarks/study04/protocol.md) · [问题](../../benchmarks/study04/questions.json) · [参考答案](../../benchmarks/study04/rubrics.json) · [评分](../../benchmarks/study04/reviews.json) · [汇总](../../benchmarks/study04/summary.json) · [模型切换](../../benchmarks/study04/interactive.json)

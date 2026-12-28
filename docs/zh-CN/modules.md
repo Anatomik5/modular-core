@@ -128,3 +128,34 @@ assert app.inspect(q).prompt == GuidedPipeline().inspect(q).prompt
 ```
 
 简短假设作为 `inference` 通过总线传递。格式检查可限制上下文大小，但无法保证内容正确。模型之间不交换隐藏状态。`AdviceBuffer` 在单次会话内最多保存 256 条记录。相同问题可以复用已有建议。更换权重时请修改 `revision` 或清空缓冲区。不同用户应使用各自的缓冲区。
+
+## 如何选择合格的专用模型
+
+`QualifiedPipeline` 在生成前选定一款模型。如果问题存在歧义或没有合格的候选者，则由基础模型回答。模型按顺序加载。即使没有权重，也可以查看路由结果。
+
+```sh
+python -m modular_core.qualified "What does Python print(1+2) output?" --profile benchmarks/study05/profile.json
+```
+
+要生成回答，请加上 `--models models.local.toml` 并设置[本地路径](../../examples/models.example.toml)。实验 05 的配置只允许 `eight` 作答。通过 SHA-256 将成绩与特定权重绑定。更换模型后需要重新评估。
+
+在每个领域内，用相同顺序的 8 道题比较候选模型与基础模型。至少答对 5 道、净增至少 2 道，并且最多只能错掉 1 道基础模型答对的题。优先选择分数最高者。平分时依次比较退步题数、内存峰值和别名。下例使用模拟成绩。
+
+```python
+from modular_core.qualified import QualifiedPipeline, qualify
+
+profile = qualify(
+    base="general",
+    peaks={"general": 4600, "specialist": 4300},
+    budget_mib=7500,
+    scores={"code": {
+        "general":    [1, 0, 0, 1, 0, 0, 1, 0],
+        "specialist": [1, 1, 0, 1, 1, 0, 1, 0],
+    }},
+)
+pipeline = QualifiedPipeline(profile)
+assert pipeline.route("Python: print(len([]))").alias == "specialist"
+assert pipeline.route("Why is the sky blue?").alias == "general"
+```
+
+实测峰值用于筛选，进程限制由 Windows 执行。系统按规则识别领域，也可通过 `roles` 传入自定义判断函数。请勿使用最终测试集筛选模型。

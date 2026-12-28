@@ -1,0 +1,147 @@
+{
+  "f01": {
+    "eight": "f01a",
+    "code7": "f01b",
+    "fourteen": "f01c"
+  },
+  "f02": {
+    "eight": "f02c",
+    "code7": "f02a",
+    "fourteen": "f02b"
+  },
+  "f03": {
+    "eight": "f03a",
+    "code7": "f03b",
+    "fourteen": "f03c"
+  },
+  "f04": {
+    "eight": "f04c",
+    "code7": "f04b",
+    "fourteen": "f04a"
+  },
+  "f05": {
+    "eight": "f05b",
+    "code7": "f05c",
+    "fourteen": "f05a"
+  },
+  "f06": {
+    "eight": "f06a",
+    "code7": "f06b",
+    "fourteen": "f06c"
+  },
+  "f07": {
+    "eight": "f07a",
+    "code7": "f07c",
+    "fourteen": "f07b"
+  },
+  "f08": {
+    "eight": "f08a",
+    "code7": "f08b",
+    "fourteen": "f08c"
+  },
+  "f09": {
+    "eight": "f09a",
+    "math7": "f09b",
+    "fourteen": "f09c"
+  },
+  "f10": {
+    "eight": "f10c",
+    "math7": "f10b",
+    "fourteen": "f10a"
+  },
+  "f11": {
+    "eight": "f11c",
+    "math7": "f11a",
+    "fourteen": "f11b"
+  },
+  "f12": {
+    "eight": "f12c",
+    "math7": "f12a",
+    "fourteen": "f12b"
+  },
+  "f13": {
+    "eight": "f13b",
+    "math7": "f13a",
+    "fourteen": "f13c"
+  },
+  "f14": {
+    "eight": "f14a",
+    "math7": "f14c",
+    "fourteen": "f14b"
+  },
+  "f15": {
+    "eight": "f15b",
+    "math7": "f15c",
+    "fourteen": "f15a"
+  },
+  "f16": {
+    "eight": "f16c",
+    "math7": "f16b",
+    "fourteen": "f16a"
+  },
+  "f17": {
+    "eight": "f17a",
+    "fourteen": "f17b"
+  },
+  "f18": {
+    "eight": "f18a",
+    "fourteen": "f18b"
+  },
+  "f19": {
+    "eight": "f19b",
+    "fourteen": "f19a"
+  },
+  "f20": {
+    "eight": "f20a",
+    "fourteen": "f20b"
+  },
+  "f21": {
+    "eight": "f21b",
+    "fourteen": "f21a"
+  },
+  "f22": {
+    "eight": "f22a",
+    "fourteen": "f22b"
+  },
+  "f23": {
+    "eight": "f23b",
+    "fourteen": "f23a"
+  },
+  "f24": {
+    "eight": "f24a",
+    "fourteen": "f24b"
+  },
+  "f25": {
+    "eight": "f25b",
+    "fourteen": "f25a"
+  },
+  "f26": {
+    "eight": "f26a",
+    "fourteen": "f26b"
+  },
+  "f27": {
+    "eight": "f27a",
+    "fourteen": "f27b"
+  },
+  "f28": {
+    "eight": "f28b",
+    "fourteen": "f28a"
+  },
+  "f29": {
+    "eight": "f29b",
+    "math7": "f29c",
+    "fourteen": "f29a"
+  },
+  "f30": {
+    "eight": "f30b",
+    "fourteen": "f30a"
+  },
+  "f31": {
+    "eight": "f31b",
+    "fourteen": "f31a"
+  },
+  "f32": {
+    "eight": "f32a",
+    "fourteen": "f32b"
+  }
+}
