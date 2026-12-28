@@ -1,0 +1,7 @@
+# Copy to models.local.toml. Relative paths start at the configuration directory.
+# Point server at a trusted CPU build of llama-server, with its libraries alongside.
+server = "./bin/llama-server.exe"
+
+[models]
+writer = "./weights/writer.gguf"
+planner = "./weights/planner.gguf"

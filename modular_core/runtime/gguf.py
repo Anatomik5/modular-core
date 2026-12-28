@@ -1,0 +1,267 @@
+"""One on-demand llama-server per interpreter. No remote backends or downloads."""
+
+from contextlib import closing
+from http.client import HTTPConnection, HTTPException
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import socket
+import subprocess
+import sys
+import threading
+import time
+import tomllib
+
+from . import limits
+
+_HOST = "127.0.0.1"
+_SLOT = threading.Lock()
+_RESPONSE_LIMIT = 256 * 1024
+
+
+def _path(base, name):
+    if type(name) is not str or not name.strip() or name.startswith(("\\\\", "//")):
+        raise ValueError("Expected a local file path")
+    return (base / name).resolve()
+
+
+def _port():
+    with socket.socket() as sock:
+        sock.bind((_HOST, 0))
+        return sock.getsockname()[1]
+
+
+def _launch(server, model, port, identifier, credential):
+    if os.name != "nt":
+        raise OSError("Local inference requires a Windows Job")
+    if not server.is_file() or server.suffix.lower() != ".exe":
+        raise ValueError("Expected a local llama-server executable")
+    with model.open("rb") as file:
+        if file.read(4) != b"GGUF":
+            raise ValueError("Missing GGUF file signature")
+        limits.check_memory(os.fstat(file.fileno()).st_size)
+
+    env = {
+        key: os.environ[key] for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP") if key in os.environ
+    }
+    env.update(
+        PATH=os.pathsep.join([str(server.parent), str(Path(env["SYSTEMROOT"]) / "System32")]),
+        CUDA_VISIBLE_DEVICES="-1",
+        LLAMA_ARG_REPACK="0",
+        LLAMA_API_KEY=credential,
+    )
+    args = [
+        sys.executable,
+        "-I",
+        "-S",
+        "-B",
+        str(Path(limits.__file__).resolve()),
+        str(server),
+        "-m",
+        str(model),
+        "--alias",
+        identifier,
+        "--host",
+        _HOST,
+        "--port",
+        str(port),
+        "--offline",
+        "--device",
+        "none",
+        "-ngl",
+        "0",
+        "--no-op-offload",
+        "--fit",
+        "off",
+        "-t",
+        "3",
+        "-tb",
+        "3",
+        "-np",
+        "1",
+        "-c",
+        "512",
+        "--no-cache-prompt",
+        "--cache-ram",
+        "0",
+        "--no-webui",
+        "--reasoning",
+        "off",
+        "-b",
+        "64",
+        "-ub",
+        "16",
+        "--ctx-checkpoints",
+        "0",
+        "--threads-http",
+        "2",
+        "-fa",
+        "on",
+        "--no-warmup",
+    ]
+    return subprocess.Popen(
+        args,
+        env=env,
+        cwd=server.parent,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+
+
+def _reply(data, identifier, max_tokens):
+    if data.get("model") != identifier or len(data.get("choices", ())) != 1:
+        raise ValueError("Unexpected model or reply count")
+    choice = data["choices"][0]
+    text = choice["message"]["content"]
+    reason = choice["finish_reason"]
+    tokens = data["usage"]["completion_tokens"]
+    if (
+        type(text) is not str
+        or type(tokens) is not int
+        or not 0 <= tokens <= max_tokens
+        or reason not in ("stop", "length")
+    ):
+        raise ValueError("Invalid completion")
+    return {
+        "text": text.strip(),
+        "tokens": tokens,
+        "stop": "limit" if reason == "length" else "eos",
+    }
+
+
+class LocalModels:
+    """Use as a context manager. Switching aliases stops the previous server first."""
+
+    def __init__(self, server, models):
+        self._server = server
+        self._models = dict(models)
+        self._lock = threading.RLock()
+        self._active = False
+        self._process = self._alias = self._credential = None
+
+    @classmethod
+    def from_toml(cls, path):
+        path = Path(path).resolve()
+        with path.open("rb") as file:
+            config = tomllib.load(file)
+        if set(config) != {"server", "models"} or not isinstance(config["models"], dict):
+            raise ValueError("Specify server and a [models] table")
+        models = config["models"]
+        if not models or any(
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", k) for k in models
+        ):
+            raise ValueError("Expected one or more short model aliases")
+        return cls(
+            _path(path.parent, config["server"]),
+            {k: _path(path.parent, v) for k, v in models.items()},
+        )
+
+    def __enter__(self):
+        with self._lock:
+            if not _SLOT.acquire(blocking=False):
+                raise RuntimeError("Local model slot is occupied")
+            self._active = True
+            return self
+
+    def __exit__(self, *args):
+        with self._lock:
+            if self._active:
+                self._stop()
+                self._active = False
+                _SLOT.release()
+
+    def _stop(self):
+        if self._process is not None:
+            self._process.stdin.close()
+            try:
+                self._process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._process.kill()
+                self._process.wait(timeout=5)
+        self._process = self._alias = self._credential = None
+
+    def _request(self, payload=None):
+        if self._process.poll() is not None:
+            raise RuntimeError("Local server exited. Check build options, memory and weights.")
+        probe = payload is None
+        with closing(HTTPConnection(_HOST, self._port, timeout=1 if probe else 90)) as conn:
+            conn.request(
+                "GET" if probe else "POST",
+                "/v1/models" if probe else "/v1/chat/completions",
+                None if probe else json.dumps(payload).encode(),
+                {"Authorization": "Bearer " + self._credential, "Content-Type": "application/json"},
+            )
+            response = conn.getresponse()
+            raw = response.read(_RESPONSE_LIMIT + 1)
+            if probe and response.status == 503:
+                return {}
+            if (
+                response.status != 200
+                or len(raw) > _RESPONSE_LIMIT
+                or self._process.poll() is not None
+            ):
+                raise RuntimeError(f"Invalid local response (HTTP {response.status})")
+        return json.loads(raw)
+
+    def _start(self, alias):
+        self._port = _port()
+        self._credential = secrets.token_hex(32)
+        self._identifier = secrets.token_hex(16)
+        self._process = _launch(
+            self._server, self._models[alias], self._port, self._identifier, self._credential
+        )
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            try:
+                models = self._request().get("data", [])
+                if any(entry["id"] == self._identifier for entry in models):
+                    self._alias = alias
+                    return
+            except (OSError, HTTPException):
+                pass
+            time.sleep(0.15)
+        raise TimeoutError("Timed out waiting for local model")
+
+    def complete(self, alias, system, prompt, max_tokens=96):
+        if type(alias) is not str or alias not in self._models:
+            raise ValueError("Unknown model alias")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= 128:
+            raise ValueError("Expected 1 to 128 output tokens")
+        for value in (system, prompt):
+            if (
+                type(value) is not str
+                or not value.strip()
+                or "<|" in value
+                or len(value.encode()) > 4096
+            ):
+                raise ValueError("Expected plain text within 4096 UTF-8 bytes")
+        with self._lock:
+            if not self._active:
+                raise RuntimeError("Open LocalModels with a context manager")
+            try:
+                if self._alias != alias:
+                    self._stop()
+                    self._start(alias)
+                data = self._request(
+                    {
+                        "model": self._identifier,
+                        "stream": False,
+                        "n": 1,
+                        "temperature": 0,
+                        "seed": 36,
+                        "max_tokens": max_tokens,
+                        "cache_prompt": False,
+                        "messages": [
+                            {"role": "system", "content": system},
+                            {"role": "user", "content": prompt},
+                        ],
+                    }
+                )
+                return _reply(data, self._identifier, max_tokens)
+            except BaseException:
+                self._stop()
+                raise

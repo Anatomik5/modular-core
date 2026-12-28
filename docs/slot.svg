@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 378" role="img" aria-labelledby="title desc">
+<title id="title">Куда уходит память при смене модели</title>
+<desc id="desc">Планировщик и модель ответа занимают один слот по очереди. Между ними сохраняется только проверенная запись.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-size:17px;fill:#e8effa}.muted{fill:#adbed5;font-size:15px}.label{fill:#78ddca;font-size:14px;letter-spacing:2px;font-weight:bold}.strong{font-size:23px;font-weight:600}</style>
+<rect width="1024" height="378" rx="18" fill="#101c30"/>
+<text class="label" x="34" y="39">MODULAR CORE   /   ПАМЯТЬ</text>
+<text class="strong" x="34" y="77">Одно место для весов, две роли по очереди</text>
+<path d="M222 108H975l-9 -5m9 5-9 5" stroke="#5f7595" fill="none"/>
+<text class="muted" x="34" y="114">Время</text>
+<g stroke="#2d405a" stroke-dasharray="5 6"><path d="M222 123v184M445 123v184M670 123v184M978 123v184"/></g>
+<text x="34" y="157">Оркестратор</text>
+<text x="34" y="217">Слот модели</text>
+<text x="34" y="277">Шина данных</text>
+<rect x="222" y="130" width="217" height="42" rx="7" fill="#283d5d"/><text x="330.5" y="157" text-anchor="middle">Выбор операции</text>
+<rect x="445" y="130" width="219" height="42" rx="7" fill="#283d5d"/><text x="554.5" y="157" text-anchor="middle">Проверка</text>
+<rect x="670" y="130" width="308" height="42" rx="7" fill="#283d5d"/><text x="824" y="157" text-anchor="middle">Сборка ответа</text>
+<rect x="222" y="190" width="217" height="42" rx="7" fill="#165d60"/><text x="330.5" y="217" text-anchor="middle">Планировщик*</text>
+<rect x="445" y="190" width="219" height="42" rx="7" fill="#19283f"/><text x="554.5" y="217" text-anchor="middle">План готов</text>
+<rect x="670" y="190" width="308" height="42" rx="7" fill="#304b93"/><text x="824" y="217" text-anchor="middle">Языковая модель</text>
+<rect x="222" y="250" width="217" height="42" rx="7" fill="#213851"/><text x="330.5" y="277" text-anchor="middle">Вопрос</text>
+<rect x="445" y="250" width="533" height="42" rx="7" fill="#213851"/><text x="711.5" y="277" text-anchor="middle">Вопрос и принятые результаты</text>
+<text class="muted" x="34" y="335">* Если хватает обычной функции, планировщик не загружается. Масштаб времени условный.</text>
+<text class="muted" x="34" y="358">При смене модели прежний сервер завершается перед запуском следующего. Кэш ОС учитывается отдельно.</text>
+</svg>
