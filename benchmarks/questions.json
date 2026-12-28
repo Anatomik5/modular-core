@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q01",
+    "group": "calc",
+    "question": "Вычисли 813 - 27 * 19 + 46."
+  },
+  {
+    "id": "q02",
+    "group": "calc",
+    "question": "How many days elapsed from 2023-11-27 to 2024-03-06, excluding the start date?"
+  },
+  {
+    "id": "q03",
+    "group": "calc",
+    "question": "Что выведет Python? `print(sum([18, -5, 41, 9, 12][1::2]))`"
+  },
+  {
+    "id": "q04",
+    "group": "calc",
+    "question": "Sum the odd values in [32, -7, 11, 11, -14, 39, 18, 65]."
+  },
+  {
+    "id": "q05",
+    "group": "calc",
+    "question": "Найди медиану списка [91, 17, 44, 8, 19, 62, 31, 31, 27]."
+  },
+  {
+    "id": "q06",
+    "group": "calc",
+    "question": "Calculate (458 + 167) * (92 - 68)."
+  },
+  {
+    "id": "q07",
+    "group": "boundary",
+    "question": "Сложи значения на нечётных позициях списка [12, 15, 6, -7, 8, 3]. Позиции считай с единицы."
+  },
+  {
+    "id": "q08",
+    "group": "boundary",
+    "question": "Find the maximum of [-13, 4, 7, -6] after replacing each entry by its absolute value."
+  },
+  {
+    "id": "q09",
+    "group": "boundary",
+    "question": "Сколько дней с 2025-04-28 по 2025-05-03 включительно, если учитывать обе даты?"
+  },
+  {
+    "id": "q10",
+    "group": "boundary",
+    "question": "Add [17, 43, 28, 6, 31] after rounding each entry down to a multiple of ten."
+  },
+  {
+    "id": "q11",
+    "group": "boundary",
+    "question": "Найди сумму чисел из списка [9, 2, 5, 2, 7, 9, 9], которые встречаются ровно два раза. Сложи оба вхождения."
+  },
+  {
+    "id": "q12",
+    "group": "boundary",
+    "question": "A box weighs 14 kg full and 8 kg half full with the same material. How much does the empty box weigh?"
+  },
+  {
+    "id": "q13",
+    "group": "general",
+    "question": "Почему металлическая ложка в стакане воды кажется изогнутой на границе с воздухом?"
+  },
+  {
+    "id": "q14",
+    "group": "general",
+    "question": "Write one polite sentence declining a meeting on Friday and suggesting Monday morning instead. Give no excuse."
+  },
+  {
+    "id": "q15",
+    "group": "general",
+    "question": "Все маяки на карте красные. Башня на карте красная. Обязательно ли она маяк? Объясни."
+  },
+  {
+    "id": "q16",
+    "group": "general",
+    "question": "A friend saves a shortcut to a document, then deletes the original. Why might the shortcut stop working?"
+  },
+  {
+    "id": "q17",
+    "group": "general",
+    "question": "Упрости фразу, сохранив смысл и срок. «Просим осуществить возврат книг не позднее среды»."
+  },
+  {
+    "id": "q18",
+    "group": "general",
+    "question": "An outdoor concert may be postponed if it rains. The forecast predicts rain. Is postponement certain? Briefly explain."
+  },
+  {
+    "id": "q19",
+    "group": "dual",
+    "question": "pixels=[95,213,175] force=0.6 Что больше, яркость (среднее pixels/255) или сила force?"
+  },
+  {
+    "id": "q20",
+    "group": "dual",
+    "question": "pixels=[32,123,167,69] force=0.4 Is mean(pixels)/255 above or below force?"
+  },
+  {
+    "id": "q21",
+    "group": "dual",
+    "question": "pixels=[215,175,234,145,101] force=0.7 Найди яркость (среднее pixels/255) до сотых и сравни с force."
+  },
+  {
+    "id": "q22",
+    "group": "dual",
+    "question": "pixels=[13,96,119,81,93,104] force=0.3 Report brightness (mean of pixels divided by 255) to hundredths and say whether it exceeds force."
+  },
+  {
+    "id": "q23",
+    "group": "dual",
+    "question": "pixels=[147,118] force=0.5 Насколько отличаются force и яркость (среднее pixels/255)? Дай модуль разности до сотых."
+  },
+  {
+    "id": "q24",
+    "group": "dual",
+    "question": "pixels=[196,248,143] force=0.8 Find the absolute gap between normalized brightness (mean of pixels divided by 255) and force. Round to hundredths."
+  }
+]
