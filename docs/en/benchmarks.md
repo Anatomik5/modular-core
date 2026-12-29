@@ -2,7 +2,41 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
-> **Archive.** Trials 01–05 tested the previous design. Its code and recount commands, except `inspect05`, remain in [version 0.4.0](https://github.com/Anatomik5/modular-core/tree/c0b4efee1c22b95e9b8e1f338d4d1cffdbd2c6d7). Data and protocols are kept here. [Trial 06](../../benchmarks/study06/protocol.md) is running now.
+# Trial 06 · Can 4B models together match a 14B model?
+
+[Protocol](../../benchmarks/study06/protocol.md) · [Questions and key](../../benchmarks/study06/final.json) · [All replies](../../benchmarks/study06/final/)
+
+| System | Correct of 60 | Correct when agreed |
+|---|---:|---:|
+| **Council: 4B both ways + thinking + Gemma** | **53** | 47/48 |
+| 4B both ways + thinking | 52 | 41/42 |
+| **14B both ways** | **49** | 23/24 |
+| 4B both ways + Gemma | 47 | 43/45 |
+| 4B reasoning | 45 | — |
+| 14B program | 44 | — |
+| 4B both ways | 42 | 27/27 |
+| 4B program | 34 | — |
+| 14B reasoning | 32 | — |
+
+**Primary comparison.** The council won 8 questions and lost 4, p = 0.39. Under the protocol the only conclusion is that no difference was detected. This proves neither an advantage nor equality.
+
+**What helped.** Thinking on disputed questions fixed 11 answers and broke one (p = 0.006). Gemma added one more question after it. Against the 14B model without tools, the council won 22 questions and lost one (p < 0.001).
+
+**What it cost.** 4145 tokens per question on average, against 661 for 14B. At the speeds measured on this server (5.4 and 2.4 tokens per second) that is about 13 minutes against 5. This is computed from tokens and excludes loading models and reading the question.
+
+**Limits.**
+
+- Qwen3.5 4B is newer than Qwen3 14B. By reasoning alone the 4B model solved 45 questions and the 14B model 32, so part of the gain comes from the model generation and not from the council.
+- The 14B model was not given thinking mode. The optional extra run named in the protocol was not done, and with it the 14B model might have scored higher.
+- 15 of 33 thinking attempts gave no answer, all because they hit the length cap.
+- Every question has a short answer. Writing and conversation were not tested.
+- The run was interrupted by a time limit several times and resumed from finished answers.
+
+```sh
+python -m benchmarks.council_report final
+```
+
+> **Archive.** Trials 01–05 tested the previous design. Its code and recount commands, except `inspect05`, remain in [version 0.4.0](https://github.com/Anatomik5/modular-core/tree/c0b4efee1c22b95e9b8e1f338d4d1cffdbd2c6d7). Data and protocols are kept here.
 
 # Trial 05 · Can an 8B with specialists beat 14B?
 

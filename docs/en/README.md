@@ -6,7 +6,7 @@
 
 **Can small models together match a large one that does not fit on the computer?** Modular Core tests this on an ordinary CPU. A model solves the task in two ways: it reasons, and it writes a program that the computer runs. If the answers match, the work is done. If not, the model thinks longer, and then a different model joins.
 
-> **Trial 06 is running.** A council of 4B models is compared with Qwen3 14B given the same tools. The [rules](../../benchmarks/study06/protocol.md) were fixed before the 60 hidden questions were run.
+> **Trial 06 result.** On 60 hidden questions the council of 4B models solved **53**, and Qwen3 14B with the same tools solved **49**. The gap may be chance (p = 0.39), so the council is not proven better. Without tools the 14B model solved 32. [Details](benchmarks.md)
 
 ## Quick start
 
@@ -31,7 +31,7 @@ python -m modular_core "A box holds 46 cards. We remove 13 and add 5. How many a
 | `--quick` | Skip the slow thinking stage |
 | `--no-exact` | Disable the exact calculators |
 
-`agreed` tells whether independent attempts matched. Check the answer yourself when it is `false`. `votes` shows who answered what, and how.
+`agreed` tells whether independent attempts matched. In trial 06, 47 of 48 agreed answers were correct, against 6 of 12 others. Check the answer yourself when it is `false`. `votes` shows who answered what, and how.
 
 ## Good to know
 
