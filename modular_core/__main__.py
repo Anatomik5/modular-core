@@ -1,50 +1,36 @@
+"""Ask local models to solve one question independently and compare their answers."""
+
 import argparse
+from dataclasses import asdict
 import json
-from .pipeline import Pipeline
+from pathlib import Path
+
+from . import Council, LocalModels, default_plan, exact
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Inspect a local request or generate a short reply."
-    )
-    parser.add_argument("question")
-    parser.add_argument("--models", help="Path to local TOML configuration (Windows)")
-    parser.add_argument("--writer", default="writer")
-    parser.add_argument("--planner", help="Optional planner alias")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--plain", action="store_true", help="Disable built-in specialists")
-    mode.add_argument(
-        "--specialists", action="store_true", help="Add units, percentages and intervals"
-    )
-    args = parser.parse_args()
-
-    def make_app(pool=None):
-        app = Pipeline(pool, planner=args.planner, tools=not args.plain)
-        if args.specialists:
-            from .experts.specialists import install
-
-            install(app.hub)
-        return app
-
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="modular-core", description=__doc__)
+    parser.add_argument("question", help="A question with one short, checkable answer")
+    parser.add_argument("--models", type=Path, help="Local TOML configuration")
+    parser.add_argument("--first", default="first", help="Alias of the model that always works")
+    parser.add_argument("--second", help="Alias of a model called if the first stays undecided")
+    parser.add_argument("--quick", action="store_true", help="Skip the slow thinking stage")
+    parser.add_argument("--no-exact", action="store_true", help="Disable exact calculators")
+    args = parser.parse_args(argv)
+    solvers = {} if args.no_exact else exact.SOLVERS
     try:
         if args.models:
-            from .runtime import LocalModels
-
-            with LocalModels.from_toml(args.models) as pool:
-                result = make_app(pool).answer(args.question, args.writer)
+            plan = default_plan(args.first, args.second, think=not args.quick)
+            with LocalModels.from_toml(args.models) as models:
+                result = Council(models, plan, solvers=solvers).solve(args.question)
         else:
-            if args.planner:
-                parser.error("--planner requires --models")
-            request = make_app().inspect(args.question)
-            packet = request.packet
-            result = dict(
-                decision=request.decision,
-                records=[json.loads(r) for r in packet.records],
-                skipped=packet.skipped,
-            )
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (ValueError, RuntimeError, MemoryError, OSError, KeyError) as exc:
+            result = Council(None, (), solvers=solvers).solve(args.question)
+            if result["answer"] is None:
+                parser.error("No exact calculator recognizes this question. Pass --models.")
+    except (ValueError, RuntimeError, MemoryError, OSError) as exc:
         parser.error(str(exc))
+    result["votes"] = [asdict(v) for v in result["votes"]]
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

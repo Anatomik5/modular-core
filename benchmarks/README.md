@@ -1,6 +1,8 @@
-**Русский** · [English](../docs/en/benchmarks.md) · [Deutsch](../docs/de/benchmarks.md) · [简体中文](../docs/zh-CN/benchmarks.md)
+**Русский** · [English](../docs/en/benchmarks.md)
 
-[Главная](../README.md)  ·  [План работ](../ROADMAP.md)  ·  [Архитектура](../docs/architecture.md)  ·  [Модули](../docs/modules.md)  ·  **Замеры**  ·  [Как участвовать](../CONTRIBUTING.md)
+[Главная](../README.md)  ·  [План работ](../ROADMAP.md)  ·  [Архитектура](../docs/architecture.md)  ·  **Замеры**  ·  [Как участвовать](../CONTRIBUTING.md)
+
+> **Архив.** Испытания 01–05 проверяли прежнюю сборку. Её код и команды пересчёта, кроме `inspect05`, остались в [версии 0.4.0](https://github.com/Anatomik5/modular-core/tree/c0b4efee1c22b95e9b8e1f338d4d1cffdbd2c6d7). Данные и протоколы лежат здесь. Сейчас идёт [испытание 06](study06/protocol.md).
 
 # Испытание 05 · Может ли 8B с профильными моделями обойти 14B?
 

@@ -2,7 +2,6 @@
 
 import re
 
-from ..core.exchange import Result
 from ._calculation import NUMBER, clean, display, number
 
 _RATE = rf"(?P<rate>{NUMBER})(?: *%| (?:percent|процент(?:а|ов)?))"
@@ -32,23 +31,20 @@ _CHANGE = (
 )
 
 
-def solve(text: str) -> Result | None:
+def solve(text: str) -> str | None:
     text = clean(text).lower()
     if m := re.fullmatch(_CHANGE, text):
         base, end = number(m["base"]), number(m["end"])
         if not base:
             return None
         value = display((end - base) * 100 / base) + "%"
-        basis = f"({display(end)} - {display(base)}) / {display(base)} × 100% = {value}"
     elif m := re.fullmatch(_PART, text):
         base, rate = number(m["base"]), number(m["rate"])
         value = display(base * rate / 100)
-        basis = f"{display(rate)}% × {display(base)} = {value}"
     elif (m := re.fullmatch(_ADJUST, text)) or (m := re.fullmatch(_AFTER, text)):
         base, rate = number(m["base"]), number(m["rate"])
         up = m["op"].startswith(("increase", "увелич", "повысь", "после увеличения"))
         value = display(base * (100 + rate if up else 100 - rate) / 100)
-        basis = f"{display(base)} × (1 {'+' if up else '-'} {display(rate)}%) = {value}"
     else:
         return None
-    return Result("calculation", "percentages", value, basis)
+    return value

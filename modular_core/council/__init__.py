@@ -4,12 +4,13 @@ Members never see each other's answers. A wrong hint therefore cannot spoil a
 correct solution, and agreement remains independent evidence.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from . import sandbox
 from .values import canon, final, same
 
-__all__ = ["Council", "Step", "Vote", "default_plan", "tally", "vote"]
+__all__ = ["METHODS", "Council", "Method", "Step", "Vote", "default_plan", "tally", "vote"]
 
 REASON = (
     "Solve the problem carefully, step by step but concisely. Check every condition in the "
@@ -25,8 +26,43 @@ CODE = (
     + ". No files, network or input. If the question gives a Python program, run its logic "
     "instead of guessing. Reply with a single ```python code block and nothing else."
 )
-SYSTEMS = {"reason": REASON, "code": CODE}
-CAPS = {"reason": 2048, "code": 1536}
+
+
+@dataclass(frozen=True, slots=True)
+class Method:
+    """How to ask for one attempt and how to read it.
+
+    `read` maps complete reply text to (comparable value or None, status).
+    """
+
+    system: str
+    cap: int
+    read: Callable[[str], tuple[str | None, str]]
+    thinking: bool = False
+
+
+def _reasoned(text):
+    value = final(text)
+    return value, "ok" if value else "no_answer"
+
+
+def _computed(text):
+    source = sandbox.extract(text)
+    if source is None:
+        return None, "no_code"
+    output, status = sandbox.run(source)
+    value = canon(output.splitlines()[-1]) if output else None
+    if value in ("none", "null", "nan", "[]", "()", "{}", "set()"):
+        return None, "no_solution"
+    return value, status
+
+
+# Add an entry to teach every model a new way of solving.
+METHODS = {
+    "reason": Method(REASON, 2048, _reasoned),
+    "code": Method(CODE, 1536, _computed),
+    "think": Method(REASON, 6144, _reasoned, thinking=True),
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,8 +76,8 @@ class Step:
     temperature: float = 0
 
     def __post_init__(self):
-        if self.method not in SYSTEMS or type(self.stage) is not int or self.stage < 0:
-            raise ValueError("Expected method reason or code and a stage number")
+        if self.method not in METHODS or type(self.stage) is not int or self.stage < 0:
+            raise ValueError(f"Expected a method from {sorted(METHODS)} and a stage number")
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,31 +88,21 @@ class Vote:
     status: str
 
 
-def default_plan(first, second):
-    """Two methods from one model, then two from an unrelated one if they disagree."""
-    return (
-        Step(first, "reason", 0),
-        Step(first, "code", 0),
-        Step(second, "reason", 1),
-        Step(second, "code", 1),
-    )
+def default_plan(first, second=None, *, think=True):
+    """Two methods from one model, then its slow thinking mode, then an unrelated model."""
+    stages = [[(first, "code"), (first, "reason")]]
+    if think:
+        stages.append([(first, "think")])
+    if second:
+        stages.append([(second, "code"), (second, "reason")])
+    return tuple(Step(*step, stage) for stage, steps in enumerate(stages) for step in steps)
 
 
 def vote(step, reply):
     """Turn a raw completion into a comparable value. Truncated text never votes."""
     if reply["stop"] != "eos":
         return Vote(step.alias, step.method, None, "limit")
-    if step.method == "reason":
-        value = final(reply["text"])
-        return Vote(step.alias, step.method, value, "ok" if value else "no_answer")
-    source = sandbox.extract(reply["text"])
-    if source is None:
-        return Vote(step.alias, step.method, None, "no_code")
-    output, status = sandbox.run(source)
-    value = canon(output.splitlines()[-1]) if output else None
-    if value in ("none", "null", "nan", "[]", "()", "{}", "set()"):
-        return Vote(step.alias, step.method, None, "no_solution")
-    return Vote(step.alias, step.method, value, status)
+    return Vote(step.alias, step.method, *METHODS[step.method].read(reply["text"]))
 
 
 def tally(votes):
@@ -98,35 +124,48 @@ def tally(votes):
 
 
 class Council:
-    """Follow a fixed plan. Stop after the first stage where `quorum` attempts agree."""
+    """Follow a fixed plan. Stop after the first stage where `quorum` attempts agree.
 
-    def __init__(self, models, plan, *, quorum=2):
+    `solvers` maps names to functions from question text to an answer or None. They are
+    trusted: the first one that recognizes the question answers it without any model.
+    """
+
+    def __init__(self, models, plan, *, quorum=2, solvers=None):
         self.models = models
         self.plan = tuple(plan)
-        if not self.plan or type(quorum) is not int or quorum < 1:
-            raise ValueError("Expected a non-empty plan and a positive quorum")
+        self.solvers = dict(solvers or {})
+        if not (self.plan or self.solvers) or type(quorum) is not int or quorum < 1:
+            raise ValueError("Expected a plan or solvers, and a positive quorum")
         self.quorum = quorum
 
     def solve(self, text):
-        votes = []
+        for name, solver in self.solvers.items():
+            if (value := solver(text)) is not None:
+                votes = (Vote(name, "exact", value, "ok"),)
+                return dict(answer=value, support=1, agreed=True, votes=votes)
+        votes, value, support = [], None, 0
         for stage in sorted({s.stage for s in self.plan}):
             for step in (s for s in self.plan if s.stage == stage):
-                try:
-                    reply = self.models.complete(
-                        step.alias,
-                        SYSTEMS[step.method],
-                        text,
-                        max_tokens=CAPS[step.method],
-                        temperature=step.temperature,
-                        seed=step.seed,
-                    )
-                except (OSError, RuntimeError, MemoryError) as exc:
-                    votes.append(Vote(step.alias, step.method, None, type(exc).__name__))
-                    continue
-                votes.append(vote(step, reply))
+                votes.append(self._attempt(step, text))
             value, support = tally(votes)
             if support >= self.quorum:
                 break
         return dict(
             answer=value, support=support, agreed=support >= self.quorum, votes=tuple(votes)
         )
+
+    def _attempt(self, step, text):
+        method = METHODS[step.method]
+        try:
+            reply = self.models.complete(
+                step.alias,
+                method.system,
+                text,
+                max_tokens=method.cap,
+                temperature=step.temperature,
+                seed=step.seed,
+                thinking=method.thinking,
+            )
+        except (OSError, RuntimeError, MemoryError) as exc:
+            return Vote(step.alias, step.method, None, type(exc).__name__)
+        return vote(step, reply)

@@ -3,15 +3,11 @@
 from fractions import Fraction
 import re
 
-from ..core.exchange import question
-
 NUMBER = r"[0-9]{1,11}(?:[.,][0-9]{1,8})?"
 
 
 def clean(text: str) -> str:
-    try:
-        question(text)
-    except ValueError:
+    if len(text) > 200:  # Longer text is never one plain conversion.
         return ""
     text = " ".join(text.split())
     # A comma followed by three digits may be an English thousands separator.

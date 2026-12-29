@@ -28,10 +28,10 @@ class RuntimeTests(unittest.TestCase):
         self.pool = LocalModels.from_toml(self.config)
 
     def test_example_is_relative_to_file_and_lazy(self):
-        expected = (self.config.parent / "weights" / "writer.gguf").resolve()
-        self.assertEqual(self.pool._models["writer"], expected)
+        expected = (self.config.parent / "weights" / "qwen3.5-4b.gguf").resolve()
+        self.assertEqual(self.pool._models["first"], expected)
         with self.assertRaises(RuntimeError):
-            self.pool.complete("writer", "context", "hello")
+            self.pool.complete("first", "context", "hello")
 
     def test_invalid_config(self):
         for table in ("", "[models]", "[models]\nx = 5", "[models]\nx = '//remote/share'"):
@@ -76,17 +76,19 @@ class RuntimeTests(unittest.TestCase):
 
         launch.side_effect = start
         with self.pool, patch.object(self.pool, "_request", side_effect=answer):
-            for alias in ("planner", "planner", "writer"):
+            for alias in ("second", "second", "first"):
                 result = self.pool.complete(alias, "system", "question")
                 self.assertEqual(result, {"text": "ok", "tokens": 2, "stop": "eos"})
-        self.assertEqual(events, ["start planner", "stop planner", "start writer", "stop writer"])
+        self.assertEqual(
+            events, ["start gemma3-4b", "stop gemma3-4b", "start qwen3.5-4b", "stop qwen3.5-4b"]
+        )
 
     @patch.object(gguf, "_port", return_value=30001)
     @patch.object(gguf, "_launch")
     def test_failed_probe_closes_child(self, launch, _port):
         with self.pool, patch.object(self.pool, "_request", side_effect=RuntimeError):
             with self.assertRaises(RuntimeError):
-                self.pool.complete("planner", "system", "prompt")
+                self.pool.complete("second", "system", "prompt")
             launch.return_value.stdin.close.assert_called_once()
             launch.return_value.wait.assert_called_once()
             self.assertIsNone(self.pool._credential)
@@ -96,9 +98,9 @@ class RuntimeTests(unittest.TestCase):
         with self.pool:
             for args in (
                 ("unknown", "system", "prompt", 1),
-                ("planner", "system", "prompt", 129),
-                ("planner", "system", "prompt", True),
-                ("planner", "system", "<|start", 1),
+                ("second", "system", "prompt", 6145),
+                ("second", "system", "prompt", True),
+                ("second", "system", "<|start", 1),
             ):
                 with self.assertRaises(ValueError):
                     self.pool.complete(*args)
@@ -113,7 +115,7 @@ class RuntimeTests(unittest.TestCase):
     def test_windows_job_limits(self):
         with patch.object(limits.c, "WinDLL", create=True) as library:
             kernel = library.return_value
-            limits._constrain()
+            limits._constrain(512 * 1024**2)
         first, second = kernel.SetInformationJobObject.call_args_list
         self.assertEqual((first.args[1], second.args[1]), (9, 15))
         bounds, rate = first.args[2]._obj, second.args[2]._obj
@@ -132,9 +134,9 @@ class RuntimeTests(unittest.TestCase):
             patch.object(limits.c, "windll", create=True) as library,
         ):
             library.kernel32.GlobalMemoryStatusEx.side_effect = available
-            limits.check_memory(1024**2)
+            limits.check_memory(1024**2, 512 * 1024**2)
             with self.assertRaises(MemoryError):
-                limits.check_memory(1024**2 + 1)
+                limits.check_memory(1024**2 + 1, 512 * 1024**2)
 
     def test_posix_memory_sources(self):
         meminfo = io.StringIO("MemTotal: 9 kB\nMemAvailable:    1024 kB\n")
@@ -165,11 +167,11 @@ class RuntimeTests(unittest.TestCase):
         for bad in (
             {"context": 63},
             {"context": True},
-            {"context": 128},  # Not above the default max_tokens.
+            {"context": 6144},  # Not above the default max_tokens.
             {"threads": 0},
             {"threads": 2.0},
             {"max_tokens": "64"},
-            {"max_tokens": 512},
+            {"max_tokens": 8192},
             {"prompt_bytes": 0},
             {"timeout": 0},
             {"timeout": float("nan")},
@@ -183,9 +185,9 @@ class RuntimeTests(unittest.TestCase):
             with patch.object(Path, "open", return_value=io.BytesIO(text.encode())):
                 return LocalModels.from_toml(self.config)
 
-        pool = load("[settings]\ncontext = 2048\nthreads = 2\ntimeout = 120.5\n")
-        self.assertEqual((pool._context, pool._threads, pool._timeout), (2048, 2, 120.5))
-        self.assertEqual((pool._max_tokens, pool._prompt_bytes), (128, 4096))
+        pool = load("[settings]\ncontext = 7000\nthreads = 2\ntimeout = 120.5\n")
+        self.assertEqual((pool._context, pool._threads, pool._timeout), (7000, 2, 120.5))
+        self.assertEqual((pool._max_tokens, pool._prompt_bytes), (6144, 4096))
         for tail in (
             "[settings]\nctx = 2048",
             "[settings]\ncontext = '2048'",
@@ -207,10 +209,11 @@ class RuntimeTests(unittest.TestCase):
             return response(pool._identifier)
 
         settings = {"context": 1024, "threads": 2, "max_tokens": 200, "prompt_bytes": 5000}
+        settings["workspace_mib"] = 300
         pool = LocalModels("server", {"a": "a.gguf"}, **settings)
         with pool, patch.object(pool, "_request", side_effect=answer):
-            pool.complete("a", "system", "question")
-            pool.complete("a", "system", "x" * 5000, 200, temperature=0.7, seed=1)
+            pool.complete("a", "system", "question", 150)
+            pool.complete("a", "system", "x" * 5000, 200, temperature=0.7, seed=1, thinking=True)
             for bad in (
                 {"max_tokens": 201},
                 {"prompt": "x" * 5001},
@@ -218,13 +221,16 @@ class RuntimeTests(unittest.TestCase):
                 {"temperature": True},
                 {"temperature": float("nan")},
                 {"temperature": 10**400},
+                {"thinking": 1},
                 {"seed": 1.0},
                 {"seed": -1},
                 {"seed": 2**32 - 1},
             ):
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
-                    pool.complete(**{"alias": "a", "system": "s", "prompt": "p", **bad})
-        self.assertEqual(launch.call_args.args[-2:], (1024, 2))
+                    pool.complete(
+                        **{"alias": "a", "system": "s", "prompt": "p", "max_tokens": 9, **bad}
+                    )
+        self.assertEqual(launch.call_args.args[-3:], (1024, 2, 300 * 1024**2))
         first, second = payloads
         self.assertEqual(
             {k: v for k, v in first.items() if k not in ("model", "messages")},
@@ -233,13 +239,15 @@ class RuntimeTests(unittest.TestCase):
                 "n": 1,
                 "temperature": 0,
                 "seed": 36,
-                "max_tokens": 96,
+                "max_tokens": 150,
                 "cache_prompt": False,
+                "chat_template_kwargs": {"enable_thinking": False},
             },
         )
         self.assertEqual((second["temperature"], second["seed"]), (0.7, 1))
+        self.assertTrue(second["chat_template_kwargs"]["enable_thinking"])
 
-    def test_windows_launch_is_unchanged(self):
+    def test_windows_launch(self):
         with tempfile.TemporaryDirectory() as folder:
             server, model = Path(folder, "server.exe"), Path(folder, "a.gguf")
             other = Path(folder, "server")
@@ -254,11 +262,11 @@ class RuntimeTests(unittest.TestCase):
                 patch.object(gguf, "Path", type(server)),
                 patch.object(gguf.os, "name", "nt"),
             ):
-                gguf._launch(server, model, 1, "id", "key")
+                gguf._launch(server, model, 1, "id", "key", 8192, 3, 2**20)
                 with self.assertRaises(ValueError):
-                    gguf._launch(other, model, 1, "id", "key")
+                    gguf._launch(other, model, 1, "id", "key", 8192, 3, 2**20)
         args, options = popen.call_args.args[0], popen.call_args.kwargs
-        for flag, value in (("-t", "3"), ("-tb", "3"), ("-c", "512")):
+        for flag, value in (("-t", "3"), ("-tb", "3"), ("-c", "8192")):
             self.assertEqual(args[args.index(flag) + 1], value)
         self.assertEqual(options["creationflags"], 7)
         self.assertNotIn("start_new_session", options)
@@ -311,7 +319,7 @@ class PosixLaunchTests(unittest.TestCase):
             return not stat.exists() and Path("/proc/self").exists()
 
     def launch(self):
-        process = gguf._launch(self.server, self.model, 1, "id", "key")
+        process = gguf._launch(self.server, self.model, 1, "id", "key", 8192, 3, 2**20)
         self.addCleanup(process.stdin.close)
         self.addCleanup(process.wait, 10)
         return process
@@ -360,7 +368,7 @@ class PosixLaunchTests(unittest.TestCase):
                 code = (
                     "import os, sys, time; from pathlib import Path;"
                     "from modular_core.runtime import gguf;"
-                    "p = gguf._launch(Path(sys.argv[1]), Path(sys.argv[2]), 1, 'id', 'key');"
+                    "p = gguf._launch(Path(sys.argv[1]), Path(sys.argv[2]), 1, 'id', 'key', 8192, 3, 2**20);"
                     f"{fork} time.sleep(60)"
                 )
                 host = subprocess.Popen(

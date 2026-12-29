@@ -3,7 +3,6 @@
 import re
 from fractions import Fraction
 
-from ..core.exchange import Result
 from ._calculation import NUMBER, clean, display, number
 
 # Integer scales in millimetres, milligrams, seconds and bytes respectively.
@@ -67,7 +66,7 @@ _PATTERNS = (
 )
 
 
-def solve(text: str) -> Result | None:
+def solve(text: str) -> str | None:
     text = clean(text)
     for pattern in _PATTERNS:
         if match := re.fullmatch(pattern, text, re.I):
@@ -77,6 +76,5 @@ def solve(text: str) -> Result | None:
             amount = number(match["n"])
             ratio = Fraction(_SYMBOLS[src][1], _SYMBOLS[dst][1])
             value = f"{display(amount * ratio)} {dst}"
-            basis = f"{display(amount)} {src} × ({display(ratio)} {dst}/{src}) = {value}"
-            return Result("calculation", "units", value, basis)
+            return value
     return None

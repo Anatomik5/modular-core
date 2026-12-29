@@ -8,8 +8,8 @@ class Fake:
     def __init__(self, replies):
         self.replies, self.calls = replies, []
 
-    def complete(self, alias, system, prompt, max_tokens, temperature, seed):
-        method = "code" if "```python" in system else "reason"
+    def complete(self, alias, system, prompt, max_tokens, temperature, seed, thinking):
+        method = "think" if thinking else "code" if "```python" in system else "reason"
         self.calls.append((alias, method))
         reply = self.replies[alias, method]
         if isinstance(reply, Exception):
@@ -65,7 +65,7 @@ class Sandbox(unittest.TestCase):
 
 
 class Decisions(unittest.TestCase):
-    plan = default_plan("a", "b")
+    plan = default_plan("a", "b", think=False)
 
     def test_agreement_stops_early(self):
         models = Fake({("a", "reason"): "ANSWER: 4", ("a", "code"): program(4)})
@@ -81,6 +81,26 @@ class Decisions(unittest.TestCase):
         result = Council(models, self.plan).solve("q")
         self.assertEqual((result["answer"], result["support"]), ("4", 2))
 
+    def test_thinking_settles_before_the_second_model(self):
+        models = Fake({
+            ("a", "code"): program(4), ("a", "reason"): "ANSWER: 5", ("a", "think"): "ANSWER: 5",
+        })
+        result = Council(models, default_plan("a", "b")).solve("q")
+        self.assertEqual((result["answer"], result["agreed"]), ("5", True))
+        self.assertEqual([m for _, m in models.calls], ["code", "reason", "think"])
+
+    def test_tie_goes_to_the_program(self):
+        models = Fake({("a", "code"): program(4), ("a", "reason"): "ANSWER: 5"})
+        result = Council(models, default_plan("a", think=False)).solve("q")
+        self.assertEqual((result["answer"], result["agreed"]), ("4", False))
+
+    def test_exact_solver_needs_no_model(self):
+        solvers = {"none": lambda q: None, "six": lambda q: "6"}
+        result = Council(None, self.plan, solvers=solvers).solve("q")
+        self.assertEqual((result["answer"], result["votes"][0].alias), ("6", "six"))
+        with self.assertRaises(ValueError):
+            Council(None, ())
+
     def test_failures_abstain(self):
         models = Fake({
             ("a", "reason"): "ANSWER: 5", ("a", "code"): "no program",
@@ -88,7 +108,7 @@ class Decisions(unittest.TestCase):
         })
         result = Council(models, self.plan).solve("q")
         self.assertEqual((result["answer"], result["agreed"]), ("5", False))
-        self.assertEqual(result["votes"][2].status, "RuntimeError")
+        self.assertEqual(result["votes"][3].status, "RuntimeError")
 
     def test_truncated_reply_never_votes(self):
         cut = {"text": "ANSWER: 5", "tokens": 9, "stop": "limit"}

@@ -26,6 +26,7 @@ _SETTINGS = {
     "max_tokens": (1, 32768),
     "prompt_bytes": (1, 1024**2),
     "timeout": (1, 3600),
+    "workspace_mib": (128, 65536),
 }
 
 
@@ -61,7 +62,7 @@ def _environment(server, credential):
     return env
 
 
-def _launch(server, model, port, identifier, credential, context=512, threads=3):
+def _launch(server, model, port, identifier, credential, context, threads, workspace):
     windows = os.name == "nt"
     runnable = server.suffix.lower() == ".exe" if windows else os.access(server, os.X_OK)
     if not server.is_file() or not runnable:
@@ -69,7 +70,7 @@ def _launch(server, model, port, identifier, credential, context=512, threads=3)
     with model.open("rb") as file:
         if file.read(4) != b"GGUF":
             raise ValueError("Missing GGUF file signature")
-        limits.check_memory(os.fstat(file.fileno()).st_size)
+        limits.check_memory(os.fstat(file.fileno()).st_size, workspace)
 
     args = [
         sys.executable,
@@ -77,6 +78,7 @@ def _launch(server, model, port, identifier, credential, context=512, threads=3)
         "-S",
         "-B",
         str(Path(limits.__file__).resolve()),
+        str(workspace),
         str(server),
         "-m",
         str(model),
@@ -106,8 +108,7 @@ def _launch(server, model, port, identifier, credential, context=512, threads=3)
         "--cache-ram",
         "0",
         "--no-webui",
-        "--reasoning",
-        "off",
+        "--jinja",  # The model's own template switches its thinking mode per request.
         "-b",
         "64",
         "-ub",
@@ -171,11 +172,12 @@ class LocalModels:
         server,
         models,
         *,
-        context=512,
+        context=8192,
         threads=3,
-        max_tokens=128,
+        max_tokens=6144,
         prompt_bytes=4096,
-        timeout=90,
+        timeout=3600,
+        workspace_mib=2048,
     ):
         self._server = server
         self._models = dict(models)
@@ -184,6 +186,9 @@ class LocalModels:
         self._max_tokens = _number("max_tokens", max_tokens, *_SETTINGS["max_tokens"])
         self._prompt_bytes = _number("prompt_bytes", prompt_bytes, *_SETTINGS["prompt_bytes"])
         self._timeout = _number("timeout", timeout, *_SETTINGS["timeout"], int, float)
+        self._workspace = 1024**2 * _number(
+            "workspace_mib", workspace_mib, *_SETTINGS["workspace_mib"]
+        )
         if max_tokens >= context:
             raise ValueError("Expected max_tokens below context")
         self._lock = threading.RLock()
@@ -269,9 +274,10 @@ class LocalModels:
             self._credential,
             self._context,
             self._threads,
+            self._workspace,
         )
-        # 45 seconds by default. A longer request timeout also allows a slower load.
-        deadline = time.monotonic() + max(45, self._timeout / 2)
+        # A longer request timeout also allows a slower load, up to five minutes.
+        deadline = time.monotonic() + min(300, max(45, self._timeout / 2))
         while time.monotonic() < deadline:
             try:
                 models = self._request().get("data", [])
@@ -283,13 +289,17 @@ class LocalModels:
             time.sleep(0.15)
         raise TimeoutError("Timed out waiting for local model")
 
-    def complete(self, alias, system, prompt, max_tokens=96, *, temperature=0, seed=36):
+    def complete(
+        self, alias, system, prompt, max_tokens=1024, *, temperature=0, seed=36, thinking=False
+    ):
         if type(alias) is not str or alias not in self._models:
             raise ValueError("Unknown model alias")
         if type(max_tokens) is not int or not 1 <= max_tokens <= self._max_tokens:
             raise ValueError(f"Expected 1 to {self._max_tokens} output tokens")
         _number("temperature", temperature, 0, 2, int, float)
         _number("seed", seed, 0, 2**32 - 2)  # llama.cpp reads 2**32 - 1 as a random seed.
+        if type(thinking) is not bool:
+            raise ValueError("Expected thinking to be True or False")
         for value in (system, prompt):
             if (
                 type(value) is not str
@@ -314,6 +324,7 @@ class LocalModels:
                         "seed": seed,
                         "max_tokens": max_tokens,
                         "cache_prompt": False,
+                        "chat_template_kwargs": {"enable_thinking": thinking},
                         "messages": [
                             {"role": "system", "content": system},
                             {"role": "user", "content": prompt},

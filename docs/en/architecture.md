@@ -1,61 +1,66 @@
-[Русский](../architecture.md) · **English** · [Deutsch](../de/architecture.md) · [简体中文](../zh-CN/architecture.md)
+[Русский](../architecture.md) · **English**
 
-[Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  **Architecture**  ·  [Modules](modules.md)  ·  [Benchmarks](benchmarks.md)  ·  [Contributing](contributing.md)
+[Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  **Architecture**  ·  [Benchmarks](benchmarks.md)  ·  [Contributing](contributing.md)
 
-# Architecture and local inference
+# Architecture
 
 ```mermaid
-flowchart LR
-    Q["Question"] --> T["Built-in operations"]
-    T --> V["Validation"]
-    Q --> E["Registered functions"]
-    E --> B["Results bus"]
-    V --> B
-    Q --> C["Context assembly"]
-    B --> C
-    C --> W["Writer"]
-    W --> A["Answer"]
+flowchart TD
+    Q["Question"] --> E{"Recognized by an exact calculator?"}
+    E -->|yes| A["Answer"]
+    E -->|no| S1["Model 1: program and reasoning"]
+    S1 -->|agree| A
+    S1 -->|disagree| S2["Model 1: long thinking"]
+    S2 -->|two votes| A
+    S2 -->|disagree| S3["Model 2: program and reasoning"]
+    S3 --> A
 ```
 
-## Request lifecycle
+Members never see each other's answers. One member's error therefore cannot spoil a correct solution, and agreement remains independent evidence. Truncated replies and failing programs do not vote. A tie goes to the earlier attempt.
 
-1. The [application](../../modular_core/pipeline.py) accepts a single line up to 200 UTF-8 bytes. The filter blocks some private markers and control delimiters. It cannot guarantee anonymity.
-2. The built-in `tools` provider selects an operation. When rules are insufficient, a configured planner may suggest an expression or label. The host checks the request binding, operands and allowed operations. It may accept, recompute or discard a result.
-3. The bus calls registered functions in order. Each decides whether it has relevant data. An exception in one provider leaves the rest available. Conflicting values for the same key are all excluded. Registration order determines priority when space runs out.
-4. The question, JSON records and guidance share a 1100-byte budget. Calculation guidance costs space only when a `tools` record is delivered. With no records the writer gets the original question.
-5. Inspect the writer input via `inspect().prompt`. Check `packet.records` and `packet.skipped` for delivery and omissions. A writer can misstate correct data. Final text verification is still open.
-
-## Memory and model switching
-
-![One active server](slot.svg)
-
-Each request gets an in-memory bus. For persistence the host can create a separate `MemoryBus` with `SQLiteStore` and grant ports read or write access to selected scopes. The store survives writer changes. Transcripts and memory retrieval remain application responsibilities. SQLite stores plaintext.
-
-## Run GGUF on Windows
-
-Copy the [sample configuration](../../examples/models.example.toml) to `models.local.toml` at the repository root. Set paths to a trusted `llama-server.exe` build and GGUF files relative to the configuration file. The first two calls require `server` and `models.writer`. The third also uses `models.planner`.
-
-```powershell
-python -m modular_core "What is 17 * 23?" --models models.local.toml
-python -m modular_core "What is 17 * 23?" --models models.local.toml --plain
-python -m modular_core "A box held 46 cards. We removed 13. How many are left?" --models models.local.toml --planner planner
-```
-
-The first command uses modules, the second sends the question directly and the third enables the planner. Select a different writer with `--writer`. Each CLI invocation creates its own pool.
-
-**Resource limits.** One active server per Python interpreter. A Windows Job caps the server and launcher together at 50% CPU and 512 MiB of committed memory. GPU use is disabled. Mapped weights and the host application require additional RAM.
-
-The [adapter](../../modular_core/runtime/gguf.py) uses `127.0.0.1` with a random port and an ephemeral secret. The server must support `--offline`, `--device none`, `--reasoning off` and `--no-webui`. Each model uses one GGUF file. The context holds 512 tokens. Passing the byte check does not guarantee a fit after tokenization.
-
-## Project layout
+## Where to find the code
 
 | Path | Purpose |
 |---|---|
-| `modular_core/core/` | Bus, memory, cache and result format |
-| `modular_core/experts/` | Calculations, calendar, inventory and finger dynamics |
-| `modular_core/routing/` | Operation selection and validation |
-| `modular_core/pipeline.py` | Application composition and prompt assembly |
-| `modular_core/runtime/` | GGUF loading and Windows resource limits |
-| `examples/` | Sensor demo and sample configuration |
-| `tests/` | Offline tests without weights |
-| `benchmarks/` | Historical model comparison |
+| `modular_core/council/__init__.py` | Methods, plan and voting |
+| `modular_core/council/values.py` | Reducing answers to a comparable form |
+| `modular_core/council/sandbox.py` | Running model-written programs |
+| `modular_core/exact/` | Exact unit conversion, percentages and time intervals |
+| `modular_core/runtime/` | Running GGUF files through `llama-server` |
+
+## Add your own part
+
+**A model.** Add a line to `[models]` in the settings file and name its alias in the plan.
+
+**A plan.** Attempts in one stage are compared together. The next stage starts only on disagreement.
+
+**A method.** Add an entry to `METHODS`: instructions, a token cap and a function that reads the answer from the text.
+
+**An exact calculator.** This is a function that takes the question and returns an answer or `None`. It is trusted completely, so it must decline whenever in doubt.
+
+```python
+from modular_core import Council, LocalModels, Step
+
+plan = [
+    Step("coder", "code", 0),
+    Step("first", "reason", 0),
+    Step("first", "think", 1),
+]
+
+def stock(question):
+    return "12" if question == "How many fasteners are in kit K7?" else None
+
+with LocalModels.from_toml("models.local.toml") as models:
+    result = Council(models, plan, solvers={"stock": stock}).solve("...")
+print(result["answer"], result["agreed"])
+```
+
+Another engine works if it has a method `complete(alias, system, prompt, max_tokens, *, temperature, seed, thinking)` that returns a dictionary with `text`, `tokens` and `stop` (`eos` or `limit`).
+
+## Running models
+
+One server runs at a time. It is reachable only from this computer, on a random port with a temporary key. The GPU is disabled. Before loading, the runtime checks that memory suffices for the weights plus the `workspace_mib` reserve.
+
+On Windows this reserve is also a hard limit, and CPU use is capped at 50%. Linux and macOS have no such limits, and `threads` controls the load. Linux was tested with real models. On Windows this version has only been checked by unit tests, and it has not been run on macOS.
+
+The [example](../../examples/models.example.toml) describes every setting and its default.
