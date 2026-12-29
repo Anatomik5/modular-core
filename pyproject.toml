@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "modular-core"
-version = "0.4.0"
-description = "Local orchestration for small language models and task-specific tools"
+version = "0.5.0"
+description = "Combine small local language models: independent attempts, exact checks, escalation"
 requires-python = ">=3.12"
 readme = "README.md"
 dependencies = []
@@ -15,9 +15,6 @@ modular-core = "modular_core.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["modular_core*"]
-
-[tool.setuptools.package-data]
-"modular_core.experts" = ["inventory.json"]
 
 [tool.black]
 line-length = 100

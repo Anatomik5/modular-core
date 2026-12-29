@@ -1,6 +1,8 @@
-[Русский](../../benchmarks/README.md) · **English** · [Deutsch](../de/benchmarks.md) · [简体中文](../zh-CN/benchmarks.md)
+[Русский](../../benchmarks/README.md) · **English**
 
-[Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  [Modules](modules.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
+[Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
+
+> **Archive.** Trials 01–05 tested the previous design. Its code and recount commands, except `inspect05`, remain in [version 0.4.0](https://github.com/Anatomik5/modular-core/tree/c0b4efee1c22b95e9b8e1f338d4d1cffdbd2c6d7). Data and protocols are kept here. [Trial 06](../../benchmarks/study06/protocol.md) is running now.
 
 # Trial 05 · Can an 8B with specialists beat 14B?
 

@@ -14,12 +14,11 @@ import threading
 import time
 from urllib import request
 
-from modular_core.council import CAPS, SYSTEMS, Step, vote
+from modular_core.council import METHODS, Step, vote
 from modular_core.council.values import canon, same
 
 ROOT = Path(__file__).parent / "study06"
 _OPEN = request.build_opener(request.ProxyHandler({}))
-THINK_CAP = 6144
 
 
 def tasks(split):
@@ -56,7 +55,7 @@ def run(split, alias, model, server, methods, slots, seed, temperature, disputed
     jobs = [(t, m) for m in methods for t in items if (t["id"], m, seed) not in done]
     if not jobs:
         return
-    context = THINK_CAP + 1024 if "think" in methods else 3072
+    context = max(METHODS[m].cap for m in methods) + 1024
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -77,17 +76,17 @@ def run(split, alias, model, server, methods, slots, seed, temperature, disputed
 
         def attempt(job):
             task, method = job
-            base = "reason" if method == "think" else method
+            how = METHODS[method]
             started = time.monotonic()
             data = _call(port, dict(
                 messages=[
-                    dict(role="system", content=SYSTEMS[base]),
+                    dict(role="system", content=how.system),
                     dict(role="user", content=task["question"]),
                 ],
-                max_tokens=THINK_CAP if method == "think" else CAPS[base],
+                max_tokens=how.cap,
                 temperature=temperature,
                 seed=seed,
-                chat_template_kwargs=dict(enable_thinking=method == "think"),
+                chat_template_kwargs=dict(enable_thinking=how.thinking),
             ))
             choice = data["choices"][0]
             row = dict(
@@ -98,7 +97,7 @@ def run(split, alias, model, server, methods, slots, seed, temperature, disputed
                 stop="eos" if choice["finish_reason"] == "stop" else "limit",
                 seconds=round(time.monotonic() - started, 1),
             )
-            result = vote(Step(alias, base), row)
+            result = vote(Step(alias, method), row)
             row.update(value=result.value, status=result.status)
             with lock, path.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(row, ensure_ascii=False) + "\n")

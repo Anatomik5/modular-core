@@ -1,8 +1,6 @@
-"""Public in-process API."""
+"""Combine local models: solve independently, compare, and spend more only on disagreement."""
 
-from .core.exchange import Hub, Packet, Result, Vector
-from .core.memory import MemoryBus
-from .core.space import Space
-from .pipeline import Pipeline
+from .council import METHODS, Council, Method, Step, default_plan
+from .runtime import LocalModels
 
-__all__ = ["Hub", "MemoryBus", "Packet", "Pipeline", "Result", "Space", "Vector"]
+__all__ = ["METHODS", "Council", "LocalModels", "Method", "Step", "default_plan"]

@@ -3,28 +3,15 @@
 # On Linux and macOS the file is usually named "llama-server" and must be executable.
 server = "./bin/llama-server.exe"
 
-# Optional. These are the defaults. A larger context needs more memory, and on Windows
-# everything except the weights must fit into 512 MiB.
-# [settings]
-# context = 512        # Tokens for prompt and reply together.
-# threads = 3
-# max_tokens = 128     # Highest reply limit a caller may request.
-# prompt_bytes = 4096  # UTF-8 bytes, for the system text and the prompt separately.
-# timeout = 90         # Seconds per request.
-
 [models]
-writer = "./weights/writer.gguf"
-planner = "./weights/planner.gguf"
+first = "./weights/qwen3.5-4b.gguf"   # Always works.
+second = "./weights/gemma3-4b.gguf"   # Optional: --second second
 
-# Optional aliases for "python -m modular_core.ensemble".
-reasoner = "./weights/qwen2.5-1.5b-instruct.gguf"
-coder = "./weights/qwen2.5-coder-1.5b-instruct.gguf"
-
-# The trial runner uses four and eight as its writer aliases.
-four = "./weights/qwen3.5-4b.gguf"
-eight = "./weights/qwen3-8b.gguf"
-
-# Trial 05. See benchmarks/study05/lock.json for the exact files.
-code7 = "./weights/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
-math7 = "./weights/Qwen2.5-Math-7B-Instruct-Q4_K_M.gguf"
-fourteen = "./weights/Qwen3-14B-UD-IQ3_XXS.gguf"
+# Optional. These are the defaults.
+# [settings]
+# context = 8192        # Tokens for prompt, thinking and reply together.
+# threads = 3
+# max_tokens = 6144     # Highest reply limit a caller may request. Thinking needs 6144.
+# prompt_bytes = 4096   # UTF-8 bytes, for the system text and the prompt separately.
+# timeout = 3600        # Seconds per request.
+# workspace_mib = 2048  # Memory beyond the weights: checked before a start, enforced on Windows.

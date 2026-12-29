@@ -9,8 +9,6 @@ import subprocess
 import sys
 import threading
 
-COMMIT_BYTES = 512 * 1024**2
-
 
 def _available_windows():
     status = (c.c_uint64 * 8)()
@@ -39,11 +37,13 @@ def _available_posix():
     raise OSError("Cannot read available physical memory")
 
 
-def check_memory(weight_bytes):
+def check_memory(weight_bytes, workspace):
     """Weights are file-backed but need physical memory on top of the working space."""
     available = _available_windows() if os.name == "nt" else _available_posix()
-    if available < weight_bytes + COMMIT_BYTES:
-        raise MemoryError("Insufficient memory for GGUF plus 512 MiB of working space")
+    if available < weight_bytes + workspace:
+        raise MemoryError(
+            f"Insufficient memory for GGUF plus {workspace // 1024**2} MiB of working space"
+        )
 
 
 class _Basic(c.Structure):
@@ -75,7 +75,7 @@ class _Rate(c.Structure):
     _fields_ = [("flags", w.DWORD), ("rate", w.DWORD)]
 
 
-def _constrain():
+def _constrain(workspace):
     kernel = c.WinDLL("kernel32", use_last_error=True)
     kernel.CreateJobObjectW.argtypes = [c.c_void_p, w.LPCWSTR]
     kernel.CreateJobObjectW.restype = w.HANDLE
@@ -89,7 +89,7 @@ def _constrain():
     try:
         limits = _Extended()
         limits.basic.flags = 0x200 | 0x2000  # JOB_MEMORY | KILL_ON_JOB_CLOSE
-        limits.job = COMMIT_BYTES
+        limits.job = workspace
         # Extended limits and CPU rate control (enabled, hard cap in 1/100 percent).
         for info, value in ((9, limits), (15, _Rate(5, 5000))):
             if not kernel.SetInformationJobObject(job, info, c.byref(value), c.sizeof(value)):
@@ -128,7 +128,7 @@ def _supervise(command):
     """Run the server until it exits or the host goes away.
 
     POSIX has no Job equivalent that needs no privileges. The 50% CPU cap and the
-    512 MiB commit limit are therefore Windows only. Here check_memory guards the start
+    commit limit are therefore Windows only. Here check_memory guards the start
     and the thread count bounds CPU use.
     """
     host = os.getppid()
@@ -155,11 +155,11 @@ def _supervise(command):
 
 if __name__ == "__main__":
     if os.name != "nt":
-        sys.exit(_supervise(sys.argv[1:]))
-    _constrain()
+        sys.exit(_supervise(sys.argv[2:]))
+    _constrain(int(sys.argv[1]))
     threading.Thread(target=_watch_host, daemon=True).start()
     sys.exit(
         subprocess.call(
-            sys.argv[1:], stdin=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW
+            sys.argv[2:], stdin=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW
         )
     )

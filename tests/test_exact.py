@@ -1,28 +1,19 @@
-"""Independent unit and integration checks. No local writer is needed."""
+"""Exact calculators and the command line. No model is needed."""
 
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
-import sys
 import unittest
-from unittest.mock import patch
 
-from modular_core import Hub, Pipeline, Result
 from modular_core.__main__ import main
-from modular_core.experts import intervals, percentages, units
-from modular_core.experts.specialists import install
+from modular_core.exact import SOLVERS, intervals, percentages, units
 
 
 class CalculationTests(unittest.TestCase):
     def check_cases(self, provider, cases):
         for prompt, expected in cases.items():
             with self.subTest(prompt=prompt):
-                result = provider(prompt)
-                self.assertIsInstance(result, Result)
-                self.assertEqual(result.kind, "calculation")
-                self.assertEqual(result.value, expected)
-                self.assertTrue(result.basis.endswith("= " + expected))
-                self.assertEqual(provider(prompt), result)
+                self.assertEqual(provider(prompt), expected)
 
     def test_units(self):
         self.check_cases(
@@ -67,8 +58,6 @@ class CalculationTests(unittest.TestCase):
         )
 
     def test_decline_without_fallback(self):
-        hub = Hub()
-        install(hub)
         for prompt in (
             "1 km to kg",
             "1 Мг в г",
@@ -94,50 +83,25 @@ class CalculationTests(unittest.TestCase):
             "From 10:00 to 12:00 and 13:00 to 14:00",
         ):
             with self.subTest(prompt=prompt):
-                packet = hub.prepare(prompt)
-                self.assertEqual((packet.records, packet.skipped), ((), ()))
+                self.assertEqual([s(prompt) for s in SOLVERS.values()], [None] * 3)
 
 
-class RegistrationTests(unittest.TestCase):
-    def test_pipeline_opt_in_and_removal(self):
-        app = Pipeline()
-        prompt = "3 h in seconds"
-        baseline = app.inspect(prompt)
-        self.assertEqual(app.hub.names, ())
-        install(app.hub)
-        self.assertEqual(app.hub.names, ("units", "percentages", "intervals"))
-        for name, q in (
-            ("units", prompt),
-            ("percentages", "12% of 25"),
-            ("intervals", "From 14:51 to 16:01 in minutes"),
-        ):
-            request = app.inspect(q)
-            self.assertEqual(request.packet.skipped, ())
-            (row,) = request.packet.records
-            self.assertEqual(json.loads(row)["source"], name)
-            self.assertIn(row, request.prompt)
-        app.hub.remove("units")
-        self.assertEqual(app.inspect(prompt), baseline)
-        self.assertEqual(Pipeline().inspect(prompt), baseline)
+class CommandLine(unittest.TestCase):
+    def test_answers_without_models(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            main(["5 kg in g"])
+        result = json.loads(output.getvalue())
+        self.assertEqual((result["answer"], result["agreed"]), ("5000 g", True))
+        self.assertEqual(result["votes"][0]["alias"], "units")
 
-    def test_duplicate_registration_is_atomic(self):
-        hub = Hub()
-        hub.mount("intervals", lambda q: None)
-        with self.assertRaises(ValueError):
-            install(hub)
-        self.assertEqual(hub.names, ("intervals",))
+    def test_refuses_without_models(self):
+        for args in (["Who wrote Faust?"], ["5 kg in g", "--no-exact"]):
+            with self.subTest(args=args), redirect_stderr(StringIO()):
+                with self.assertRaises(SystemExit) as stopped:
+                    main(args)
+                self.assertEqual(stopped.exception.code, 2)
 
-    def test_cli_modes(self):
-        def inspect(*flags):
-            output = StringIO()
-            with patch.object(sys, "argv", ["modular_core", "5 kg in g", *flags]):
-                with redirect_stdout(output), redirect_stderr(StringIO()):
-                    main()
-            return json.loads(output.getvalue())
 
-        self.assertEqual(inspect()["records"], [])
-        self.assertEqual(inspect("--plain")["records"], [])
-        self.assertEqual(inspect("--specialists")["records"][0]["value"], "5000 g")
-        with self.assertRaises(SystemExit) as rejected:
-            inspect("--specialists", "--plain")
-        self.assertEqual(rejected.exception.code, 2)
+if __name__ == "__main__":
+    unittest.main()

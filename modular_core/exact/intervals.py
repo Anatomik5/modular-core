@@ -2,7 +2,6 @@
 
 import re
 
-from ..core.exchange import Result
 from ._calculation import clean
 
 _CLOCK = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
@@ -31,7 +30,7 @@ def _minutes(token):
     return int(token[:2]) * 60 + int(token[3:])
 
 
-def solve(text: str) -> Result | None:
+def solve(text: str) -> str | None:
     text = clean(text).lower()
     m = re.fullmatch(_SPAN, text)
     if not m or (m["unit"] and m["format"]):
@@ -44,8 +43,6 @@ def solve(text: str) -> Result | None:
     delta = end - start + (1440 if overnight else 0)
     hour, minute = ("ч", "мин") if re.search("[а-яё]", text) else ("h", "min")
     value = f"{delta} {minute}"
-    basis = f"{end}{' + 1440' if overnight else ''} - {start} = {value}"
     if (m["unit"] or m["format"] or "").startswith(("час", "hour")):
         value = f"{delta // 60} {hour} {delta % 60} {minute}"
-        basis += f" = {value}"
-    return Result("calculation", "intervals", value, basis)
+    return value
