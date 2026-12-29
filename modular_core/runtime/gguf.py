@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import signal
 import socket
 import subprocess
 import sys
@@ -19,6 +20,19 @@ from . import limits
 _HOST = "127.0.0.1"
 _SLOT = threading.Lock()
 _RESPONSE_LIMIT = 256 * 1024
+_SETTINGS = {
+    "context": (64, 131072),
+    "threads": (1, 256),
+    "max_tokens": (1, 32768),
+    "prompt_bytes": (1, 1024**2),
+    "timeout": (1, 3600),
+}
+
+
+def _number(name, value, low, high, *types):
+    if type(value) not in (types or (int,)) or not low <= value <= high:
+        raise ValueError(f"Expected {name} from {low} to {high}")
+    return value
 
 
 def _path(base, name):
@@ -33,25 +47,30 @@ def _port():
         return sock.getsockname()[1]
 
 
-def _launch(server, model, port, identifier, credential):
-    if os.name != "nt":
-        raise OSError("Local inference requires a Windows Job")
-    if not server.is_file() or server.suffix.lower() != ".exe":
+def _environment(server, credential):
+    windows = os.name == "nt"
+    keep = ("SYSTEMROOT", "WINDIR", "TEMP", "TMP") if windows else ("HOME", "TMPDIR")
+    env = {key: os.environ[key] for key in keep if key in os.environ}
+    system = [str(Path(env["SYSTEMROOT"]) / "System32")] if windows else ["/usr/bin", "/bin"]
+    env.update(
+        PATH=os.pathsep.join([str(server.parent), *system]),
+        CUDA_VISIBLE_DEVICES="-1",
+        LLAMA_ARG_REPACK="0",
+        LLAMA_API_KEY=credential,
+    )
+    return env
+
+
+def _launch(server, model, port, identifier, credential, context=512, threads=3):
+    windows = os.name == "nt"
+    runnable = server.suffix.lower() == ".exe" if windows else os.access(server, os.X_OK)
+    if not server.is_file() or not runnable:
         raise ValueError("Expected a local llama-server executable")
     with model.open("rb") as file:
         if file.read(4) != b"GGUF":
             raise ValueError("Missing GGUF file signature")
         limits.check_memory(os.fstat(file.fileno()).st_size)
 
-    env = {
-        key: os.environ[key] for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP") if key in os.environ
-    }
-    env.update(
-        PATH=os.pathsep.join([str(server.parent), str(Path(env["SYSTEMROOT"]) / "System32")]),
-        CUDA_VISIBLE_DEVICES="-1",
-        LLAMA_ARG_REPACK="0",
-        LLAMA_API_KEY=credential,
-    )
     args = [
         sys.executable,
         "-I",
@@ -76,13 +95,13 @@ def _launch(server, model, port, identifier, credential):
         "--fit",
         "off",
         "-t",
-        "3",
+        str(threads),
         "-tb",
-        "3",
+        str(threads),
         "-np",
         "1",
         "-c",
-        "512",
+        str(context),
         "--no-cache-prompt",
         "--cache-ram",
         "0",
@@ -101,15 +120,26 @@ def _launch(server, model, port, identifier, credential):
         "on",
         "--no-warmup",
     ]
+    # Either way a console Ctrl+C reaches only the host, which then stops the server.
+    detached = {"start_new_session": True}
+    if windows:
+        detached = {"creationflags": subprocess.CREATE_NO_WINDOW}
     return subprocess.Popen(
         args,
-        env=env,
+        env=_environment(server, credential),
         cwd=server.parent,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        **detached,
     )
+
+
+def _kill(process):
+    if os.name == "nt":
+        process.kill()
+    else:
+        os.killpg(process.pid, signal.SIGKILL)  # The launcher leads its own group.
 
 
 def _reply(data, identifier, max_tokens):
@@ -136,9 +166,26 @@ def _reply(data, identifier, max_tokens):
 class LocalModels:
     """Use as a context manager. Switching aliases stops the previous server first."""
 
-    def __init__(self, server, models):
+    def __init__(
+        self,
+        server,
+        models,
+        *,
+        context=512,
+        threads=3,
+        max_tokens=128,
+        prompt_bytes=4096,
+        timeout=90,
+    ):
         self._server = server
         self._models = dict(models)
+        self._context = _number("context", context, *_SETTINGS["context"])
+        self._threads = _number("threads", threads, *_SETTINGS["threads"])
+        self._max_tokens = _number("max_tokens", max_tokens, *_SETTINGS["max_tokens"])
+        self._prompt_bytes = _number("prompt_bytes", prompt_bytes, *_SETTINGS["prompt_bytes"])
+        self._timeout = _number("timeout", timeout, *_SETTINGS["timeout"], int, float)
+        if max_tokens >= context:
+            raise ValueError("Expected max_tokens below context")
         self._lock = threading.RLock()
         self._active = False
         self._process = self._alias = self._credential = None
@@ -148,8 +195,11 @@ class LocalModels:
         path = Path(path).resolve()
         with path.open("rb") as file:
             config = tomllib.load(file)
+        settings = config.pop("settings", {})
         if set(config) != {"server", "models"} or not isinstance(config["models"], dict):
             raise ValueError("Specify server and a [models] table")
+        if not isinstance(settings, dict) or not set(settings) <= set(_SETTINGS):
+            raise ValueError("Unknown entry in [settings]")
         models = config["models"]
         if not models or any(
             not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", k) for k in models
@@ -158,6 +208,7 @@ class LocalModels:
         return cls(
             _path(path.parent, config["server"]),
             {k: _path(path.parent, v) for k, v in models.items()},
+            **settings,
         )
 
     def __enter__(self):
@@ -180,7 +231,7 @@ class LocalModels:
             try:
                 self._process.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                self._process.kill()
+                _kill(self._process)
                 self._process.wait(timeout=5)
         self._process = self._alias = self._credential = None
 
@@ -188,7 +239,10 @@ class LocalModels:
         if self._process.poll() is not None:
             raise RuntimeError("Local server exited. Check build options, memory and weights.")
         probe = payload is None
-        with closing(HTTPConnection(_HOST, self._port, timeout=1 if probe else 90)) as conn:
+        limit = max(_RESPONSE_LIMIT, 64 * self._max_tokens)
+        with closing(
+            HTTPConnection(_HOST, self._port, timeout=1 if probe else self._timeout)
+        ) as conn:
             conn.request(
                 "GET" if probe else "POST",
                 "/v1/models" if probe else "/v1/chat/completions",
@@ -196,14 +250,10 @@ class LocalModels:
                 {"Authorization": "Bearer " + self._credential, "Content-Type": "application/json"},
             )
             response = conn.getresponse()
-            raw = response.read(_RESPONSE_LIMIT + 1)
+            raw = response.read(limit + 1)
             if probe and response.status == 503:
                 return {}
-            if (
-                response.status != 200
-                or len(raw) > _RESPONSE_LIMIT
-                or self._process.poll() is not None
-            ):
+            if response.status != 200 or len(raw) > limit or self._process.poll() is not None:
                 raise RuntimeError(f"Invalid local response (HTTP {response.status})")
         return json.loads(raw)
 
@@ -212,9 +262,16 @@ class LocalModels:
         self._credential = secrets.token_hex(32)
         self._identifier = secrets.token_hex(16)
         self._process = _launch(
-            self._server, self._models[alias], self._port, self._identifier, self._credential
+            self._server,
+            self._models[alias],
+            self._port,
+            self._identifier,
+            self._credential,
+            self._context,
+            self._threads,
         )
-        deadline = time.monotonic() + 45
+        # 45 seconds by default. A longer request timeout also allows a slower load.
+        deadline = time.monotonic() + max(45, self._timeout / 2)
         while time.monotonic() < deadline:
             try:
                 models = self._request().get("data", [])
@@ -226,19 +283,21 @@ class LocalModels:
             time.sleep(0.15)
         raise TimeoutError("Timed out waiting for local model")
 
-    def complete(self, alias, system, prompt, max_tokens=96):
+    def complete(self, alias, system, prompt, max_tokens=96, *, temperature=0, seed=36):
         if type(alias) is not str or alias not in self._models:
             raise ValueError("Unknown model alias")
-        if type(max_tokens) is not int or not 1 <= max_tokens <= 128:
-            raise ValueError("Expected 1 to 128 output tokens")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= self._max_tokens:
+            raise ValueError(f"Expected 1 to {self._max_tokens} output tokens")
+        _number("temperature", temperature, 0, 2, int, float)
+        _number("seed", seed, 0, 2**32 - 2)  # llama.cpp reads 2**32 - 1 as a random seed.
         for value in (system, prompt):
             if (
                 type(value) is not str
                 or not value.strip()
                 or "<|" in value
-                or len(value.encode()) > 4096
+                or len(value.encode()) > self._prompt_bytes
             ):
-                raise ValueError("Expected plain text within 4096 UTF-8 bytes")
+                raise ValueError(f"Expected plain text within {self._prompt_bytes} UTF-8 bytes")
         with self._lock:
             if not self._active:
                 raise RuntimeError("Open LocalModels with a context manager")
@@ -251,8 +310,8 @@ class LocalModels:
                         "model": self._identifier,
                         "stream": False,
                         "n": 1,
-                        "temperature": 0,
-                        "seed": 36,
+                        "temperature": temperature,
+                        "seed": seed,
                         "max_tokens": max_tokens,
                         "cache_prompt": False,
                         "messages": [

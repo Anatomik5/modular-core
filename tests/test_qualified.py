@@ -95,9 +95,10 @@ class Eligibility(unittest.TestCase):
         exported["scores"]["code"]["base"][4] = 1
         self.assertEqual(copy, p)
         self.assertEqual(p.winners, {"code": "code_model"})
-        with self.assertRaises(ValueError):
+        # A missing InitVar raises TypeError since Python 3.13, ValueError before.
+        with self.assertRaises((TypeError, ValueError)):
             replace(p, base="another")
-        with self.assertRaises(ValueError):
+        with self.assertRaises((TypeError, ValueError)):
             replace(p, budget_mib=1)
         with self.assertRaises(ValueError):
             Profile.from_dict({**exported, "winners": {"math": "code_model"}})

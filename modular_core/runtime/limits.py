@@ -1,8 +1,10 @@
-"""Start the server inside a Windows Job without limiting the host application."""
+"""Tie the server to the host: a Windows Job there, a supervising parent on POSIX."""
 
 import ctypes as c
 from ctypes import wintypes as w
 import os
+import select
+import signal
 import subprocess
 import sys
 import threading
@@ -10,13 +12,37 @@ import threading
 COMMIT_BYTES = 512 * 1024**2
 
 
-def check_memory(weight_bytes):
-    """The job caps commit. File-backed weights still need physical memory."""
+def _available_windows():
     status = (c.c_uint64 * 8)()
     status[0] = c.sizeof(status)
     if not c.windll.kernel32.GlobalMemoryStatusEx(c.byref(status)):
         raise OSError("Cannot read available physical memory")
-    if status[2] < weight_bytes + COMMIT_BYTES:
+    return status[2]
+
+
+def _available_posix():
+    try:
+        with open("/proc/meminfo", encoding="ascii") as file:
+            for line in file:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) * 1024
+    except FileNotFoundError:
+        pass
+    # macOS does not report free pages here. Total memory still rejects hopeless loads.
+    for name in ("SC_AVPHYS_PAGES", "SC_PHYS_PAGES"):
+        try:
+            pages, size = os.sysconf(name), os.sysconf("SC_PAGE_SIZE")
+        except (ValueError, OSError):
+            continue
+        if pages > 0 and size > 0:
+            return pages * size
+    raise OSError("Cannot read available physical memory")
+
+
+def check_memory(weight_bytes):
+    """Weights are file-backed but need physical memory on top of the working space."""
+    available = _available_windows() if os.name == "nt" else _available_posix()
+    if available < weight_bytes + COMMIT_BYTES:
         raise MemoryError("Insufficient memory for GGUF plus 512 MiB of working space")
 
 
@@ -85,7 +111,51 @@ def _watch_host():
         os._exit(1)
 
 
+def _die_with(parent):
+    """Linux: have the kernel kill the server even if this launcher is SIGKILLed."""
+    prctl = c.CDLL(None, use_errno=True).prctl
+
+    def prepare():
+        if prctl(1, c.c_ulong(signal.SIGKILL), *[c.c_ulong(0)] * 3):  # PR_SET_PDEATHSIG
+            raise OSError(c.get_errno(), "Cannot tie the server to its launcher")
+        if os.getppid() != parent:
+            os._exit(1)
+
+    return prepare
+
+
+def _supervise(command):
+    """Run the server until it exits or the host goes away.
+
+    POSIX has no Job equivalent that needs no privileges. The 50% CPU cap and the
+    512 MiB commit limit are therefore Windows only. Here check_memory guards the start
+    and the thread count bounds CPU use.
+    """
+    host = os.getppid()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
+    # Set here and not by the host: macOS strips DYLD_* from protected interpreters.
+    library_path = "DYLD_LIBRARY_PATH" if sys.platform == "darwin" else "LD_LIBRARY_PATH"
+    child = subprocess.Popen(
+        command,
+        stdin=subprocess.DEVNULL,
+        env={**os.environ, library_path: os.path.dirname(command[0])},
+        preexec_fn=_die_with(os.getpid()) if sys.platform == "linux" else None,
+    )
+    try:
+        # EOF on the host's pipe also covers a crash. The parent check covers
+        # processes forked by the host, which inherit the write end.
+        while child.poll() is None and os.getppid() == host:
+            if select.select([0], [], [], 0.25)[0]:
+                break
+        return child.returncode or 0
+    finally:
+        child.kill()
+        child.wait()  # Free its memory before the host starts the next model.
+
+
 if __name__ == "__main__":
+    if os.name != "nt":
+        sys.exit(_supervise(sys.argv[1:]))
     _constrain()
     threading.Thread(target=_watch_host, daemon=True).start()
     sys.exit(

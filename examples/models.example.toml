@@ -1,6 +1,16 @@
 # Copy to models.local.toml. Relative paths start at the configuration directory.
 # Point server at a trusted CPU build of llama-server, with its libraries alongside.
+# On Linux and macOS the file is usually named "llama-server" and must be executable.
 server = "./bin/llama-server.exe"
+
+# Optional. These are the defaults. A larger context needs more memory, and on Windows
+# everything except the weights must fit into 512 MiB.
+# [settings]
+# context = 512        # Tokens for prompt and reply together.
+# threads = 3
+# max_tokens = 128     # Highest reply limit a caller may request.
+# prompt_bytes = 4096  # UTF-8 bytes, for the system text and the prompt separately.
+# timeout = 90         # Seconds per request.
 
 [models]
 writer = "./weights/writer.gguf"
