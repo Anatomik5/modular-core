@@ -19,7 +19,8 @@ REASON = (
 CODE = (
     "Write one short Python 3 program that computes the answer to the question by direct "
     "calculation or by checking all possibilities. Encode every condition from the question. "
-    "Print only the final value, in the form the question asks for. Allowed modules: "
+    "Print only the final value, in the form and language the question asks for. If it is not a "
+    "calculation, print the answer you conclude. Allowed modules: "
     + ", ".join(sorted(sandbox.MODULES))
     + ". No files, network or input. If the question gives a Python program, run its logic "
     "instead of guessing. Reply with a single ```python code block and nothing else."
@@ -73,6 +74,8 @@ def vote(step, reply):
         return Vote(step.alias, step.method, None, "no_code")
     output, status = sandbox.run(source)
     value = canon(output.splitlines()[-1]) if output else None
+    if value in ("none", "null", "nan", "[]", "()", "{}", "set()"):
+        return Vote(step.alias, step.method, None, "no_solution")
     return Vote(step.alias, step.method, value, status)
 
 

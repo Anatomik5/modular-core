@@ -9,9 +9,12 @@ _UNIT = re.compile(r"(?:\s*[^\W\d_]+\.?|\s*[%°$€₽])?")
 
 
 def final(text):
-    """Return the last explicitly marked answer, or None. Never guess from prose."""
+    """Return the last marked answer or a bare one-line reply. Never guess from prose."""
     found = _MARK.findall(text)
-    return canon(found[-1]) if found else None
+    if found:
+        return canon(found[-1])
+    text = text.strip()
+    return canon(text) if len(text) <= 32 and len(text.split()) <= 2 else None
 
 
 def canon(value):

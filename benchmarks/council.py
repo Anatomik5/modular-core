@@ -39,7 +39,7 @@ def _call(port, payload=None):
         return json.load(response)
 
 
-def run(split, alias, model, server, methods, slots, seed, temperature, limit=None):
+def run(split, alias, model, server, methods, slots, seed, temperature, disputed=False):
     """Methods: reason, code, think (reason with the model's own thinking mode)."""
     path = ROOT / split / f"{alias}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,9 +48,12 @@ def run(split, alias, model, server, methods, slots, seed, temperature, limit=No
         for line in path.read_text("utf-8").splitlines():
             r = json.loads(line)
             done.add((r["id"], r["method"], r["seed"]))
-    jobs = [
-        (t, m) for m in methods for t in tasks(split)[:limit] if (t["id"], m, seed) not in done
-    ]
+    items = tasks(split)
+    if disputed:  # Escalation: only where this model's first two attempts do not agree.
+        table = load(split)
+        first = [table[alias, m, 36] for m in ("reason", "code")]
+        items = [t for t in items if not same(*(rows[t["id"]]["value"] for rows in first))]
+    jobs = [(t, m) for m in methods for t in items if (t["id"], m, seed) not in done]
     if not jobs:
         return
     context = THINK_CAP + 1024 if "think" in methods else 3072
@@ -142,13 +145,14 @@ def main():
     parser.add_argument("--slots", type=int, default=4)
     parser.add_argument("--seed", type=int, default=36)
     parser.add_argument("--temperature", type=float, default=0)
+    parser.add_argument("--disputed", action="store_true")
     args = parser.parse_args()
     if args.action == "score":
         return score(args.split)
     for item in args.models:
         alias, model = item.split("=", 1)
         run(args.split, alias, model, args.server, args.methods.split(","), args.slots,
-            args.seed, args.temperature)
+            args.seed, args.temperature, args.disputed)
 
 
 if __name__ == "__main__":

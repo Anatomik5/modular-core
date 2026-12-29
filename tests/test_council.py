@@ -39,6 +39,7 @@ class Values(unittest.TestCase):
 
     def test_only_marked_answers(self):
         self.assertEqual(final("ANSWER: 3\nWait.\n**ОТВЕТ:** 50 минут"), "50")
+        self.assertEqual(final("Bats."), "bats")
         self.assertIsNone(final("It is probably 50."))
 
 
@@ -92,6 +93,10 @@ class Decisions(unittest.TestCase):
     def test_truncated_reply_never_votes(self):
         cut = {"text": "ANSWER: 5", "tokens": 9, "stop": "limit"}
         self.assertIsNone(vote(Step("a", "reason"), cut).value)
+
+    def test_program_without_solution_abstains(self):
+        reply = {"text": program("None"), "tokens": 9, "stop": "eos"}
+        self.assertEqual(vote(Step("a", "code"), reply).status, "no_solution")
 
     def test_tally(self):
         votes = [Vote("a", "reason", v, "ok") for v in ("1", None, "2")]
