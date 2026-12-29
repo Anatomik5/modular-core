@@ -1,0 +1,107 @@
+[
+ {
+  "id": "d01",
+  "group": "math",
+  "lang": "en",
+  "question": "A cyclist rides from home to a lake at 12 km/h, rests there for 15 minutes, and returns by the same road at 20 km/h. The whole trip, including the rest, takes 2 hours 55 minutes. How many kilometres is it from home to the lake?",
+  "answer": 20,
+  "kind": "number"
+ },
+ {
+  "id": "d02",
+  "group": "math",
+  "lang": "ru",
+  "question": "На спектакль продали 84 билета на общую сумму 23 700 рублей. Взрослый билет стоит 350 рублей, детский — 200 рублей, других билетов не было. Сколько продали детских билетов?",
+  "answer": 38,
+  "kind": "number"
+ },
+ {
+  "id": "d03",
+  "group": "counting",
+  "lang": "en",
+  "question": "How many 5-character strings made of the letters A, B and C start and end with the same letter and never have two equal letters next to each other? Not all three letters have to be used.",
+  "answer": 18,
+  "kind": "number"
+ },
+ {
+  "id": "d04",
+  "group": "counting",
+  "lang": "ru",
+  "question": "В группе 8 человек: 3 женщины и 5 мужчин. Наугад выбирают троих. Какова вероятность, что среди выбранных не меньше двух женщин? Ответ дайте несократимой дробью вида p/q.",
+  "answer": "2/7",
+  "kind": "number"
+ },
+ {
+  "id": "d05",
+  "group": "time",
+  "lang": "en",
+  "question": "A patient takes a pill every 7 hours, day and night. Pill number 1 is taken on Monday at 08:00. What is the number of the next pill that is again taken at exactly 08:00?",
+  "answer": 25,
+  "kind": "number"
+ },
+ {
+  "id": "d06",
+  "group": "time",
+  "lang": "ru",
+  "question": "Поезд отправился 28 февраля 2024 года в 21:35 и был в пути 52 часа 40 минут. Часовой пояс не менялся. Какого числа марта он прибыл? Ответьте одним числом.",
+  "answer": 2,
+  "kind": "number"
+ },
+ {
+  "id": "d07",
+  "group": "logic",
+  "lang": "en",
+  "question": "Alice, Bruno, Chen and Dora stand in a queue. Alice is somewhere ahead of Bruno. Chen is directly behind Dora. Alice is not first. Who is third in the queue? Answer with the name.",
+  "answer": [
+   "alice"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "d08",
+  "group": "logic",
+  "lang": "ru",
+  "question": "Каждый из троих — либо рыцарь (всегда говорит правду), либо лжец (всегда лжёт). Артём: «Оба остальных — лжецы». Белла: «Среди нас троих ровно один рыцарь». Вадим: «Белла — лжец». Кто из них рыцарь, если он ровно один? Ответьте именем в именительном падеже.",
+  "answer": [
+   "белла"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "d09",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\nx = [1, 2, 3]\ny = x\nz = x[:]\ny += [4]\nz.append(9)\nx = x + [5]\nprint(len(x) * 100 + len(y) * 10 + sum(z))",
+  "answer": 555,
+  "kind": "number"
+ },
+ {
+  "id": "d10",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\ns = 0\nfor i in range(2, 20):\n    if i % 4 == 0:\n        continue\n    if i * i > 120:\n        break\n    s += i\nelse:\n    s = -1\nprint(s)",
+  "answer": 42,
+  "kind": "number"
+ },
+ {
+  "id": "d11",
+  "group": "general",
+  "lang": "en",
+  "question": "Which mammals are the only ones capable of true powered flight (not just gliding)? Answer with one plural English noun.",
+  "answer": [
+   "bats"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "d12",
+  "group": "general",
+  "lang": "ru",
+  "question": "Утром Лена поставила торт в холодильник, а вечером муж переставил его на балкон, потому что ждал доставку продуктов. Доставка не приехала, и холодильник остался полупустым. Ночью сын съел кусок торта и вернул остальное туда, откуда взял. Где торт сейчас? Ответьте одним словом: холодильник или балкон.",
+  "answer": [
+   "балкон",
+   "на балконе"
+  ],
+  "kind": "text"
+ }
+]

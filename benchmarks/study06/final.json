@@ -1,0 +1,533 @@
+[
+ {
+  "id": "t01",
+  "group": "math",
+  "lang": "en",
+  "question": "A workshop makes one batch of 250 candles. The batch costs a fixed $340 plus $2.60 for every candle made. 8% of the candles turn out defective and are thrown away. Of the good candles, the first 150 are sold for $7.50 each and all the others for $5 each. What is the workshop's profit on the batch, in dollars?",
+  "answer": 535,
+  "kind": "number"
+ },
+ {
+  "id": "t02",
+  "group": "math",
+  "lang": "en",
+  "question": "A barrel holds 80 litres of a drink that is 45% juice by volume. 20 litres are drained and replaced with water, and the barrel is mixed. Then 25 litres of the new mixture are drained and replaced with pure juice. How many litres of juice are in the barrel now? Round to two decimal places.",
+  "answer": 43.56,
+  "kind": "number"
+ },
+ {
+  "id": "t03",
+  "group": "math",
+  "lang": "en",
+  "question": "Vera is now three times as old as Paul was when Vera was as old as Paul is now. Their present ages add up to 75 years. How old is Vera now, in years?",
+  "answer": 45,
+  "kind": "number"
+ },
+ {
+  "id": "t04",
+  "group": "math",
+  "lang": "en",
+  "question": "Three groups share a cabin that costs $948 in total. Group A is 3 people staying 4 nights, group B is 2 people staying 5 nights, and group C is 4 people staying 2 nights. The cost is split in proportion to person-nights, except that group C's person-nights are first increased by 20% because they bring a dog. How many dollars does group B pay?",
+  "answer": 300,
+  "kind": "number"
+ },
+ {
+  "id": "t05",
+  "group": "math",
+  "lang": "en",
+  "question": "Pipe A alone fills an empty tank in 6 hours and pipe B alone in 9 hours. An open drain alone empties a full tank in 12 hours. Starting with an empty tank, A is opened at 8:00 and B at 9:00, and both stay open. The drain is opened by mistake at 10:00 and closed at 11:00. How many minutes after 8:00 is the tank full?",
+  "answer": 258,
+  "kind": "number"
+ },
+ {
+  "id": "t06",
+  "group": "math",
+  "lang": "ru",
+  "question": "Магазин закупил 120 кг яблок по 65 рублей за килограмм. 10% яблок испортилось, их выбросили. Две трети оставшихся яблок продали с наценкой 40% к закупочной цене, а остальные — со скидкой 15% от этой повышенной цены. Какую прибыль в рублях получил магазин (выручка минус все затраты на закупку)? Ответ округлите до одного знака после запятой.",
+  "answer": 1536.6,
+  "kind": "number"
+ },
+ {
+  "id": "t07",
+  "group": "math",
+  "lang": "ru",
+  "question": "Скорый поезд проходит мимо столба за 12 секунд, а мост длиной 450 м — за 30 секунд (от въезда на мост начала поезда до съезда с моста его конца). Навстречу ему по соседнему пути идёт товарный поезд длиной 325 м со скоростью 54 км/ч. Сколько секунд пройдёт от встречи начал поездов до момента, когда разойдутся их концы? Скорости постоянны, ответ дайте точной десятичной дробью.",
+  "answer": 15.625,
+  "kind": "number"
+ },
+ {
+  "id": "t08",
+  "group": "math",
+  "lang": "ru",
+  "question": "К 12 кг сплава, содержащего 30% меди, добавили некоторое количество другого сплава, содержащего 55% меди, а затем ещё 3 кг чистого олова. Получился сплав, в котором ровно 40% меди (проценты по массе). Сколько килограммов второго сплава добавили?",
+  "answer": 16,
+  "kind": "number"
+ },
+ {
+  "id": "t09",
+  "group": "math",
+  "lang": "ru",
+  "question": "Тариф на электричество ступенчатый: первые 150 кВт·ч за месяц стоят 5 рублей за каждый, следующие 100 кВт·ч — по 7 рублей, а всё сверх 250 кВт·ч — по 10 рублей. В апреле семья израсходовала 130 кВт·ч, а в мае счёт оказался в 2,4 раза больше апрельского. Сколько кВт·ч семья израсходовала в мае?",
+  "answer": 261,
+  "kind": "number"
+ },
+ {
+  "id": "t10",
+  "group": "math",
+  "lang": "ru",
+  "question": "Турист в первый день прошёл 2/7 всего маршрута и ещё 5 км, во второй день — 40% оставшегося пути и ещё 6 км, в третий день — 3/4 нового остатка. После этого ему осталось пройти 6 км. Какова длина всего маршрута в километрах?",
+  "answer": 77,
+  "kind": "number"
+ },
+ {
+  "id": "t11",
+  "group": "counting",
+  "lang": "en",
+  "question": "How many integers from 1 to 1000 inclusive are divisible by at least one of the numbers 4 and 6, but are not divisible by 9?",
+  "answer": 278,
+  "kind": "number"
+ },
+ {
+  "id": "t12",
+  "group": "counting",
+  "lang": "en",
+  "question": "A box holds 5 red, 4 blue and 3 green balls. Three balls are drawn at random without replacement. What is the probability that the three drawn balls show exactly two different colours? Give the answer as a fraction p/q in lowest terms.",
+  "answer": "29/44",
+  "kind": "number"
+ },
+ {
+  "id": "t13",
+  "group": "counting",
+  "lang": "en",
+  "question": "A team of 5 is chosen from 6 engineers and 5 designers. The team must include at least two engineers and at least two designers. Engineer Ana and designer Bob refuse to be on the team together (either one alone is fine, and so is neither). How many different teams are possible?",
+  "answer": 280,
+  "kind": "number"
+ },
+ {
+  "id": "t14",
+  "group": "counting",
+  "lang": "en",
+  "question": "How many different strings can be formed by rearranging all eight letters of the word BANDANAS so that no two letters A stand next to each other? Identical letters are indistinguishable.",
+  "answer": 1200,
+  "kind": "number"
+ },
+ {
+  "id": "t15",
+  "group": "counting",
+  "lang": "en",
+  "question": "What is the smallest positive integer that leaves remainder 3 when divided by 7, remainder 4 when divided by 9 and remainder 5 when divided by 11?",
+  "answer": 346,
+  "kind": "number"
+ },
+ {
+  "id": "t16",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Сколько существует трёхзначных чисел, у которых средняя цифра строго больше суммы двух крайних цифр?",
+  "answer": 120,
+  "kind": "number"
+ },
+ {
+  "id": "t17",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Бросили три обычных игральных кубика. Известно, что ни на одном из них не выпала единица. Какова при этом условии вероятность, что сумма очков равна 12? Ответ дайте несократимой дробью вида p/q.",
+  "answer": "19/125",
+  "kind": "number"
+ },
+ {
+  "id": "t18",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Робот стоит в точке (0, 0) координатной сетки и за один шаг сдвигается либо на 1 вправо, либо на 1 вверх. Сколько существует различных маршрутов из (0, 0) в (6, 4), которые не проходят через точку (3, 2)?",
+  "answer": 110,
+  "kind": "number"
+ },
+ {
+  "id": "t19",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Сколько натуральных делителей числа 75600 делятся на 6, но не делятся на 4?",
+  "answer": 18,
+  "kind": "number"
+ },
+ {
+  "id": "t20",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Сколькими способами можно раздать 10 одинаковых конфет четырём разным детям так, чтобы каждый получил хотя бы одну конфету и никто не получил больше четырёх? Раздать нужно все конфеты.",
+  "answer": 44,
+  "kind": "number"
+ },
+ {
+  "id": "t21",
+  "group": "time",
+  "lang": "en",
+  "question": "A traveller takes off from city A (local time UTC+1) at 22:45 on Tuesday, local time. The first flight lasts 9 h 50 min, the layover in city B is 2 h 35 min, and the second flight, to city C (local time UTC+9), lasts 4 h 20 min. What is the local time in city C when the second flight lands? Answer only with the time in 24-hour HH:MM format.",
+  "answer": [
+   "23:30"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t22",
+  "group": "time",
+  "lang": "en",
+  "question": "A shop takes inventory every 45 days (if one inventory is on some date, the next is exactly 45 days later). The 1st inventory was on a Monday. On which day of the week is the 10th inventory? Answer with the English name of the day.",
+  "answer": [
+   "sunday"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t23",
+  "group": "time",
+  "lang": "en",
+  "question": "A wall clock runs slow at a steady rate: during every true hour its hands advance by only 56 minutes. It was set to the correct time at 08:00. What is the true time when, later the same day, the clock shows 15:00? Answer only with the time in 24-hour HH:MM format.",
+  "answer": [
+   "15:30"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t24",
+  "group": "time",
+  "lang": "en",
+  "question": "At one stop, bus A first departs at 6:00 and then every 12 minutes, bus B first departs at 6:06 and then every 18 minutes, and bus C first departs at 6:08 and then every 14 minutes. What is the earliest time at which all three buses depart at the same moment? Answer only with the time in 24-hour HH:MM format, with a leading zero if needed.",
+  "answer": [
+   "09:24",
+   "9:24"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t25",
+  "group": "time",
+  "lang": "en",
+  "question": "How many days are there from 15 January 2024 to 10 October 2025 (Gregorian calendar), counting both the first and the last date?",
+  "answer": 635,
+  "kind": "number"
+ },
+ {
+  "id": "t26",
+  "group": "time",
+  "lang": "ru",
+  "question": "Медсестра работает по графику: три рабочих дня подряд, затем два выходных, и так по кругу. Первый рабочий день первого цикла — понедельник, 6 января 2025 года. Сколько её рабочих дней придётся на субботы и воскресенья за период с 6 января по 2 марта 2025 года включительно?",
+  "answer": 10,
+  "kind": "number"
+ },
+ {
+  "id": "t27",
+  "group": "time",
+  "lang": "ru",
+  "question": "Две свечи одинаковой длины зажгли одновременно. Первая сгорает полностью за 6 часов, вторая — за 4 часа, каждая горит равномерно. Через сколько минут после зажигания остаток первой свечи будет ровно в 4 раза длиннее остатка второй?",
+  "answer": 216,
+  "kind": "number"
+ },
+ {
+  "id": "t28",
+  "group": "time",
+  "lang": "ru",
+  "question": "Насос работает циклами: 25 минут качает воду со скоростью 18 литров в минуту, затем 7 минут остывает и не качает, потом цикл повторяется. Его включили в 9:40, начав с перекачки, при пустом баке. Во сколько в баке окажется ровно 1980 литров? Ответьте только временем в формате ЧЧ:ММ.",
+  "answer": [
+   "11:58"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t29",
+  "group": "time",
+  "lang": "ru",
+  "question": "Три коллеги живут в разных поясах: Москва (UTC+3), Новосибирск (UTC+7) и Лондон (UTC+0). По своему местному времени москвич работает с 9:00 до 18:00, новосибирец — с 10:00 до 19:00, лондонец — с 9:30 до 18:30. У каждого обед с 13:00 до 14:00 по его местному времени. Сколько минут в сутки все трое одновременно работают и не обедают?",
+  "answer": 90,
+  "kind": "number"
+ },
+ {
+  "id": "t30",
+  "group": "time",
+  "lang": "ru",
+  "question": "Невисокосный год начался в среду, 1 января. Сколько месяцев этого года содержат по пять воскресений?",
+  "answer": 4,
+  "kind": "number"
+ },
+ {
+  "id": "t31",
+  "group": "logic",
+  "lang": "en",
+  "question": "Ada, Ben, Cleo, Dan, Eva and Finn ran a race with no ties. Exactly one runner finished between Ben and Eva, and Ben was ahead of Eva. Ada and Dan finished in consecutive places, in one order or the other. Cleo was ahead of Finn, and Finn was ahead of Dan. Neither Ada nor Eva was last. Ben was not first. Who finished fourth? Answer with the name.",
+  "answer": [
+   "eva"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t32",
+  "group": "logic",
+  "lang": "en",
+  "question": "On an island everyone is either a truth-teller, who only makes true statements, or a liar, who only makes false statements. Abe says: \"Bea and Cal are of the same type.\" Bea says: \"At least one of us two, Cal and me, is a truth-teller.\" Cal says: \"Exactly two of the four of us, Abe, Bea, Cal and Dot, are truth-tellers.\" Dot says: \"Abe and Cal are of different types.\" Exactly one of the four is a truth-teller. Who? Answer with the name.",
+  "answer": [
+   "bea"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t33",
+  "group": "logic",
+  "lang": "en",
+  "question": "Exactly one of five people broke a vase. Kim says: \"It was Leo or Otto.\" Leo says: \"It was Kim or Otto.\" Mia says: \"It was neither Kim nor Leo.\" Nina says: \"It was Kim or Leo.\" Otto says: \"It was not Nina.\" Exactly two of these five statements are true. Who broke the vase? Answer with the name.",
+  "answer": [
+   "mia"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t34",
+  "group": "logic",
+  "lang": "en",
+  "question": "Ina, Jack, Kira and Leo each play a different instrument (cello, drums, flute, piano) and each give one concert, on four different days from Monday to Thursday. The flute concert is the day right after Jack's. Ina does not play the piano. Kira's concert is on a later day than the drums concert. The cello concert is on Monday. Leo does not play the cello, and his concert is on an earlier day than Ina's. Which instrument does Leo play? Answer with one word.",
+  "answer": [
+   "flute"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t35",
+  "group": "logic",
+  "lang": "en",
+  "question": "Six friends, Iris, Max, Nora, Paul, Theo and Zoe, sit evenly spaced around a round table. Nora sits directly opposite Paul. Theo does not sit next to Paul. The next seat clockwise from Theo is taken by Iris. Zoe does not sit next to Nora. Who sits directly opposite Iris? Answer with the name.",
+  "answer": [
+   "max"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t36",
+  "group": "logic",
+  "lang": "ru",
+  "question": "За круглым столом сидят 7 жителей острова, где каждый либо рыцарь (всегда говорит правду), либо лжец (всегда лжёт). Каждый из семерых заявил: «Оба моих соседа — лжецы». Сколько рыцарей сидит за столом?",
+  "answer": 3,
+  "kind": "number"
+ },
+ {
+  "id": "t37",
+  "group": "logic",
+  "lang": "ru",
+  "question": "В пятиэтажном доме на каждом этаже живёт ровно один человек: Анна, Борис, Вера, Глеб или Дина. Анна живёт выше Бориса, но не на четвёртом этаже. Номера этажей Веры и Глеба отличаются не меньше чем на 3. Дина живёт ровно на два этажа выше Бориса. Глеб живёт не на первом этаже. Анна и Вера живут не на соседних этажах. Кто живёт на третьем этаже? Ответьте именем в именительном падеже.",
+  "answer": [
+   "анна"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t38",
+  "group": "logic",
+  "lang": "ru",
+  "question": "Код — трёхзначное число из трёх разных цифр от 1 до 9. Подсказки. 734: ровно одна из этих цифр есть в коде, но стоит в нём на другом месте. 476: ровно одна цифра есть в коде, но стоит на другом месте. 915: ровно одна цифра есть в коде, и она стоит на своём месте. 648: ровно две цифры есть в коде, и обе стоят на своих местах. Какой это код?",
+  "answer": 948,
+  "kind": "number"
+ },
+ {
+  "id": "t39",
+  "group": "logic",
+  "lang": "ru",
+  "question": "У Олега, Павла, Риты и Сони шарфы четырёх разных цветов (красный, синий, зелёный, белый) и четыре разных питомца (кот, пёс, попугай, хомяк) — у каждого по одному. У владельца красного шарфа живёт кот. Белый шарф у Олега, и попугая у него нет. У Риты шарф не красный. Пёс живёт у Риты или у Сони, и шарф у хозяйки пса не синий. У Сони шарф не зелёный, и кота у неё нет. У кого живёт попугай? Ответьте именем в именительном падеже.",
+  "answer": [
+   "соня",
+   "у сони"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t40",
+  "group": "logic",
+  "lang": "ru",
+  "question": "Пётр лжёт по вторникам, четвергам и субботам, а в остальные дни говорит правду. Виктор лжёт по четвергам, пятницам и субботам, а в остальные дни говорит правду. Однажды в один и тот же день Пётр сказал: «Послезавтра я буду лгать», а Виктор сказал: «Вчера я говорил правду». В какой день недели это было? Ответьте названием дня в именительном падеже.",
+  "answer": [
+   "суббота"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t41",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\ndef add(x, acc=[]):\n    acc.append(x)\n    return acc\n\na = add(1)\nb = add(2, [])\nc = add(3)\na.append(4)\nd = add(5)\nprint(len(a) + sum(c) - len(b) + d[-1])",
+  "answer": 21,
+  "kind": "number"
+ },
+ {
+  "id": "t42",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\nfs = []\nfor i in range(4):\n    fs.append(lambda x, k=i: x * k + i)\nprint(sum(f(2) for f in fs))",
+  "answer": 24,
+  "kind": "number"
+ },
+ {
+  "id": "t43",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\nit = iter(range(1, 14))\ntotal = 0\nfor x in it:\n    if x % 3 == 0:\n        total += next(it)\n    elif x % 5 == 0:\n        next(it)\n        total -= x\n    else:\n        total += 1\nprint(total)",
+  "answer": 27,
+  "kind": "number"
+ },
+ {
+  "id": "t44",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\ns = \"mississippi\"\nd = {}\nfor i, ch in enumerate(s):\n    d[ch] = d.get(ch, 0) + i\nprint(max(d, key=lambda c: (d[c] % 7, c)))\n\nAnswer with the printed character only.",
+  "answer": [
+   "p"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t45",
+  "group": "code",
+  "lang": "en",
+  "question": "These SQL statements are run in SQLite. What single number does the final SELECT return?\n\nCREATE TABLE c(id INT);\nINSERT INTO c VALUES (1),(2),(3),(4);\nCREATE TABLE o(cid INT, amt INT);\nINSERT INTO o VALUES (1,50),(1,20),(2,NULL),(3,10),(3,NULL),(5,70);\nSELECT SUM(x) FROM (\n  SELECT COUNT(o.amt) + COUNT(*) AS x\n  FROM c LEFT JOIN o\n    ON c.id = o.cid AND (o.amt > 15 OR o.amt IS NULL)\n  GROUP BY c.id\n);",
+  "answer": 7,
+  "kind": "number"
+ },
+ {
+  "id": "t46",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\ng = [[0] * 3] * 3\ng[0][1] = 5\ng[1] = [1, 1, 1]\nh = [row[:] for row in g]\ng[2][0] = 7\nh[0][2] = 2\nprint(sum(map(sum, g)) * 10 + sum(map(sum, h)))",
+  "answer": 285,
+  "kind": "number"
+ },
+ {
+  "id": "t47",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\ndef f(n):\n    if n < 3:\n        return n\n    return f(n - 1) - f(n // 2) + 2\n\nprint(f(9) * 10 + f(6))",
+  "answer": -8,
+  "kind": "number"
+ },
+ {
+  "id": "t48",
+  "group": "code",
+  "lang": "ru",
+  "question": "Эти команды SQL выполнены в SQLite. Какое число вернёт последний запрос?\n\nCREATE TABLE t(x INTEGER);\nINSERT INTO t VALUES (3),(5),(NULL),(7),(5),(NULL),(10);\nSELECT (SELECT COUNT(*) FROM t WHERE x <> 5) * 100\n     + (SELECT COUNT(*) FROM t WHERE x NOT IN (3, NULL)) * 10\n     + (SELECT SUM(x) / COUNT(*) FROM t);",
+  "answer": 304,
+  "kind": "number"
+ },
+ {
+  "id": "t49",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\nlog = []\n\ndef g(n):\n    try:\n        return 12 // n\n    except ZeroDivisionError:\n        return -1\n    finally:\n        log.append(n)\n\ns = 0\nfor k in range(-2, 4):\n    if k == 1:\n        continue\n    s += g(k) * len(log)\nprint(s)",
+  "answer": 11,
+  "kind": "number"
+ },
+ {
+  "id": "t50",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\na = list(range(10))\nb = a[7:2:-2]\na[1:4] = [20]\nprint(-17 // 5 + (-17 % 5) * 2 + sum(b) + a[3] * len(a))",
+  "answer": 57,
+  "kind": "number"
+ },
+ {
+  "id": "t51",
+  "group": "general",
+  "lang": "en",
+  "question": "Maya hid the spare key under the flower pot and left for work. While she was away, her brother Sam moved the key into the mailbox and at once texted Maya where it now was. Maya's phone had been broken since the morning, so she never saw the message, but Sam did not know that. A neighbour then moved the key from the mailbox to the shed and told nobody. In what place does Sam expect Maya to look for the key first when she comes home? Answer with one word: pot, mailbox or shed.",
+  "answer": [
+   "mailbox"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t52",
+  "group": "general",
+  "lang": "en",
+  "question": "One English verb, beginning with the letter C, has two nearly opposite meanings: \"to split or cut something apart\" and, usually followed by \"to\", \"to stick closely to something\". What is this verb? Answer with its base form, one word.",
+  "answer": [
+   "cleave"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t53",
+  "group": "general",
+  "lang": "en",
+  "question": "A doubly landlocked country is one that has no sea coast and whose neighbours all have no sea coast either (the Caspian Sea counts as a lake). There are exactly two such countries in the world. One of them is Liechtenstein. What is the other? Answer with the country's common English name.",
+  "answer": [
+   "uzbekistan"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t54",
+  "group": "general",
+  "lang": "en",
+  "question": "A helium balloon is tied by a string to the floor in the middle of a closed car and floats without touching anything. The car is driving forward at a steady speed on a level road, and then the driver brakes hard. Relative to the car, which way does the balloon swing while the car is braking: forward (towards the windscreen) or backward (towards the rear window)? Answer with one word: forward or backward.",
+  "answer": [
+   "backward",
+   "backwards"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t55",
+  "group": "general",
+  "lang": "en",
+  "question": "Library rules: Holders of a valid blue card may borrow laptops. Holders of a valid green card may borrow a laptop only when a blue-card holder comes with them. During exam weeks this changes: green-card holders may borrow on their own, and laptop loans on blue cards are suspended. Guest passes never allow laptop loans. An expired card gives no rights. It is now exam week. Tom has a valid blue card, Priya a valid green card, Luis a guest pass, and Hana a green card that expired last month. They come in together. Which one of them can borrow a laptop? Answer with the name.",
+  "answer": [
+   "priya"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t56",
+  "group": "general",
+  "lang": "ru",
+  "question": "В каком единственном из этих слов по норме русского литературного языка ударение падает на первый слог: каталог, торты, алфавит, жалюзи, звонит? Ответьте одним словом из списка.",
+  "answer": [
+   "торты"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t57",
+  "group": "general",
+  "lang": "ru",
+  "question": "В русском языке есть шутливое выражение, означающее «неизвестно когда или вообще никогда»: некое животное должно при этом свистнуть на горе. Какое это животное? Ответьте одним словом в именительном падеже.",
+  "answer": [
+   "рак"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t58",
+  "group": "general",
+  "lang": "ru",
+  "question": "Ольга нашла в офисе зонт и отдала его Кириллу: она была уверена, что это его зонт. Кирилл узнал зонт Марины и попросил Дениса вернуть его «хозяйке», не назвав имени. Денис решил, что речь о Светлане, и положил зонт ей на стол. Светлана поняла, что зонт чужой, и отнесла его на вахту. Кто из этих людей ошибочно считал, что зонт принадлежит мужчине? Ответьте именем в именительном падеже.",
+  "answer": [
+   "ольга"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t59",
+  "group": "general",
+  "lang": "ru",
+  "question": "Какой химический элемент назван в честь России — по её латинскому названию? Ответьте одним словом — русским названием элемента.",
+  "answer": [
+   "рутений"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "t60",
+  "group": "general",
+  "lang": "ru",
+  "question": "В стакане с водой плавает кусок льда, внутрь которого вморожена свинцовая дробинка. Лёд не касается дна. Как изменится уровень воды в стакане, когда лёд полностью растает и дробинка упадёт на дно? Испарением и тепловым расширением пренебречь. Ответьте одним словом: повысится, понизится или сохранится.",
+  "answer": [
+   "понизится"
+  ],
+  "kind": "text"
+ }
+]
