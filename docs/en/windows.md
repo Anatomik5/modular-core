@@ -6,7 +6,7 @@
 
 You need Python 3.12 or newer, Git, about 11 GB of disk space and roughly 7 GB of free memory for the largest model. With less memory see [the table below](#if-something-does-not-work). Enter the commands in PowerShell one at a time.
 
-> This version has not yet been run on Windows with real models. Step 4 shows whether everything works.
+> Tested on a laptop with an RTX 3060 (6 GB) and 16 GB of memory, llama.cpp b13815 for CUDA 12.4. A disputed question with long thinking took 80 seconds. Without a graphics card this version has not been run on Windows with real models.
 
 ## 1. Get the program
 
