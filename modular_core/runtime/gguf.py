@@ -72,8 +72,8 @@ def _launch(server, model, port, identifier, credential, context, threads, works
         if file.read(4) != b"GGUF":
             raise ValueError("Missing GGUF file signature")
         size = os.fstat(file.fileno()).st_size
-        # On a graphics card the weights leave main memory, so only the working space must fit.
-        limits.check_memory(0 if gpu else size, workspace)
+        # On a graphics card the weights leave main memory and the buffers mostly do.
+        limits.check_memory(0 if gpu else size, min(workspace, 1024**3) if gpu else workspace)
 
     # llama.cpp puts as many layers as fit on the card and keeps the rest on the processor.
     # Small batches save memory on a processor but would slow a card down.

@@ -12,6 +12,10 @@ from .runtime import LocalModels
 
 
 def main(argv=None):
+    # Windows picks a legacy encoding for redirected output, which cannot hold Russian.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(prog="modular-core", description=__doc__)
     parser.add_argument("question", nargs="?")
     parser.add_argument("--models", type=Path, help="Local TOML configuration")

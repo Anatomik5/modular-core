@@ -8,6 +8,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 
 
 def _available_windows():
@@ -37,10 +38,19 @@ def _available_posix():
     raise OSError("Cannot read available physical memory")
 
 
-def check_memory(weight_bytes, workspace):
-    """Weights are file-backed but need physical memory on top of the working space."""
-    available = _available_windows() if os.name == "nt" else _available_posix()
-    if available < weight_bytes + workspace:
+def check_memory(weight_bytes, workspace, patience=10):
+    """Weights are file-backed but need physical memory on top of the working space.
+
+    The system may still be reclaiming the previous model, so wait a few seconds for it.
+    """
+    deadline = time.monotonic() + patience
+    while True:
+        available = _available_windows() if os.name == "nt" else _available_posix()
+        if available >= weight_bytes + workspace:
+            return
+        if time.monotonic() < deadline:
+            time.sleep(0.25)
+            continue
         need = (weight_bytes + workspace) // 1024**2
         raise MemoryError(
             f"Insufficient memory: this model needs {need} MiB, {available // 1024**2} MiB are free"

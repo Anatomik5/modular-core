@@ -172,7 +172,7 @@ class RuntimeTests(unittest.TestCase):
             library.kernel32.GlobalMemoryStatusEx.side_effect = available
             limits.check_memory(1024**2, 512 * 1024**2)
             with self.assertRaises(MemoryError):
-                limits.check_memory(1024**2 + 1, 512 * 1024**2)
+                limits.check_memory(1024**2 + 1, 512 * 1024**2, patience=0)
 
     def test_posix_memory_sources(self):
         meminfo = io.StringIO("MemTotal: 9 kB\nMemAvailable:    1024 kB\n")

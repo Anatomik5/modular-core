@@ -4,7 +4,10 @@ from contextlib import redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
 from io import StringIO
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -209,6 +212,15 @@ class Answers(unittest.TestCase):
 
 
 class Check(unittest.TestCase):
+    def test_russian_output_survives_a_legacy_encoding(self):
+        done = subprocess.run(
+            [sys.executable, "-m", "modular_core", "Сколько будет 2,5% от 30?"],
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            cwd=Path(__file__).parent.parent,
+            capture_output=True,
+        )
+        self.assertEqual((done.returncode, "Ответ" in done.stdout.decode()), (0, True), done.stderr)
+
     def test_every_model_is_tried(self):
         class Models:
             aliases = ["bad", "good"]
