@@ -3,6 +3,9 @@
 python -m benchmarks.trial07 sort --server S four=a.gguf
 python -m benchmarks.trial07 long_dev|long_final --server S four=a.gguf gemma=b.gguf
 python -m benchmarks.trial07 report
+
+The answers were recorded at commit 2d039cc. Later the product changed because of this trial:
+sorting became two-way and the thinking repair was dropped. Part A was stopped unfinished.
 """
 
 import argparse
@@ -194,6 +197,8 @@ def report_short():
     wrong = [(KIND_OF[t["group"]], kinds[t["id"]]) for t in every
              if kinds[t["id"]] != KIND_OF[t["group"]]]
     print(f"sorted correctly {len(every) - len(wrong)}/{len(every)}, expected and given: {wrong}")
+    if any(name not in table or len(table[name]) < len(items) for stage in GENERAL for name in stage):
+        return print("routes: not measured, the run was stopped")
     grades, spent = {}, {}
     for name in ("general", "routed"):
         grades[name], spent[name], agreed = {}, 0, []

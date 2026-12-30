@@ -147,11 +147,17 @@ class Sessions(unittest.TestCase):
 
 
 class Answers(unittest.TestCase):
-    def test_sorting_chooses_the_route(self):
-        pool = Pool({SORT: "**Fact**", "other": "Because.\n\nANSWER: 5"})
+    def test_sorting_separates_long_answers(self):
+        for reply, kind in (("**Text**", "text"), ("value", None), ("5", None), (OSError(), None)):
+            with self.subTest(reply=reply):
+                pool = Pool({SORT: reply, DRAFT: "a poem", "other": "ANSWER: 5"})
+                self.assertEqual(Assistant(pool, team()).answer("q")["kind"], kind)
+
+    def test_named_kind_uses_its_route(self):
+        pool = Pool({"other": "Because.\n\nANSWER: 5"})
         members = team(routes={"fact": (Step("b", "reason"),)}, quorum=1)
-        result = Assistant(pool, members).answer("q")
-        self.assertEqual([c[0] for c in pool.calls], ["a", "b"])
+        result = Assistant(pool, members).answer("q", kind="fact")
+        self.assertEqual([c[0] for c in pool.calls], ["b"])
         self.assertEqual((result["kind"], result["explanation"]), ("fact", "Because."))
         self.assertEqual(render(result, False), "Because.\n\n**Answer: 5**")
 
@@ -169,6 +175,11 @@ class Answers(unittest.TestCase):
         result = dict(kind="logic", answer="5", agreed=False, explanation="")
         self.assertIn("стоит проверить", render(result, True))
         self.assertIn("не удалось", render(dict(result, answer=None), True))
+
+    def test_failed_examples_are_shown(self):
+        result = dict(kind="text", answer="def f(): 1", complete=True, examples_pass=False)
+        self.assertIn("не проходит примеры", render(result, True))
+        self.assertEqual(render(dict(result, examples_pass=True), True), "def f(): 1")
 
     def test_progress_lines(self):
         done = dict(event="done", alias="a", method="think", value=None, status="limit", seconds=61)

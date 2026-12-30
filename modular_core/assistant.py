@@ -5,17 +5,24 @@ import re
 from . import exact
 from .council import Council
 from .session import Journal, Session
-from .team import KINDS
 from .writing import compose
 
+# Judges only what decides the path. Finer kinds were wrong too often to rely on.
 SORT = (
-    "Classify the user's request. Do not answer it. Reply with exactly one word.\n"
-    "compute - the answer is a number, time or date found by calculating or counting\n"
-    "code - what a given program, query or expression returns\n"
-    "logic - a puzzle solved by deduction from the given conditions\n"
-    "fact - one name, word or value known from general knowledge\n"
-    "text - anything that needs sentences, a list, an explanation, a translation, advice, "
-    "conversation, or a program to be written"
+    "Judge the length of the final answer to a request, not the work needed to find it. "
+    "Never answer the request itself. Reply with one word: value or text.\n"
+    "value - the final answer is one number, time, date, name, word or short output\n"
+    "text - the final answer is sentences, a list, a letter, a translation, an explanation, "
+    "a conversation, or code to be written\n\n"
+    "Examples:\n"
+    "A shop sells 3 boxes of 12 pens and 5 single pens. How many pens? -> value\n"
+    "What does this program print? for i in range(3): print(i) -> value\n"
+    "Three friends sit in a row. Anna is not first. Who is in the middle? -> value\n"
+    "Как называется столица Перу? -> value\n"
+    "Write a Python function that reverses a string. -> text\n"
+    "Напиши письмо соседям о ремонте. -> text\n"
+    "Why is the sky blue? -> text\n"
+    "Hi! How are you? -> text"
 )
 _LABELS = {
     "code": ("программа", "program"),
@@ -26,7 +33,6 @@ _LABELS = {
     "review": ("проверка", "review"),
     "examples": ("примеры из условия", "examples from the request"),
     "revise": ("исправление", "revision"),
-    "rethink": ("исправление с размышлением", "revision with thinking"),
 }
 _ANSWER_LINE = re.compile(r"\n*[^\n]*(?:ANSWER|ОТВЕТ)\s*[*_`]*\s*[:=：][^\n]*\s*$", re.I)
 
@@ -53,7 +59,16 @@ def render(result, russian):
         return "Ответ найти не удалось." if russian else "No answer was found."
     if result["kind"] == "text":
         cut = "\n\n[ответ обрезан]" if russian else "\n\n[the answer was cut short]"
-        return result["answer"] + ("" if result["complete"] else cut)
+        failed = (
+            "\n\n[программа не проходит примеры из запроса]"
+            if russian
+            else "\n\n[the program fails examples from the request]"
+        )
+        return (
+            result["answer"]
+            + ("" if result["complete"] else cut)
+            + (failed if result.get("examples_pass") is False else "")
+        )
     parts = [result["explanation"]] if result.get("explanation") else []
     parts.append(f"**{'Ответ' if russian else 'Answer'}: {result['answer']}**")
     if not result["agreed"]:
@@ -76,13 +91,17 @@ class Assistant:
         return Session(self.models, journal=self.journal, minutes=self.team.minutes)
 
     def sort(self, session, text):
-        """Ask for the kind of question. None means the general plan."""
+        """Return "text" if a longer answer is needed. None means the council."""
+        prompt = (
+            f"REQUEST:\n{text}\n\n"
+            "END OF REQUEST. Is its final answer a value or a text? One word:"
+        )
         try:
-            reply = session.complete(self.team.sorter, SORT, text, 16)
+            reply = session.complete(self.team.sorter, SORT, prompt, 8)
         except (OSError, RuntimeError, MemoryError):
             return None
         words = re.findall("[a-z]+", reply["text"].lower())
-        return words[0] if words and words[0] in KINDS else None
+        return "text" if words[:1] == ["text"] else None
 
     def answer(self, question, *, context="", kind=None, think=True, on_event=None, session=None):
         """`context` is earlier conversation. Calculators see only the question itself."""

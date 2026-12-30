@@ -2,6 +2,29 @@
 
 [Overview](README.md)  ·  [Roadmap](roadmap.md)  ·  [Architecture](architecture.md)  ·  **Benchmarks**  ·  [Contributing](contributing.md)
 
+# Trial 07 · Does checking long answers help?
+
+[Protocol](../../benchmarks/study07/protocol.md) · [Tasks and checks](../../benchmarks/study07/long_final.json) · [All replies](../../benchmarks/study07/long_final.jsonl)
+
+40 hidden tasks: 20 functions and 20 texts with requirements. Only a fully correct answer counts.
+
+| Method | Correct of 40 | Functions | Texts | Against the draft |
+|---|---:|---:|---:|---|
+| 4B draft | 13 | 4 | 9 | — |
+| Review by Gemma | 11 | 3 | 8 | +1 −3, p = 0.63 |
+| Review by the 4B itself | 14 | 4 | 10 | +3 −2, p = 1 |
+| Test run | 13 | 4 | 9 | +0 −0 |
+
+**No check helped**, so by the protocol all of them stay off by default.
+
+**Running the examples finds errors reliably, but the 4B model does not repair them.** It rejected 10 functions and all 10 were indeed wrong. Of the five that passed the examples, four were correct. The other five could not be checked. Repair with thinking hit its limit all 10 times and was removed. When enabled, the check now says that the program fails the examples.
+
+**The kind of question was often wrong:** 35 of 100 correct. 19 of 20 requests to write a function went to the council for short answers. After the trial, sorting became a simple choice between a short and a long answer. It is right in 51 of 51 cases, but 23 of those were used for tuning.
+
+**What is missing.** The short questions were stopped after 31 replies at the owner's decision, before any score was read. Whether a separate order of attempts per kind pays off remains unknown.
+
+---
+
 # Trial 06 · Can 4B models together match a 14B model?
 
 [Protocol](../../benchmarks/study06/protocol.md) · [Questions and key](../../benchmarks/study06/final.json) · [All replies](../../benchmarks/study06/final/)

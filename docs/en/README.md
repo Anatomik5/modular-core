@@ -30,7 +30,7 @@ Progress shows who answered what. To continue an interrupted question, repeat th
 | Option | Effect |
 |---|---|
 | `--quick` | Skip the slow thinking stage |
-| `--kind text` | Name the kind of question yourself: `compute`, `code`, `logic`, `fact` or `text` |
+| `--kind text` | Name the kind yourself: `text` for a long answer, `compute`, `code`, `logic` or `fact` for a short one |
 | `--json` | Show every attempt |
 | `--no-exact` | Disable the exact calculators |
 
