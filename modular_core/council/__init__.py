@@ -6,11 +6,22 @@ correct solution, and agreement remains independent evidence.
 
 from collections.abc import Callable
 from dataclasses import dataclass
+import time
 
 from . import sandbox
 from .values import canon, final, same
 
-__all__ = ["METHODS", "Council", "Method", "Step", "Vote", "default_plan", "tally", "vote"]
+__all__ = [
+    "METHODS",
+    "Council",
+    "Method",
+    "Step",
+    "Vote",
+    "default_plan",
+    "parse_plan",
+    "tally",
+    "vote",
+]
 
 REASON = (
     "Solve the problem carefully, step by step but concisely. Check every condition in the "
@@ -86,23 +97,34 @@ class Vote:
     method: str
     value: str | None
     status: str
+    text: str = ""
+
+
+def parse_plan(stages):
+    """Read [["alias:method", ...], ...]. Each inner list is one stage."""
+    steps = []
+    for number, stage in enumerate(stages):
+        for entry in stage:
+            alias, _, method = entry.partition(":")
+            steps.append(Step(alias, method, number))
+    return tuple(steps)
 
 
 def default_plan(first, second=None, *, think=True):
     """Two methods from one model, then its slow thinking mode, then an unrelated model."""
-    stages = [[(first, "code"), (first, "reason")]]
+    stages = [[f"{first}:code", f"{first}:reason"]]
     if think:
-        stages.append([(first, "think")])
+        stages.append([f"{first}:think"])
     if second:
-        stages.append([(second, "code"), (second, "reason")])
-    return tuple(Step(*step, stage) for stage, steps in enumerate(stages) for step in steps)
+        stages.append([f"{second}:code", f"{second}:reason"])
+    return parse_plan(stages)
 
 
 def vote(step, reply):
     """Turn a raw completion into a comparable value. Truncated text never votes."""
     if reply["stop"] != "eos":
         return Vote(step.alias, step.method, None, "limit")
-    return Vote(step.alias, step.method, *METHODS[step.method].read(reply["text"]))
+    return Vote(step.alias, step.method, *METHODS[step.method].read(reply["text"]), reply["text"])
 
 
 def tally(votes):
@@ -130,13 +152,14 @@ class Council:
     trusted: the first one that recognizes the question answers it without any model.
     """
 
-    def __init__(self, models, plan, *, quorum=2, solvers=None):
+    def __init__(self, models, plan, *, quorum=2, solvers=None, on_event=None):
         self.models = models
         self.plan = tuple(plan)
         self.solvers = dict(solvers or {})
         if not (self.plan or self.solvers) or type(quorum) is not int or quorum < 1:
             raise ValueError("Expected a plan or solvers, and a positive quorum")
         self.quorum = quorum
+        self.on_event = on_event or (lambda **event: None)
 
     def solve(self, text):
         for name, solver in self.solvers.items():
@@ -155,6 +178,20 @@ class Council:
         )
 
     def _attempt(self, step, text):
+        self.on_event(event="start", alias=step.alias, method=step.method)
+        started = time.monotonic()
+        result = self._ask(step, text)
+        self.on_event(
+            event="done",
+            alias=step.alias,
+            method=step.method,
+            value=result.value,
+            status=result.status,
+            seconds=round(time.monotonic() - started, 1),
+        )
+        return result
+
+    def _ask(self, step, text):
         method = METHODS[step.method]
         try:
             reply = self.models.complete(

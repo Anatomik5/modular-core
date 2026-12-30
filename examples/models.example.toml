@@ -3,15 +3,36 @@
 # On Linux and macOS the file is usually named "llama-server" and must be executable.
 server = "./bin/llama-server.exe"
 
+# Any number of models under names of your choice. They are loaded one at a time.
 [models]
-first = "./weights/qwen3.5-4b.gguf"   # Always works.
-second = "./weights/gemma3-4b.gguf"   # Optional: --second second
+first = "./weights/qwen3.5-4b.gguf"
+second = "./weights/gemma3-4b.gguf"
+
+# Optional. Without this table the first two models work as shown in stages.
+[council]
+# Each inner list is one stage of "model:method". A stage starts only if the attempts so far
+# do not agree. Methods: code (write and run a program), reason, think (slow).
+stages = [
+    ["first:code", "first:reason"],
+    ["first:think"],
+    ["second:code", "second:reason"],
+]
+quorum = 2                        # How many equal answers end the search.
+minutes = 30                      # Time for one question. 0 removes the limit.
+journal = "journal.local.jsonl"   # Finished attempts, reused when a question is repeated.
+# writer = "first"                # Writes longer texts and programs.
+# reviewer = "second"             # Checks them, then the writer corrects. Off by default.
+# sorter = "first"                # Decides the kind of question.
+
+# Optional: other stages for compute, code, logic or fact questions.
+# [council.routes]
+# fact = [["first:reason", "second:reason"], ["first:think"]]
 
 # Optional. These are the defaults.
 # [settings]
-# context = 8192        # Tokens for prompt, thinking and reply together.
+# context = 8192         # Tokens for prompt, thinking and reply together.
 # threads = 3
-# max_tokens = 6144     # Highest reply limit a caller may request. Thinking needs 6144.
-# prompt_bytes = 4096   # UTF-8 bytes, for the system text and the prompt separately.
-# timeout = 3600        # Seconds per request.
-# workspace_mib = 2048  # Memory beyond the weights: checked before a start, enforced on Windows.
+# max_tokens = 6144      # Highest reply limit. Thinking needs 6144.
+# prompt_bytes = 24576   # UTF-8 bytes, for the system text and the prompt separately.
+# timeout = 3600         # Seconds per attempt.
+# workspace_mib = 2048   # Memory beyond the weights: checked before a start, enforced on Windows.

@@ -65,7 +65,7 @@ class RuntimeTests(unittest.TestCase):
             process.wait.side_effect = lambda **kw: events.append("stop " + model.stem)
             return process
 
-        def answer(payload=None):
+        def answer(payload=None, timeout=None):
             name = self.pool._identifier
             if payload is None:
                 return {"data": [{"id": name}]}
@@ -187,7 +187,7 @@ class RuntimeTests(unittest.TestCase):
 
         pool = load("[settings]\ncontext = 7000\nthreads = 2\ntimeout = 120.5\n")
         self.assertEqual((pool._context, pool._threads, pool._timeout), (7000, 2, 120.5))
-        self.assertEqual((pool._max_tokens, pool._prompt_bytes), (6144, 4096))
+        self.assertEqual((pool._max_tokens, pool._prompt_bytes), (6144, 24576))
         for tail in (
             "[settings]\nctx = 2048",
             "[settings]\ncontext = '2048'",
@@ -202,7 +202,7 @@ class RuntimeTests(unittest.TestCase):
     def test_settings_and_sampling_reach_the_server(self, launch, _port):
         payloads = []
 
-        def answer(payload=None):
+        def answer(payload=None, timeout=None):
             if payload is None:
                 return {"data": [{"id": pool._identifier}]}
             payloads.append(payload)

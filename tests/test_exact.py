@@ -90,7 +90,7 @@ class CommandLine(unittest.TestCase):
     def test_answers_without_models(self):
         output = StringIO()
         with redirect_stdout(output):
-            main(["5 kg in g"])
+            main(["5 kg in g", "--json"])
         result = json.loads(output.getvalue())
         self.assertEqual((result["answer"], result["agreed"]), ("5000 g", True))
         self.assertEqual(result["votes"][0]["alias"], "units")

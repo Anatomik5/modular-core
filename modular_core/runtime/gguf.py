@@ -175,7 +175,7 @@ class LocalModels:
         context=8192,
         threads=3,
         max_tokens=6144,
-        prompt_bytes=4096,
+        prompt_bytes=24576,
         timeout=3600,
         workspace_mib=2048,
     ):
@@ -201,6 +201,7 @@ class LocalModels:
         with path.open("rb") as file:
             config = tomllib.load(file)
         settings = config.pop("settings", {})
+        config.pop("council", None)  # Read by modular_core.team.
         if set(config) != {"server", "models"} or not isinstance(config["models"], dict):
             raise ValueError("Specify server and a [models] table")
         if not isinstance(settings, dict) or not set(settings) <= set(_SETTINGS):
@@ -215,6 +216,17 @@ class LocalModels:
             {k: _path(path.parent, v) for k, v in models.items()},
             **settings,
         )
+
+    def identity(self, alias):
+        """Change whenever a recorded reply of this alias may no longer be reproducible."""
+        path = self._models[alias]
+        stat = path.stat()
+        return [str(path), stat.st_size, stat.st_mtime_ns, self._context]
+
+    def cancel(self):
+        """Abort the request running in another thread. It raises there."""
+        if (process := self._process) is not None and process.poll() is None:
+            _kill(process)
 
     def __enter__(self):
         with self._lock:
@@ -240,14 +252,12 @@ class LocalModels:
                 self._process.wait(timeout=5)
         self._process = self._alias = self._credential = None
 
-    def _request(self, payload=None):
+    def _request(self, payload=None, timeout=None):
         if self._process.poll() is not None:
             raise RuntimeError("Local server exited. Check build options, memory and weights.")
         probe = payload is None
         limit = max(_RESPONSE_LIMIT, 64 * self._max_tokens)
-        with closing(
-            HTTPConnection(_HOST, self._port, timeout=1 if probe else self._timeout)
-        ) as conn:
+        with closing(HTTPConnection(_HOST, self._port, timeout=1 if probe else timeout)) as conn:
             conn.request(
                 "GET" if probe else "POST",
                 "/v1/models" if probe else "/v1/chat/completions",
@@ -262,7 +272,7 @@ class LocalModels:
                 raise RuntimeError(f"Invalid local response (HTTP {response.status})")
         return json.loads(raw)
 
-    def _start(self, alias):
+    def _start(self, alias, deadline):
         self._port = _port()
         self._credential = secrets.token_hex(32)
         self._identifier = secrets.token_hex(16)
@@ -277,7 +287,7 @@ class LocalModels:
             self._workspace,
         )
         # A longer request timeout also allows a slower load, up to five minutes.
-        deadline = time.monotonic() + min(300, max(45, self._timeout / 2))
+        deadline = min(deadline, time.monotonic() + min(300, max(45, self._timeout / 2)))
         while time.monotonic() < deadline:
             try:
                 models = self._request().get("data", [])
@@ -290,8 +300,18 @@ class LocalModels:
         raise TimeoutError("Timed out waiting for local model")
 
     def complete(
-        self, alias, system, prompt, max_tokens=1024, *, temperature=0, seed=36, thinking=False
+        self,
+        alias,
+        system,
+        prompt,
+        max_tokens=1024,
+        *,
+        temperature=0,
+        seed=36,
+        thinking=False,
+        timeout=None,
     ):
+        """Return text, tokens and stop. `timeout` covers loading and generation together."""
         if type(alias) is not str or alias not in self._models:
             raise ValueError("Unknown model alias")
         if type(max_tokens) is not int or not 1 <= max_tokens <= self._max_tokens:
@@ -308,13 +328,17 @@ class LocalModels:
                 or len(value.encode()) > self._prompt_bytes
             ):
                 raise ValueError(f"Expected plain text within {self._prompt_bytes} UTF-8 bytes")
+        limit = self._timeout if timeout is None else min(self._timeout, timeout)
+        deadline = time.monotonic() + limit
         with self._lock:
             if not self._active:
                 raise RuntimeError("Open LocalModels with a context manager")
             try:
                 if self._alias != alias:
                     self._stop()
-                    self._start(alias)
+                    self._start(alias, deadline)
+                if (left := deadline - time.monotonic()) <= 0:
+                    raise TimeoutError("No time left for the reply")
                 data = self._request(
                     {
                         "model": self._identifier,
@@ -329,9 +353,13 @@ class LocalModels:
                             {"role": "system", "content": system},
                             {"role": "user", "content": prompt},
                         ],
-                    }
+                    },
+                    left,
                 )
                 return _reply(data, self._identifier, max_tokens)
+            except HTTPException as exc:
+                self._stop()
+                raise RuntimeError("Local server closed the connection") from exc
             except BaseException:
                 self._stop()
                 raise

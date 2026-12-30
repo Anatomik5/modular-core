@@ -6,6 +6,7 @@ python -m benchmarks.council score dev
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import socket
@@ -17,12 +18,17 @@ from urllib import request
 from modular_core.council import METHODS, Step, vote
 from modular_core.council.values import canon, same
 
-ROOT = Path(__file__).parent / "study06"
+HERE = Path(__file__).parent
 _OPEN = request.build_opener(request.ProxyHandler({}))
 
 
+def place(split):
+    """dev and final belong to trial 06. Others name their folder, as in study07/short."""
+    return HERE / (split if "/" in split else f"study06/{split}")
+
+
 def tasks(split):
-    return json.loads((ROOT / f"{split}.json").read_text("utf-8"))
+    return json.loads(place(split).with_suffix(".json").read_text("utf-8"))
 
 
 def correct(task, value):
@@ -38,9 +44,34 @@ def _call(port, payload=None):
         return json.load(response)
 
 
+@contextmanager
+def serve(server, model, slots, context):
+    """Start one server with several parallel slots and yield its port."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    command = [server, "-m", model, "--host", "127.0.0.1", "--port", str(port), "-t", "4"]
+    command += ["-np", str(slots), "-c", str(slots * context), "--offline", "--jinja"]
+    command += ["--no-webui", "--cache-ram", "0"]
+    process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        while True:
+            try:
+                _call(port)
+                break
+            except OSError:
+                if process.poll() is not None:
+                    raise RuntimeError("Server exited") from None
+                time.sleep(0.5)
+        yield port
+    finally:
+        process.terminate()
+        process.wait()
+
+
 def run(split, alias, model, server, methods, slots, seed, temperature, disputed=False):
     """Methods: reason, code, think (reason with the model's own thinking mode)."""
-    path = ROOT / split / f"{alias}.jsonl"
+    path = place(split) / f"{alias}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if path.exists():
@@ -56,23 +87,8 @@ def run(split, alias, model, server, methods, slots, seed, temperature, disputed
     if not jobs:
         return
     context = max(METHODS[m].cap for m in methods) + 1024
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    command = [server, "-m", model, "--host", "127.0.0.1", "--port", str(port), "-t", "4"]
-    command += ["-np", str(slots), "-c", str(slots * context), "--offline", "--jinja"]
-    command += ["--no-webui", "--cache-ram", "0"]
-    process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     lock = threading.Lock()
-    try:
-        while True:
-            try:
-                _call(port)
-                break
-            except OSError:
-                if process.poll() is not None:
-                    raise RuntimeError("Server exited") from None
-                time.sleep(0.5)
+    with serve(server, model, slots, context) as port:
 
         def attempt(job):
             task, method = job
@@ -104,15 +120,12 @@ def run(split, alias, model, server, methods, slots, seed, temperature, disputed
 
         with ThreadPoolExecutor(slots) as pool:
             list(pool.map(attempt, jobs))
-    finally:
-        process.terminate()
-        process.wait()
 
 
 def load(split):
     """{(alias, method, seed): {task id: row}}"""
     table = {}
-    for path in sorted((ROOT / split).glob("*.jsonl")):
+    for path in sorted(place(split).glob("*.jsonl")):
         for line in path.read_text("utf-8").splitlines():
             r = json.loads(line)
             table.setdefault((r["alias"], r["method"], r["seed"]), {})[r["id"]] = r
@@ -137,7 +150,7 @@ def score(split):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["run", "score"])
-    parser.add_argument("split", choices=["dev", "final"])
+    parser.add_argument("split", help="dev, final or study07/short")
     parser.add_argument("models", nargs="*", help="alias=path.gguf")
     parser.add_argument("--server")
     parser.add_argument("--methods", default="reason,code")

@@ -1,36 +1,87 @@
-"""Ask local models to solve one question independently and compare their answers."""
+"""Let several local models work on one question, or serve them as one local model."""
 
 import argparse
-from dataclasses import asdict
 import json
 from pathlib import Path
+import sys
 
-from . import Council, LocalModels, default_plan, exact
+from . import exact, team
+from .assistant import Assistant, _russian, describe, render
+from .council import Council
+from .runtime import LocalModels
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="modular-core", description=__doc__)
-    parser.add_argument("question", help="A question with one short, checkable answer")
+    parser.add_argument("question", nargs="?")
     parser.add_argument("--models", type=Path, help="Local TOML configuration")
-    parser.add_argument("--first", default="first", help="Alias of the model that always works")
-    parser.add_argument("--second", help="Alias of a model called if the first stays undecided")
-    parser.add_argument("--quick", action="store_true", help="Skip the slow thinking stage")
+    parser.add_argument("--kind", choices=team.KINDS, help="Skip the automatic choice of kind")
+    parser.add_argument("--quick", action="store_true", help="Skip the slow thinking attempts")
     parser.add_argument("--no-exact", action="store_true", help="Disable exact calculators")
+    parser.add_argument("--json", action="store_true", help="Print every attempt")
+    parser.add_argument("--serve", action="store_true", help="Serve chat programs on this computer")
+    parser.add_argument("--port", type=int, default=8080)
     args = parser.parse_args(argv)
+    if args.serve == bool(args.question):
+        parser.error("Expected either a question or --serve")
+    if args.serve and not args.models:
+        parser.error("--serve requires --models")
     solvers = {} if args.no_exact else exact.SOLVERS
+    russian = _russian(args.question or "")
     try:
-        if args.models:
-            plan = default_plan(args.first, args.second, think=not args.quick)
-            with LocalModels.from_toml(args.models) as models:
-                result = Council(models, plan, solvers=solvers).solve(args.question)
-        else:
+        if not args.models:
+            if not solvers:
+                parser.error("Pass --models")
             result = Council(None, (), solvers=solvers).solve(args.question)
             if result["answer"] is None:
                 parser.error("No exact calculator recognizes this question. Pass --models.")
+            result.update(kind="exact")
+        else:
+            members = team.load(args.models)
+            with LocalModels.from_toml(args.models) as models:
+                assistant = Assistant(models, members, solvers=solvers)
+                if args.serve:
+                    return serve(assistant, args.port)
+                result = assistant.answer(
+                    args.question,
+                    kind=args.kind,
+                    think=not args.quick,
+                    on_event=lambda **e: print(describe(e, russian), file=sys.stderr, flush=True),
+                )
+    except KeyboardInterrupt:
+        saved = args.models and members.journal
+        if russian:
+            note = "Прервано." + (" Готовые попытки сохранены, повторите команду." if saved else "")
+        else:
+            note = "Stopped." + (
+                " Finished attempts are saved, repeat the command." if saved else ""
+            )
+        print(note, file=sys.stderr)
+        sys.exit(130)
     except (ValueError, RuntimeError, MemoryError, OSError) as exc:
         parser.error(str(exc))
-    result["votes"] = [asdict(v) for v in result["votes"]]
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2, default=_plain))
+    else:
+        print(render(result, russian))
+
+
+def _plain(vote):
+    return {name: getattr(vote, name) for name in vote.__slots__}
+
+
+def serve(assistant, port):
+    from .server import NAME, make
+
+    with make(assistant, port) as server:
+        print(f"http://127.0.0.1:{server.server_port}/v1  model: {NAME}  Ctrl+C stops", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            if server.active is not None:  # Otherwise closing would wait for the running attempt.
+                server.active.cancel()
 
 
 if __name__ == "__main__":

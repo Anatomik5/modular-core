@@ -31,12 +31,12 @@ def extract(text):
     return blocks[-1].strip() if blocks else None
 
 
-def _safe_name(name):
+def _safe_name(name, modules):
     # Standard modules re-export others (statistics.sys), so names count too.
-    return not name.startswith("_") and (name in MODULES or name not in sys.stdlib_module_names)
+    return not name.startswith("_") and (name in modules or name not in sys.stdlib_module_names)
 
 
-def check(source):
+def check(source, modules=MODULES):
     """Return a refusal reason, or None if the program may run."""
     if len(source.encode()) > _SOURCE_LIMIT:
         return "too_long"
@@ -46,14 +46,14 @@ def check(source):
         return "syntax"
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            if any(a.name not in MODULES for a in node.names):
+            if any(a.name not in modules for a in node.names):
                 return "import"
         elif isinstance(node, ast.ImportFrom):
-            if node.level or node.module not in MODULES:
+            if node.level or node.module not in modules:
                 return "import"
-            if any(not _safe_name(a.name) for a in node.names):
+            if any(not _safe_name(a.name, modules) for a in node.names):
                 return "import"
-        elif isinstance(node, ast.Attribute) and not _safe_name(node.attr):
+        elif isinstance(node, ast.Attribute) and not _safe_name(node.attr, modules):
             return "attribute"
         elif isinstance(node, ast.Name) and (
             node.id in _BANNED or (node.id.startswith("__") and node.id != "__name__")

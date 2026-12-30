@@ -77,5 +77,5 @@ def report(split, against=("14B both", "14B program", "14B reason", "4B both")):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("split", choices=["dev", "final"])
+    parser.add_argument("split", help="dev, final or study07/short")
     report(parser.parse_args().split)
