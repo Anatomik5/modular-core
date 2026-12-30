@@ -4,8 +4,8 @@ Fixed before any inference on `short.json` and `long_final.json`. An independent
 
 SHA-256:
 
-- `short.json` `@SHORT@`
-- `long_final.json` `@LONG@`
+- `short.json` `d08b2d80ac12a5c6c2b4dbc2e1ffcecfd89978c0e9ce63404edb17e4cc2caa58`
+- `long_final.json` `cb6720257ea99feb1877dd900159aec3ba51bf4ad14be939a58af02c19eaa473`
 
 Models, files, engine, temperature 0 and seed 36 are those of trial 06: Qwen3.5 4B (`four`) and Gemma 3 4B (`gemma`), Q4_K_M, CPU.
 
