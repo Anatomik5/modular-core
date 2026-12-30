@@ -26,6 +26,7 @@ _LABELS = {
     "review": ("проверка", "review"),
     "examples": ("примеры из условия", "examples from the request"),
     "revise": ("исправление", "revision"),
+    "rethink": ("исправление с размышлением", "revision with thinking"),
 }
 _ANSWER_LINE = re.compile(r"\n*[^\n]*(?:ANSWER|ОТВЕТ)\s*[*_`]*\s*[:=：][^\n]*\s*$", re.I)
 

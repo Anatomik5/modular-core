@@ -30,7 +30,7 @@ REVISE = (
     "only remarks that the request supports and keep everything else unchanged. Reply with the "
     "finished result only, in the language of the request, without comments about it."
 )
-CAPS = {"draft": 3072, "review": 512, "examples": 512, "revise": 3072}
+CAPS = {"draft": 3072, "review": 512, "examples": 512, "revise": 3072, "rethink": 6144}
 
 
 def review_prompt(request, draft):
@@ -63,7 +63,9 @@ def compose(models, request, writer, reviewer=None, *, examples=False, on_event=
         # Model text may contain template markers, which the runtime refuses.
         prompt = prompt.replace("<|", "< |")
         try:
-            reply = models.complete(alias, system, prompt, max_tokens=CAPS[method])
+            reply = models.complete(
+                alias, system, prompt, max_tokens=CAPS[method], thinking=method == "rethink"
+            )
             status = "ok" if reply["stop"] == "eos" else "limit"
         except (OSError, RuntimeError, MemoryError) as exc:
             reply, status = {"text": ""}, type(exc).__name__
@@ -82,23 +84,23 @@ def compose(models, request, writer, reviewer=None, *, examples=False, on_event=
     if status != "ok" or not draft:
         return result
 
-    def revise(remarks):
+    def revise(remarks, method="revise"):
         prompt = revise_prompt(request, result["answer"], remarks)
-        text, status = ask(writer, "revise", REVISE, prompt)
+        text, status = ask(writer, method, REVISE, prompt)
         return text if status == "ok" else ""
 
     if examples and program(draft):
         asserts, status = ask(writer, "examples", EXAMPLES, request)
         asserts = sandbox.extract(asserts) or asserts
         failed = sandbox.failures(program(draft), asserts) if status == "ok" else None
-        for _ in range(2):
+        for method in ("revise", "rethink"):  # The slow attempt only if the quick one fails.
             if not failed:
                 break
-            text = revise("\n".join(failed))
+            text = revise("\n".join(failed), method)
             left = sandbox.failures(code, asserts) if (code := program(text)) else None
             # Keep a repair only if fewer examples fail than before.
             if left is None or len(left) >= len(failed):
-                break
+                continue
             result.update(answer=text, revised=True)
             failed = left
         if failed is not None:

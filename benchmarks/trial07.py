@@ -41,7 +41,7 @@ def rows(name):
 
 
 def batch(name, server, model, jobs, slots=4):
-    """Each job is (id, label, system, prompt, cap). Finished ones are skipped."""
+    """Each job is (id, label, system, prompt, cap, thinking). Finished ones are skipped."""
     done, lock = rows(name), threading.Lock()
     jobs = [j for j in jobs if (j[0], j[1]) not in done]
     if not jobs:
@@ -51,11 +51,11 @@ def batch(name, server, model, jobs, slots=4):
     with council.serve(server, model, slots, context) as port:
 
         def attempt(job):
-            key, label, system, prompt, cap = job
+            key, label, system, prompt, cap, thinking = job
             data = council._call(port, dict(
                 messages=[dict(role="system", content=system), dict(role="user", content=prompt)],
                 max_tokens=cap, temperature=0, seed=36,
-                chat_template_kwargs=dict(enable_thinking=False),
+                chat_template_kwargs=dict(enable_thinking=thinking),
             ))
             choice = data["choices"][0]
             row = dict(
@@ -72,7 +72,7 @@ def batch(name, server, model, jobs, slots=4):
 
 def sort(server, models):
     items = council.tasks("study07/short") + council.tasks("study07/long_final")
-    batch("sort", server, models["four"], [(t["id"], "sort", SORT, t["question"], 16) for t in items])
+    batch("sort", server, models["four"], [(t["id"], "sort", SORT, t["question"], 16, False) for t in items])
 
 
 class Recorder:
@@ -82,11 +82,14 @@ class Recorder:
         self.replies = rows(split)
         self.missing = {}
 
-    def complete(self, alias, system, prompt, max_tokens):
-        key = hashlib.sha256(json.dumps([alias, system, prompt, max_tokens]).encode()).hexdigest()
+    def complete(self, alias, system, prompt, max_tokens, thinking=False):
+        parts = [alias, system, prompt, max_tokens] + [True] * thinking
+        key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
         if row := self.replies.get((key, alias)):
             return row
-        self.missing.setdefault(alias, {})[key] = (key, alias, system, prompt, max_tokens)
+        self.missing.setdefault(alias, {})[key] = (
+            key, alias, system, prompt, max_tokens, thinking
+        )
         raise RuntimeError("not recorded yet")
 
 

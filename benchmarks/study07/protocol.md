@@ -25,11 +25,11 @@ Recommend the routes only if both hold: the routed plan loses at most one questi
 - **Draft:** the first answer of `four`.
 - **Cross review (primary):** `gemma` lists violations, `four` revises. No remarks or an incomplete revision keep the draft.
 - **Self review (secondary):** the same with `four` as the reviewer.
-- **Test run (secondary):** `four` copies the examples given in the request into assertions, the program runs, and `four` repairs failures at most twice. A repair is kept only if fewer examples fail. Texts and requests without examples keep the draft.
+- **Test run (secondary):** `four` copies the examples given in the request into assertions, the program runs, and `four` repairs failures at most twice: once quickly, then, if examples still fail, in its thinking mode (up to 6144 tokens). A repair is kept only if fewer examples fail. Texts and requests without examples keep the draft.
 
 Recommend a check only if it wins more tasks than it loses with an exact two-sided sign test p < 0.05. If it wins more without reaching that, call the result unproven and leave it off. If neither qualifies, the draft stays the default.
 
-**Amendment before any inference on the hidden questions.** The first pass on `long_dev.json` showed reviewers thinking aloud up to their token cap, and all four functions failing on defects that a run would reveal, for d01 the very example in its request. The review prompt was shortened and the test run was added. That first pass is in the git history of this folder, graded 2/8 for the draft, 3/8 for cross review and 2/8 for self review.
+**Amendment before any inference on the hidden questions.** The first pass on `long_dev.json` showed reviewers thinking aloud up to their token cap, and all four functions failing on defects that a run would reveal, for d01 the very example in its request. The review prompt was shortened and the test run was added. A second open pass showed the run finding real defects in three of four functions, but quick repair fixing only one, so the thinking repair was added. That first pass is in the git history of this folder, graded 2/8 for the draft, 3/8 for cross review and 2/8 for self review.
 
 ## Rules
 
