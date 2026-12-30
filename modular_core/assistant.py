@@ -24,6 +24,7 @@ _LABELS = {
     "sort": ("тип вопроса", "kind of question"),
     "draft": ("черновик", "draft"),
     "review": ("проверка", "review"),
+    "examples": ("примеры из условия", "examples from the request"),
     "revise": ("исправление", "revision"),
 }
 _ANSWER_LINE = re.compile(r"\n*[^\n]*(?:ANSWER|ОТВЕТ)\s*[*_`]*\s*[:=：][^\n]*\s*$", re.I)
@@ -96,7 +97,14 @@ class Assistant:
                 on_event(event="start", alias=self.team.sorter, method="sort")
             kind = self.sort(session, text)
         if kind == "text":
-            made = compose(session, text, self.team.writer, self.team.reviewer, on_event=on_event)
+            made = compose(
+                session,
+                text,
+                self.team.writer,
+                self.team.reviewer,
+                examples=self.team.run_examples,
+                on_event=on_event,
+            )
             return dict(kind=kind, **made)
         plan = self.team.plan_for(kind, think=think)
         council = Council(session, plan, quorum=self.team.quorum, on_event=on_event)

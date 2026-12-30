@@ -15,6 +15,7 @@ class Team:
     writer: str
     sorter: str
     reviewer: str | None = None
+    run_examples: bool = False
     routes: dict[str, tuple[Step, ...]] = field(default_factory=dict)
     quorum: int = 2
     minutes: float = 0  # 0 means no limit.
@@ -43,7 +44,8 @@ def load(path):
         config = tomllib.load(file)
     aliases = list(config.get("models", {}))
     table = config.get("council", {})
-    known = {"stages", "routes", "quorum", "minutes", "journal", "writer", "reviewer", "sorter"}
+    known = {"stages", "routes", "quorum", "minutes", "journal"}
+    known |= {"writer", "reviewer", "run_examples", "sorter"}
     if not aliases or not isinstance(table, dict) or not set(table) <= known:
         raise ValueError(f"Expected [models] and only {sorted(known)} in [council]")
 
@@ -61,6 +63,8 @@ def load(path):
         raise ValueError("Expected a positive quorum")
     if type(minutes) not in (int, float) or not 0 <= minutes <= 10**5:
         raise ValueError("Expected minutes of zero or more")
+    if type(run_examples := table.get("run_examples", False)) is not bool:
+        raise ValueError("Expected run_examples to be true or false")
     journal = table.get("journal")
     if journal is not None and (not isinstance(journal, str) or not journal.strip()):
         raise ValueError("Expected journal to be a file name")
@@ -72,6 +76,7 @@ def load(path):
         ),
         writer=alias("writer", aliases[0]),
         reviewer=alias("reviewer", None),
+        run_examples=run_examples,
         sorter=alias("sorter", aliases[0]),
         routes={k: _stages(f"routes.{k}", v, aliases) for k, v in routes.items()},
         quorum=quorum,

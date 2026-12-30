@@ -15,6 +15,10 @@ MODULES = frozenset(
     "math cmath itertools functools collections fractions decimal datetime calendar "
     "statistics heapq bisect random re copy time".split()
 )
+# Harmless modules that a finished program may use besides those offered for calculations.
+LIBRARY = MODULES | frozenset(
+    "typing string operator dataclasses enum abc numbers textwrap unicodedata".split()
+)
 _BANNED = frozenset(
     "open exec eval compile input breakpoint help exit quit globals locals vars dir "
     "getattr setattr delattr memoryview".split()
@@ -83,6 +87,51 @@ def run(source, seconds=10):
     """Execute a program that prints its result. Returns (stdout or None, status)."""
     if reason := check(source):
         return None, reason
+    return _execute(source, seconds)
+
+
+def failures(source, asserts, seconds=10):
+    """Run `assert call == expected` lines against a program. Return a list of remarks.
+
+    None means nothing could be checked. Other statements among the lines are ignored.
+    """
+    try:
+        tree = ast.parse(asserts)
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return None
+    pairs = [
+        (ast.unparse(node.test.left), ast.unparse(node.test.comparators[0]))
+        for node in tree.body
+        if isinstance(node, ast.Assert)
+        and isinstance(node.test, ast.Compare)
+        and len(node.test.ops) == 1
+        and isinstance(node.test.ops[0], (ast.Eq, ast.Is))
+    ][:12]
+    if not pairs or check("\n".join(f"{a}\n{b}" for a, b in pairs), LIBRARY):
+        return None
+    if reason := check(source, LIBRARY):
+        return None if reason != "syntax" else ["The program has a syntax error."]
+    tests = [
+        f"try:\n _got = {call}\n _ok = _got == {expected}\n"
+        f"except Exception as _error:\n _got, _ok = _error, False\n"
+        f"print('_check', {number}, int(_ok), repr(_got)[:200])"
+        for number, (call, expected) in enumerate(pairs)
+    ]
+    output, status = _execute("\n".join([source, *tests]), seconds)
+    if output is None:
+        return [f"Running the examples from the request failed: {status}."]
+    remarks = []
+    for line in output.splitlines():
+        mark, _, rest = line.partition(" ")
+        if mark == "_check":
+            number, ok, got = rest.split(" ", 2)
+            if ok == "0":
+                call, expected = pairs[int(number)]
+                remarks.append(f"{call} must give {expected}, but the program gives {got}")
+    return remarks
+
+
+def _execute(source, seconds):
     with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryFile() as out:
         env = {k: os.environ[k] for k in ("SYSTEMROOT", "WINDIR") if k in os.environ}
         try:

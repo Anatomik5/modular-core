@@ -15,7 +15,8 @@ from modular_core.assistant import SORT, describe, render
 from modular_core.server import make, split
 from modular_core.session import Cancelled, Journal, Session
 from modular_core.team import Team
-from modular_core.writing import DRAFT, REVIEW, REVISE, compose
+from modular_core.council.sandbox import failures
+from modular_core.writing import DRAFT, EXAMPLES, REVIEW, REVISE, compose
 
 
 class Pool:
@@ -193,6 +194,38 @@ class Writing(unittest.TestCase):
         pool = Pool({DRAFT: "one", REVIEW: "Bad.", REVISE: OSError()})
         self.assertEqual(compose(pool, "r", "a", "b")["answer"], "one")
         self.assertIsNone(compose(Pool({DRAFT: OSError()}), "r", "a", "b")["answer"])
+
+
+class TestRuns(unittest.TestCase):
+    wrong = "def double(x):\n    return x + x + (x > 2)"
+    right = "```python\ndef double(x):\n    return 2 * x\n```"
+    asserts = "assert double(2) == 4\nassert double(3) == 6"
+
+    def test_failures_name_the_difference(self):
+        self.assertEqual(
+            failures(self.wrong, self.asserts), ["double(3) must give 6, but the program gives 7"]
+        )
+        self.assertEqual(failures(self.wrong, "assert double(1) == 2"), [])
+        self.assertEqual(len(failures(self.wrong, "assert double() == 2")), 1)
+        self.assertEqual(len(failures("while True: pass\ndef f(): 1", "assert f() == 2", 1)), 1)
+        for nothing in ("NONE", "print(1)", "assert open('x') == 1", "not python"):
+            self.assertIsNone(failures(self.wrong, nothing))
+
+    def test_repair_is_kept_only_if_it_helps(self):
+        for repaired, answer in ((self.right, self.right), ("def double(x): return 0", self.wrong)):
+            with self.subTest(repaired=repaired):
+                pool = Pool({DRAFT: self.wrong, EXAMPLES: self.asserts, REVISE: repaired})
+                result = compose(pool, "r", "a", examples=True)
+                self.assertEqual(result["answer"], answer)
+                self.assertEqual(result["examples_pass"], answer == self.right)
+
+    def test_text_and_missing_examples_fall_back_to_the_reviewer(self):
+        pool = Pool({DRAFT: "a poem", REVIEW: "OK"})
+        compose(pool, "r", "a", "b", examples=True)
+        self.assertEqual([c[1] for c in pool.calls], [DRAFT, REVIEW])
+        pool = Pool({DRAFT: self.wrong, EXAMPLES: "NONE", REVIEW: "OK"})
+        compose(pool, "r", "a", "b", examples=True)
+        self.assertEqual([c[1] for c in pool.calls], [DRAFT, EXAMPLES, REVIEW])
 
 
 class Server(unittest.TestCase):

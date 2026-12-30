@@ -1,4 +1,4 @@
-"""Trial 07: does sorting questions save work, and does a reviewer improve long answers?
+"""Trial 07: does sorting save work, and what improves long answers: a reviewer or a test run?
 
 python -m benchmarks.trial07 sort --server S four=a.gguf
 python -m benchmarks.trial07 long_dev|long_final --server S four=a.gguf gemma=b.gguf
@@ -7,6 +7,7 @@ python -m benchmarks.trial07 report
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import re
 import subprocess
@@ -17,7 +18,7 @@ import threading
 from modular_core.assistant import SORT
 from modular_core.council import sandbox
 from modular_core.team import KINDS
-from modular_core.writing import CAPS, DRAFT, REVIEW, REVISE, clean, review_prompt, revise_prompt
+from modular_core.writing import compose
 
 from . import council
 from .council_report import replay, sign_test
@@ -29,9 +30,6 @@ GENERAL = [BOTH, THINK, SECOND]
 ROUTES = {"code": [BOTH, SECOND, THINK], "fact": [BOTH, SECOND, THINK]}
 KIND_OF = dict(math="compute", counting="compute", time="compute", logic="logic", code="code",
                general="fact", function="text", text="text")
-MODULES = sandbox.MODULES | set(
-    "typing string operator dataclasses enum abc numbers textwrap unicodedata".split()
-)
 
 
 def rows(name):
@@ -77,35 +75,42 @@ def sort(server, models):
     batch("sort", server, models["four"], [(t["id"], "sort", SORT, t["question"], 16) for t in items])
 
 
+class Recorder:
+    """Has the `complete` of a model pool. Replays recorded replies and notes missing ones."""
+
+    def __init__(self, split):
+        self.replies = rows(split)
+        self.missing = {}
+
+    def complete(self, alias, system, prompt, max_tokens):
+        key = hashlib.sha256(json.dumps([alias, system, prompt, max_tokens]).encode()).hexdigest()
+        if row := self.replies.get((key, alias)):
+            return row
+        self.missing.setdefault(alias, {})[key] = (key, alias, system, prompt, max_tokens)
+        raise RuntimeError("not recorded yet")
+
+
+# Every arm uses the product code, so the trial measures exactly what ships.
+ARMS = {
+    "draft": dict(),
+    "review by gemma": dict(reviewer="gemma"),
+    "review by four": dict(reviewer="four"),
+    "test run": dict(examples=True),
+}
+
+
 def write(split, server, models):
-    """Draft once, then let each reviewer cause its own revision by the same writer."""
+    """Request whatever replies the arms still miss until all of them can be replayed."""
     items = council.tasks(f"study07/{split}")
-    drafts = [(t["id"], "draft", DRAFT, t["question"], CAPS["draft"]) for t in items]
-    batch(split, server, models["four"], drafts)
-    found = rows(split)
-    whole = [t for t in items if found[t["id"], "draft"]["stop"] == "eos"]
-    for reviewer in ("four", "gemma"):
-        batch(split, server, models[reviewer], [
-            (t["id"], f"review-{reviewer}", REVIEW,
-             review_prompt(t["question"], found[t["id"], "draft"]["text"]), CAPS["review"])
-            for t in whole
-        ])
-    found = rows(split)
-    batch(split, server, models["four"], [
-        (t["id"], f"revise-{who}", REVISE,
-         revise_prompt(t["question"], found[t["id"], "draft"]["text"], review["text"]),
-         CAPS["revise"])
-        for who in ("four", "gemma") for t in whole
-        if (review := found[t["id"], f"review-{who}"])["stop"] == "eos" and clean(review["text"])
-    ])
-
-
-def final_text(found, key, reviewer=None):
-    """The same rule as modular_core.writing.compose."""
-    revised = found.get((key, f"revise-{reviewer}"))
-    if revised and revised["stop"] == "eos" and revised["text"].strip():
-        return revised["text"]
-    return found[key, "draft"]["text"]
+    while True:
+        recorder = Recorder(split)
+        for task in items:
+            for options in ARMS.values():
+                compose(recorder, task["question"], "four", **options)
+        if not recorder.missing:
+            return
+        for alias, jobs in recorder.missing.items():
+            batch(split, server, models[alias], list(jobs.values()))
 
 
 _RUNNER = """import json, sys
@@ -130,7 +135,7 @@ def grade(task, text):
         blocks = sandbox._BLOCK.findall(text) or [text]
         wanted = (name[1] or name[2]) if name else ""
         code = next((b for b in blocks if f"def {wanted}" in b), blocks[-1])
-        if reason := sandbox.check(code, MODULES):
+        if reason := sandbox.check(code, sandbox.LIBRARY):
             return f"refused: {reason}"
     data = json.dumps(dict(group=task["group"], check=task["check"], text=text, code=code))
     with tempfile.TemporaryDirectory() as folder:
@@ -153,23 +158,26 @@ def compare(name, new, old):
 
 
 def report_long(split, verbose=False):
-    items, found = council.tasks(f"study07/{split}"), rows(split)
+    items, recorder = council.tasks(f"study07/{split}"), Recorder(split)
     grades = {}
-    for arm in (None, "four", "gemma"):
-        reasons = {t["id"]: grade(t, final_text(found, t["id"], arm)) for t in items}
+    for arm, options in ARMS.items():
+        made = {t["id"]: compose(recorder, t["question"], "four", **options) for t in items}
+        if recorder.missing:
+            return print("incomplete")
+        reasons = {t["id"]: grade(t, made[t["id"]]["answer"] or "") for t in items}
         grades[arm] = {i: r is None for i, r in reasons.items()}
         by = " ".join(
             f"{g}={sum(grades[arm][t['id']] for t in items if t['group'] == g)}"
             for g in ("function", "text")
         )
-        changed = sum((t["id"], f"revise-{arm}") in found for t in items)
+        changed = sum(m["revised"] for m in made.values())
         refused = sum((r or "").startswith("refused") for r in reasons.values())
-        print(f"{'draft' if arm is None else 'review by ' + arm:18}"
-              f"{sum(grades[arm].values())}/{len(items)}  {by}  revised={changed} refused={refused}")
+        print(f"{arm:18}{sum(grades[arm].values())}/{len(items)}  {by}"
+              f"  revised={changed} refused={refused}")
         if verbose:
             print(*(f"   {i}: {r}" for i, r in reasons.items() if r), sep="\n")
-    compare("review by gemma vs draft", grades["gemma"], grades[None])
-    compare("review by four vs draft", grades["four"], grades[None])
+    for arm in list(ARMS)[1:]:
+        compare(f"{arm} vs draft", grades[arm], grades["draft"])
 
 
 def report_short():
