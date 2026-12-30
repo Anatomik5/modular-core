@@ -1,0 +1,33 @@
+# Trial 07 · Do routes save work, and does a reviewer improve long answers?
+
+Fixed before any inference on `short.json` and `long_final.json`. An independent author wrote the questions and the checks. The implementer has not read them. `long_dev.json` is open and used for tuning the writing prompts only.
+
+SHA-256:
+
+- `short.json` `@SHORT@`
+- `long_final.json` `@LONG@`
+
+Models, files, engine, temperature 0 and seed 36 are those of trial 06: Qwen3.5 4B (`four`) and Gemma 3 4B (`gemma`), Q4_K_M, CPU.
+
+## Part A. Routes
+
+60 short questions. `four` first sorts each question into compute, code, logic, fact or text.
+
+- **General plan:** both methods of `four`, then its thinking, then both methods of `gemma`.
+- **Routed plan:** the same, but for questions sorted as code or fact `gemma` comes before thinking. This order was chosen on trial 06 data, where it kept the score and spent fewer tokens.
+
+Recommend the routes only if both hold: the routed plan loses at most one question more than it wins, and it spends at least 10% fewer tokens. Also report how often sorting is right, on these questions and on the 40 long ones.
+
+## Part B. Reviewer
+
+40 long tasks: 20 Python functions checked by hidden tests and 20 texts with several requirements checked by a program. A task counts only if everything passes.
+
+- **Draft:** the first answer of `four`.
+- **Cross review (primary):** `gemma` lists violations, `four` revises. No remarks or an incomplete revision keep the draft.
+- **Self review (secondary):** the same with `four` as the reviewer.
+
+Recommend a reviewer only if it wins more tasks than it loses with an exact two-sided sign test p < 0.05. If it wins more without reaching that, call the result unproven and leave it off. If neither qualifies, the draft stays the default.
+
+## Rules
+
+No retries, exclusions or changes after the first score. An answer key or check found wrong later is disclosed with both scores. Interrupted jobs resume without repeating finished answers. Scores are read after both parts are complete. 60 and 40 tasks can only show large effects.

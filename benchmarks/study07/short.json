@@ -1,0 +1,529 @@
+[
+ {
+  "id": "s01",
+  "group": "math",
+  "lang": "en",
+  "question": "Printer A prints 40 pages per minute and printer B prints 25 pages per minute. They start together on a job of 1436 pages. After 12 minutes printer A jams and prints nothing for the next 8 minutes, while B keeps working. Then A resumes, but only at 80% of its original speed, and both print until the job is done. How many minutes after the start is the job finished?",
+  "answer": 28,
+  "kind": "number"
+ },
+ {
+  "id": "s02",
+  "group": "math",
+  "lang": "en",
+  "question": "Nora borrows $2000. At the end of every month 1.5% interest on the current balance is added to the debt, and immediately after that she pays $300. How many dollars does she still owe right after her fourth payment? Do not round intermediate results; round the final answer to two decimal places.",
+  "answer": 895.46,
+  "kind": "number"
+ },
+ {
+  "id": "s03",
+  "group": "math",
+  "lang": "en",
+  "question": "The digits of a three-digit number add up to 15. Its tens digit is one more than its units digit. If the digits are written in reverse order, the resulting number is 396 greater than the original one. What is the original number?",
+  "answer": 276,
+  "kind": "number"
+ },
+ {
+  "id": "s04",
+  "group": "math",
+  "lang": "en",
+  "question": "The average of 12 test scores is 71. When the single lowest and the single highest score are removed, the average of the remaining 10 scores is 72.5. The highest score is 41 points more than the lowest. What is the highest score?",
+  "answer": 84,
+  "kind": "number"
+ },
+ {
+  "id": "s05",
+  "group": "math",
+  "lang": "en",
+  "question": "A rectangular garden measures 18 m by 12 m. A path 1.5 m wide runs all the way around it on the outside, so that the outer edge of the path is also a rectangle. The path is covered with square tiles of 50 cm by 50 cm without gaps. The owner needs to have at least 5% more tiles than the path takes, and tiles are sold only in full boxes of 12. What is the smallest number of boxes to buy?",
+  "answer": 35,
+  "kind": "number"
+ },
+ {
+  "id": "s06",
+  "group": "math",
+  "lang": "ru",
+  "question": "Пять рабочих выполнили бы заказ за 12 дней. Все работают с одинаковой постоянной производительностью. Через 3 дня после начала двое рабочих ушли, а ещё через 4 дня к оставшимся присоединились 8 новых рабочих. Сколько всего дней от начала работы занял заказ?",
+  "answer": 10,
+  "kind": "number"
+ },
+ {
+  "id": "s07",
+  "group": "math",
+  "lang": "ru",
+  "question": "Из пункта А вниз по реке одновременно отправились катер и плот, который просто плывёт по течению. Катер прошёл 48 км до пункта Б за 3 часа, сразу повернул и прошёл обратный путь до А за 4 часа. Собственная скорость катера и скорость течения постоянны. На каком расстоянии от пункта А, в километрах, катер на обратном пути встретил плот?",
+  "answer": 12,
+  "kind": "number"
+ },
+ {
+  "id": "s08",
+  "group": "math",
+  "lang": "ru",
+  "question": "Собрали 25 кг свежих грибов. При чистке выбросили 12% их массы, а очищенные грибы высушили. В очищенных свежих грибах 90% воды по массе, в сушёных — 12% воды. Сушёные грибы разложили в пакеты ровно по 40 г. Сколько получилось полных пакетов?",
+  "answer": 62,
+  "kind": "number"
+ },
+ {
+  "id": "s09",
+  "group": "math",
+  "lang": "ru",
+  "question": "Книга дороже тетради на 380 рублей. Три книги и семь тетрадей вместе стоят 1640 рублей. Сколько рублей придётся заплатить за пять книг и четыре тетради, если на книги действует скидка 10%, а на тетради скидки нет?",
+  "answer": 2135,
+  "kind": "number"
+ },
+ {
+  "id": "s10",
+  "group": "math",
+  "lang": "ru",
+  "question": "Эскалатор равномерно движется вниз. Человек, который спускался по нему шагом с постоянной скоростью, насчитал до самого низа 60 своих шагов. Когда он спускался втрое быстрее, он насчитал 90 шагов. За один шаг он переходит ровно на одну ступеньку. Сколько шагов он сделал бы, спускаясь по неподвижному эскалатору?",
+  "answer": 120,
+  "kind": "number"
+ },
+ {
+  "id": "s11",
+  "group": "counting",
+  "lang": "en",
+  "question": "How many four-digit positive integers have digits that strictly increase from left to right (each digit is greater than the one before it) and add up to an even number?",
+  "answer": 66,
+  "kind": "number"
+ },
+ {
+  "id": "s12",
+  "group": "counting",
+  "lang": "en",
+  "question": "Three fair six-sided dice are rolled, and the three results are arranged in increasing order (equal results stand next to each other). What is the probability that the middle one is exactly 4? Give the answer as a fraction p/q in lowest terms.",
+  "answer": "13/54",
+  "kind": "number"
+ },
+ {
+  "id": "s13",
+  "group": "counting",
+  "lang": "en",
+  "question": "Nine people, among them Ann and Bob, are divided into three teams of three. The teams have no names or numbers, so only who is together with whom matters. In how many ways can this be done if Ann and Bob must be on the same team?",
+  "answer": 70,
+  "kind": "number"
+ },
+ {
+  "id": "s14",
+  "group": "counting",
+  "lang": "en",
+  "question": "What is the smallest positive integer that is divisible by 5 and has exactly 14 positive divisors (1 and the number itself are counted as divisors)?",
+  "answer": 320,
+  "kind": "number"
+ },
+ {
+  "id": "s15",
+  "group": "counting",
+  "lang": "en",
+  "question": "How many strings of length 10 consisting only of the characters 0 and 1 contain neither 000 nor 111 as a block of consecutive characters? Strings may begin with 0.",
+  "answer": 178,
+  "kind": "number"
+ },
+ {
+  "id": "s16",
+  "group": "counting",
+  "lang": "ru",
+  "question": "У скольких целых чисел от 1 до 500 включительно сумма цифр делится на 5?",
+  "answer": 100,
+  "kind": "number"
+ },
+ {
+  "id": "s17",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Из чисел от 1 до 10 наугад выбирают три разных числа. Какова вероятность, что их произведение делится на 10? Ответ дайте несократимой дробью вида p/q.",
+  "answer": "29/60",
+  "kind": "number"
+ },
+ {
+  "id": "s18",
+  "group": "counting",
+  "lang": "ru",
+  "question": "Сколькими способами можно набрать сумму ровно 50 рублей монетами по 2, 5 и 10 рублей? Монет каждого вида сколько угодно, использовать все виды не обязательно, порядок монет не важен.",
+  "answer": 21,
+  "kind": "number"
+ },
+ {
+  "id": "s19",
+  "group": "counting",
+  "lang": "ru",
+  "question": "На полку в один ряд ставят 7 разных книг: 3 учебника и 4 романа. Сколькими способами это можно сделать, чтобы все четыре романа стояли подряд, а крайней слева книгой был учебник?",
+  "answer": 432,
+  "kind": "number"
+ },
+ {
+  "id": "s20",
+  "group": "counting",
+  "lang": "ru",
+  "question": "В тёмном ящике лежат 12 красных, 9 синих, 7 зелёных и 3 белых шарика. Какое наименьшее число шариков надо вынуть не глядя, чтобы среди вынутых наверняка нашлось не меньше пяти шариков одного цвета?",
+  "answer": 16,
+  "kind": "number"
+ },
+ {
+  "id": "s21",
+  "group": "time",
+  "lang": "en",
+  "question": "How many times do the hour hand and the minute hand of an ordinary 12-hour clock form an exact right angle from 1:00 p.m. to 9:00 p.m. of the same day? Both hands move continuously. Moments exactly at the start or at the end of this period count too.",
+  "answer": 15,
+  "kind": "number"
+ },
+ {
+  "id": "s22",
+  "group": "time",
+  "lang": "en",
+  "question": "A leap year begins on a Thursday (1 January is a Thursday). What day of the week is 1 December of that same year? Answer with the English name of the day.",
+  "answer": [
+   "wednesday"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s23",
+  "group": "time",
+  "lang": "en",
+  "question": "A conference day starts at 9:40 and consists of six talks of 35 minutes each. There is a 10-minute break between consecutive talks, except that after the third talk there is a 50-minute lunch instead of the break. At what time does the last talk end? Answer only with the time in 24-hour HH:MM format.",
+  "answer": [
+   "14:40"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s24",
+  "group": "time",
+  "lang": "en",
+  "question": "A loan of a museum painting starts on 19 November 2027 and the painting must be returned exactly 100 days later (one day later would be 20 November 2027). On what date must it be returned? Use the Gregorian calendar and answer only with the date in the format YYYY-MM-DD.",
+  "answer": [
+   "2028-02-27"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s25",
+  "group": "time",
+  "lang": "en",
+  "question": "A red lamp flashes every 8 seconds and a green lamp flashes every 14 seconds. Both flash together at second 0. At how many different moments from second 0 to second 600, both ends included, does at least one lamp flash? A moment when both flash is counted once.",
+  "answer": 108,
+  "kind": "number"
+ },
+ {
+  "id": "s26",
+  "group": "time",
+  "lang": "ru",
+  "question": "Электронные часы показывают время в формате ЧЧ:ММ от 00:00 до 23:59, всегда четырьмя цифрами. Сколько раз за сутки на них появляется время, у которого сумма всех четырёх цифр равна 6? Каждая минута — одно показание.",
+  "answer": 62,
+  "kind": "number"
+ },
+ {
+  "id": "s27",
+  "group": "time",
+  "lang": "ru",
+  "question": "Сколько раз за период с 1 января 2025 года по 31 декабря 2027 года включительно 13-е число месяца приходится на пятницу? Подсказка: 1 января 2025 года — среда.",
+  "answer": 5,
+  "kind": "number"
+ },
+ {
+  "id": "s28",
+  "group": "time",
+  "lang": "ru",
+  "question": "Парковка стоит 120 рублей за первые два часа (даже если машина стояла меньше), а затем 70 рублей за каждый начатый следующий час. Машина въехала в 14:35 и выехала в 21:10 того же дня. Сколько рублей нужно заплатить?",
+  "answer": 470,
+  "kind": "number"
+ },
+ {
+  "id": "s29",
+  "group": "time",
+  "lang": "ru",
+  "question": "Аня ходит в бассейн каждые 6 дней (то есть через 6 дней после предыдущего раза), Боря — каждые 8 дней, Вера — каждые 9 дней. Во вторник они были в бассейне все трое. Через сколько дней после этого вторника они впервые окажутся там все трое в воскресенье?",
+  "answer": 432,
+  "kind": "number"
+ },
+ {
+  "id": "s30",
+  "group": "time",
+  "lang": "ru",
+  "question": "От дома до станции Ире идти 12 минут. Первая электричка отходит в 6:05, следующие — каждые 17 минут. Электричка едет 48 минут, затем Ира 9 минут идёт до работы. На работе надо быть не позже 9:30. Сесть в электричку можно, даже если прийти на станцию в самую минуту её отхода. В какое самое позднее время Ира может выйти из дома? Ответьте только временем в формате ЧЧ:ММ.",
+  "answer": [
+   "08:09",
+   "8:09"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s31",
+  "group": "logic",
+  "lang": "en",
+  "question": "Five houses stand in a row, numbered 1 to 5 from left to right, and each is painted a different colour: blue, green, red, white or yellow. The green house is immediately to the right of the white house. The red house is at neither end of the row. The blue house is somewhere to the left of the red house. The yellow house is not next to the red house and is not house 1. What colour is house 3? Answer with one word.",
+  "answer": [
+   "white"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s32",
+  "group": "logic",
+  "lang": "en",
+  "question": "Seven cards lie on a table. Every card has a letter on one side and a number on the other. The visible sides show: E, T, R, 6, 9, 3, 8. Someone claims about these seven cards: \"If a card has a consonant on one side, then it has an odd number on the other side.\" What is the smallest number of cards you must turn over to find out for certain whether the claim is true, whatever is on the hidden sides?",
+  "answer": 4,
+  "kind": "number"
+ },
+ {
+  "id": "s33",
+  "group": "logic",
+  "lang": "en",
+  "question": "A ring is hidden in exactly one of four boxes, A, B, C and D. Box A says: \"The ring is in box B or box D.\" Box B says: \"The ring is not in this box.\" Box C says: \"The ring is in box A.\" Box D says: \"The ring is in box C.\" Exactly one of these four statements is true. In which box is the ring? Answer with one letter.",
+  "answer": [
+   "b"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s34",
+  "group": "logic",
+  "lang": "en",
+  "question": "Suppose all of these are true: every glim is a tram; no tram is a vork; some vorks are pells. Which one of the following statements must then be true?\nA) No pell is a glim.\nB) Some pells are not glims.\nC) Some pells are trams.\nD) Every pell is a vork.\nAnswer with one letter.",
+  "answer": [
+   "b"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s35",
+  "group": "logic",
+  "lang": "en",
+  "question": "Six teams played a tournament in which every team met every other team exactly once. A win was worth 3 points, a draw 1 point to each of the two teams, and a loss 0 points. At the end the six teams had 38 points in total. How many matches ended in a draw?",
+  "answer": 7,
+  "kind": "number"
+ },
+ {
+  "id": "s36",
+  "group": "logic",
+  "lang": "ru",
+  "question": "В один ряд стоят 7 человек. Каждый из них либо рыцарь, который всегда говорит правду, либо лжец, который всегда лжёт. Самый левый сказал: «Лжецов среди нас меньше трёх». Каждый из остальных шести сказал: «Мой сосед слева — лжец». Сколько рыцарей стоит в ряду?",
+  "answer": 3,
+  "kind": "number"
+ },
+ {
+  "id": "s37",
+  "group": "logic",
+  "lang": "ru",
+  "question": "С понедельника по пятницу сдают пять экзаменов, по одному в день: алгебру, биологию, историю, физику и химию. Физику сдают ровно через два дня после химии (например, химия в понедельник, физика в среду). Историю сдают раньше биологии (не обязательно накануне). Алгебра не в понедельник и не в пятницу. Биология и алгебра не в соседние дни. История не в понедельник. Какой экзамен сдают в четверг? Ответьте одним словом в именительном падеже.",
+  "answer": [
+   "история",
+   "историю"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s38",
+  "group": "logic",
+  "lang": "ru",
+  "question": "Про задуманное двузначное число сделали пять утверждений: 1) оно делится на 6; 2) оно делится на 7; 3) оно больше 60; 4) сумма его цифр равна 12; 5) цифра единиц больше цифры десятков. Верны ровно четыре утверждения из пяти. Какое число задумано?",
+  "answer": 84,
+  "kind": "number"
+ },
+ {
+  "id": "s39",
+  "group": "logic",
+  "lang": "ru",
+  "question": "Коля, Лена, Маша, Никита и Олег решали, кто пойдёт в поход. Известно: если пошёл Коля, то пошла и Лена; из Лены и Маши пошла ровно одна; если пошёл Никита, то пошёл и Коля; пошёл хотя бы один человек из пары Маша и Никита; Олег пошёл тогда и только тогда, когда не пошёл Коля; Никита и Лена вместе не ходили. Сколько человек из пятерых пошло в поход?",
+  "answer": 2,
+  "kind": "number"
+ },
+ {
+  "id": "s40",
+  "group": "logic",
+  "lang": "ru",
+  "question": "В семье есть дочь Соня и сын Миша. У Сони братьев вдвое больше, чем сестёр, а у Миши братьев на одного больше, чем сестёр. Все дети в семье — родные братья и сёстры. Сколько всего детей в семье?",
+  "answer": 10,
+  "kind": "number"
+ },
+ {
+  "id": "s41",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\nx = [1, 2, 3, 4]\ny = x\nx = x + [5]\ny += [6]\nx[0] = 10\nprint(sum(x) * 10 - sum(y))",
+  "answer": 224,
+  "kind": "number"
+ },
+ {
+  "id": "s42",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\nwords = [\"pear\", \"fig\", \"apple\", \"kiwi\", \"plum\"]\nwords.sort(key=lambda w: (len(w), w[-1]))\nprint(\"\".join(w[0] for w in words))\n\nAnswer with the printed string only.",
+  "answer": [
+   "fkppa"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s43",
+  "group": "code",
+  "lang": "en",
+  "question": "What does this Python 3 program print?\n\ndef gen(n):\n    while n > 1:\n        yield n\n        n = n // 2 if n % 2 == 0 else 3 * n + 1\n\nprint(sum(v for v in gen(11) if v % 2))",
+  "answer": 46,
+  "kind": "number"
+ },
+ {
+  "id": "s44",
+  "group": "code",
+  "lang": "en",
+  "question": "What number does this JavaScript program print?\n\nconst a = [3, 20, 100, 9];\na.sort();\nconsole.log(a[0] + a[1] * 2 - a[3]);",
+  "answer": 131,
+  "kind": "number"
+ },
+ {
+  "id": "s45",
+  "group": "code",
+  "lang": "en",
+  "question": "These SQL statements are run in SQLite. What single number does the final SELECT return?\n\nCREATE TABLE s(city TEXT, amt INT);\nINSERT INTO s VALUES ('A',10),('A',30),('B',25),('B',NULL),('C',40),('C',5),('D',NULL),('E',70);\nSELECT SUM(m) FROM (\n  SELECT AVG(amt) AS m\n  FROM s\n  GROUP BY city\n  HAVING COUNT(*) > 1\n);",
+  "answer": 67.5,
+  "kind": "number"
+ },
+ {
+  "id": "s46",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\na = {x % 4: x for x in range(3, 12)}\nprint(sum(a.values()) + len(a) * a[1])",
+  "answer": 74,
+  "kind": "number"
+ },
+ {
+  "id": "s47",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\nclass A:\n    n = 1\n\n    def inc(self, k):\n        self.n += k\n        return A.n\n\np, q = A(), A()\np.inc(4)\nA.n = 3\nq.inc(2)\nprint(p.n * 10 + q.n + p.inc(1))",
+  "answer": 58,
+  "kind": "number"
+ },
+ {
+  "id": "s48",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\nk = 0\nfor i in range(2, 20):\n    for j in range(2, i):\n        if i % j == 0:\n            break\n    else:\n        k += i % 4\nprint(k)",
+  "answer": 17,
+  "kind": "number"
+ },
+ {
+  "id": "s49",
+  "group": "code",
+  "lang": "ru",
+  "question": "Эти команды SQL выполнены в SQLite. Какое число вернёт последний запрос?\n\nCREATE TABLE t(a INTEGER, b INTEGER);\nINSERT INTO t VALUES (1,4),(2,2),(5,3),(6,NULL);\nUPDATE t SET a = b, b = a WHERE a <> b;\nDELETE FROM t WHERE b > 4;\nSELECT SUM(a) * 10 + COUNT(b) FROM t;",
+  "answer": 122,
+  "kind": "number"
+ },
+ {
+  "id": "s50",
+  "group": "code",
+  "lang": "ru",
+  "question": "Что выведет эта программа на Python 3?\n\nn = 53\nc = 0\nwhile n:\n    n &= n - 1\n    c += 1\nprint(c * (5 ^ 3) + (6 | 9) - (1 << 3))",
+  "answer": 31,
+  "kind": "number"
+ },
+ {
+  "id": "s51",
+  "group": "general",
+  "lang": "en",
+  "question": "A courier firm has four rules, and the first rule that applies decides. Rule 1: fragile parcels heavier than 5 kg go by truck. Rule 2: parcels to another city go by van, unless they are urgent. Rule 3: urgent parcels go by motorbike if they weigh at most 3 kg, and by taxi otherwise. Rule 4: everything else goes by bicycle. An urgent, fragile parcel of 4 kg has to go to another city. How does it travel? Answer with one word: truck, van, motorbike, taxi or bicycle.",
+  "answer": [
+   "taxi",
+   "by taxi"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s52",
+  "group": "general",
+  "lang": "en",
+  "question": "Which chemical element has the symbol W? Answer with its common English name, one word.",
+  "answer": [
+   "tungsten",
+   "wolfram"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s53",
+  "group": "general",
+  "lang": "en",
+  "question": "A flat metal plate has a round hole in the middle. The whole plate is heated evenly, and the metal expands when heated. What happens to the diameter of the hole? Answer with one word: increases, decreases or unchanged.",
+  "answer": [
+   "increases",
+   "increase"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s54",
+  "group": "general",
+  "lang": "en",
+  "question": "Exactly one letter of the 26-letter English alphabet does not appear in the English name of any of the 50 US states. Which letter is it? Answer with one letter.",
+  "answer": [
+   "q"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s55",
+  "group": "general",
+  "lang": "en",
+  "question": "Which is the only member state of the United Nations in Africa where Spanish is an official language? Answer with the country's common English name.",
+  "answer": [
+   "equatorial guinea"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s56",
+  "group": "general",
+  "lang": "ru",
+  "question": "В каком единственном из этих слов на месте пропуска пишется «нн»: серебря_ый, кожа_ый, стекля_ый, песча_ый, льня_ой? Ответьте одним словом, написав его полностью.",
+  "answer": [
+   "стеклянный"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s57",
+  "group": "general",
+  "lang": "ru",
+  "question": "Есть крылатое выражение о чьих-то конюшнях: так говорят о крайне загрязнённом месте или о сильно запущенных делах. По мифу, эти конюшни очистил Геракл. Как звали царя, которому они принадлежали? Ответьте одним словом — именем в именительном падеже.",
+  "answer": [
+   "авгий",
+   "авгий царь",
+   "царь авгий"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s58",
+  "group": "general",
+  "lang": "ru",
+  "question": "На чашках точных равноплечных весов лежат сплошной железный шар и сплошной деревянный шар, который заметно больше по объёму. В воздухе весы в равновесии. Весы накрыли стеклянным колпаком и откачали из-под него воздух. Какой шар после этого опустится? Ответьте одним словом: железный или деревянный.",
+  "answer": [
+   "деревянный",
+   "деревянный шар"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s59",
+  "group": "general",
+  "lang": "ru",
+  "question": "Какая крупная африканская река пересекает экватор дважды? Ответьте одним словом — названием реки в именительном падеже.",
+  "answer": [
+   "конго",
+   "река конго"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "s60",
+  "group": "general",
+  "lang": "ru",
+  "question": "На полке слева направо в ряд лежат: чашка, ключ, книга, лампа. Петя поменял местами два крайних предмета. Затем Маша взяла ключ и положила его на правый край, а остальные предметы сдвинулись, сохранив порядок. Затем Петя поменял местами два средних предмета. Какой предмет теперь второй слева? Ответьте одним словом в именительном падеже.",
+  "answer": [
+   "чашка"
+  ],
+  "kind": "text"
+ }
+]

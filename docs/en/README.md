@@ -25,17 +25,49 @@ Other questions need `llama-server` and at least one GGUF file. Copy the [exampl
 python -m modular_core "A box holds 46 cards. We remove 13 and add 5. How many are left?" --models models.local.toml
 ```
 
+Progress shows who answered what. To continue an interrupted question, repeat the command: finished attempts are kept in the journal.
+
 | Option | Effect |
 |---|---|
-| `--second second` | Call a second model if the first stays undecided |
 | `--quick` | Skip the slow thinking stage |
+| `--kind text` | Name the kind of question yourself: `compute`, `code`, `logic`, `fact` or `text` |
+| `--json` | Show every attempt |
 | `--no-exact` | Disable the exact calculators |
 
-`agreed` tells whether independent attempts matched. In trial 06, 47 of 48 agreed answers were correct, against 6 of 12 others. Check the answer yourself when it is `false`. `votes` shows who answered what, and how.
+If independent attempts do not agree, the program says so. In trial 06, 47 of 48 agreed answers were correct, against 6 of 12 others.
+
+## Connect a chat program
+
+```sh
+python -m modular_core --serve --models models.local.toml
+```
+
+Set the address `http://127.0.0.1:8080/v1` and the model `modular-core` in the chat program. Any program that can use an OpenAI-compatible server will do. No key is needed, any value works. The server answers only this computer.
+
+## Assemble your own team
+
+Models, the order of attempts and the time limit are set in `models.local.toml`. Use any number of models, they are loaded in turn:
+
+```toml
+[models]
+first = "./weights/qwen3.5-4b.gguf"
+second = "./weights/gemma3-4b.gguf"
+coder = "./weights/my-coder.gguf"
+
+[council]
+stages = [
+    ["first:reason", "coder:code"],
+    ["first:think"],
+    ["second:reason"],
+]
+minutes = 30
+```
+
+The next row of attempts starts only if the previous ones do not agree. [All settings](../../examples/models.example.toml)
 
 ## Good to know
 
-- Ask questions with one short, checkable answer. Comparing answers does not work for long texts.
+- Comparison works for short answers. Texts and programs are written by one model, so check them yourself.
 - Models are loaded in turn, so the largest one sets the memory requirement.
 - Model-written programs run with limits on time, memory and modules. This guards against mistakes, not attackers.
 - Thinking on a CPU can take tens of minutes.

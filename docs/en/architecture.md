@@ -8,7 +8,9 @@
 flowchart TD
     Q["Question"] --> E{"Recognized by an exact calculator?"}
     E -->|yes| A["Answer"]
-    E -->|no| S1["Model 1: program and reasoning"]
+    E -->|no| K{"What answer is needed?"}
+    K -->|long| W["Draft, optionally a review and a revision"] --> A
+    K -->|short| S1["Model 1: program and reasoning"]
     S1 -->|agree| A
     S1 -->|disagree| S2["Model 1: long thinking"]
     S2 -->|two votes| A
@@ -22,6 +24,11 @@ Members never see each other's answers. One member's error therefore cannot spoi
 
 | Path | Purpose |
 |---|---|
+| `modular_core/assistant.py` | The path of one question to its answer |
+| `modular_core/team.py` | The team read from the settings file |
+| `modular_core/session.py` | Time limit, cancellation, journal of finished attempts |
+| `modular_core/writing.py` | Drafting, reviewing and revising long answers |
+| `modular_core/server.py` | Connecting chat programs |
 | `modular_core/council/__init__.py` | Methods, plan and voting |
 | `modular_core/council/values.py` | Reducing answers to a comparable form |
 | `modular_core/council/sandbox.py` | Running model-written programs |
@@ -30,9 +37,9 @@ Members never see each other's answers. One member's error therefore cannot spoi
 
 ## Add your own part
 
-**A model.** Add a line to `[models]` in the settings file and name its alias in the plan.
+**A model.** Add a line to `[models]` in the settings file and name its alias in `stages`.
 
-**A plan.** Attempts in one stage are compared together. The next stage starts only on disagreement.
+**A plan.** Set `stages` for all questions or `[council.routes]` for one kind. Attempts in one stage are compared together. The next stage starts only on disagreement.
 
 **A method.** Add an entry to `METHODS`: instructions, a token cap and a function that reads the answer from the text.
 
@@ -56,6 +63,12 @@ print(result["answer"], result["agreed"])
 ```
 
 Another engine works if it has a method `complete(alias, system, prompt, max_tokens, *, temperature, seed, thinking)` that returns a dictionary with `text`, `tokens` and `stop` (`eos` or `limit`).
+
+## Journal and server
+
+The journal holds model replies as plain text. Questions are stored only as hashes, but a reply may restate them. An entry is reused while the question, the model file and the parameters stay the same. Delete the file to forget everything.
+
+The server accepts only local connections and refuses pages from other sites. Questions are solved one at a time. Closing the chat during a streamed reply stops the work. The last 6000 bytes of a long conversation are taken into account.
 
 ## Running models
 
