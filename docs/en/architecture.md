@@ -72,8 +72,8 @@ The server accepts only local connections and refuses pages from other sites. Qu
 
 ## Running models
 
-One server runs at a time. It is reachable only from this computer, on a random port with a temporary key. The GPU is disabled. Before loading, the runtime checks that memory suffices for the weights plus the `workspace_mib` reserve.
+One server runs at a time. It is reachable only from this computer, on a random port with a temporary key. The graphics card is off until `[settings]` has `gpu = true`. Then llama.cpp puts as many layers into video memory as fit and leaves the rest to the processor. Before loading, the runtime checks that memory suffices for the weights plus the `workspace_mib` reserve.
 
-On Windows this reserve is also a hard limit, and CPU use is capped at 50%. Linux and macOS have no such limits, and `threads` controls the load. Linux was tested with real models. On Windows this version has only been checked by unit tests, and it has not been run on macOS.
+On Windows this reserve is also a hard limit when the model runs without a graphics card, and CPU use is capped at 50%. Linux and macOS have no such limits, and `threads` controls the load. Linux was tested with real models. On Windows this version has only been checked by unit tests, and it has not been run on macOS.
 
 The [example](../../examples/models.example.toml) describes every setting and its default.

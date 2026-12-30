@@ -48,21 +48,22 @@ def _port():
         return sock.getsockname()[1]
 
 
-def _environment(server, credential):
+def _environment(server, credential, gpu=False):
     windows = os.name == "nt"
     keep = ("SYSTEMROOT", "WINDIR", "TEMP", "TMP") if windows else ("HOME", "TMPDIR")
     env = {key: os.environ[key] for key in keep if key in os.environ}
     system = [str(Path(env["SYSTEMROOT"]) / "System32")] if windows else ["/usr/bin", "/bin"]
     env.update(
         PATH=os.pathsep.join([str(server.parent), *system]),
-        CUDA_VISIBLE_DEVICES="-1",
         LLAMA_ARG_REPACK="0",
         LLAMA_API_KEY=credential,
     )
+    if not gpu:
+        env["CUDA_VISIBLE_DEVICES"] = "-1"
     return env
 
 
-def _launch(server, model, port, identifier, credential, context, threads, workspace):
+def _launch(server, model, port, identifier, credential, context, threads, workspace, gpu=False):
     windows = os.name == "nt"
     runnable = server.suffix.lower() == ".exe" if windows else os.access(server, os.X_OK)
     if not server.is_file() or not runnable:
@@ -70,15 +71,25 @@ def _launch(server, model, port, identifier, credential, context, threads, works
     with model.open("rb") as file:
         if file.read(4) != b"GGUF":
             raise ValueError("Missing GGUF file signature")
-        limits.check_memory(os.fstat(file.fileno()).st_size, workspace)
+        size = os.fstat(file.fileno()).st_size
+        # On a graphics card the weights leave main memory, so only the working space must fit.
+        limits.check_memory(0 if gpu else size, workspace)
 
+    # llama.cpp puts as many layers as fit on the card and keeps the rest on the processor.
+    # Small batches save memory on a processor but would slow a card down.
+    place = (
+        ["--fit", "on"]
+        if gpu
+        else "--device none -ngl 0 --no-op-offload --fit off -b 64 -ub 16".split()
+    )
     args = [
         sys.executable,
         "-I",
         "-S",
         "-B",
         str(Path(limits.__file__).resolve()),
-        str(workspace),
+        # The driver counts video memory towards the process, so a cap would stop the model.
+        "0" if gpu else str(workspace),
         str(server),
         "-m",
         str(model),
@@ -89,13 +100,7 @@ def _launch(server, model, port, identifier, credential, context, threads, works
         "--port",
         str(port),
         "--offline",
-        "--device",
-        "none",
-        "-ngl",
-        "0",
-        "--no-op-offload",
-        "--fit",
-        "off",
+        *place,
         "-t",
         str(threads),
         "-tb",
@@ -109,10 +114,6 @@ def _launch(server, model, port, identifier, credential, context, threads, works
         "0",
         "--no-webui",
         "--jinja",  # The model's own template switches its thinking mode per request.
-        "-b",
-        "64",
-        "-ub",
-        "16",
         "--ctx-checkpoints",
         "0",
         "--threads-http",
@@ -127,7 +128,7 @@ def _launch(server, model, port, identifier, credential, context, threads, works
         detached = {"creationflags": subprocess.CREATE_NO_WINDOW}
     return subprocess.Popen(
         args,
-        env=_environment(server, credential),
+        env=_environment(server, credential, gpu),
         cwd=server.parent,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
@@ -178,6 +179,7 @@ class LocalModels:
         prompt_bytes=24576,
         timeout=3600,
         workspace_mib=2048,
+        gpu=False,
     ):
         self._server = server
         self._models = dict(models)
@@ -189,6 +191,9 @@ class LocalModels:
         self._workspace = 1024**2 * _number(
             "workspace_mib", workspace_mib, *_SETTINGS["workspace_mib"]
         )
+        if type(gpu) is not bool:
+            raise ValueError("Expected gpu to be true or false")
+        self._gpu = gpu
         if max_tokens >= context:
             raise ValueError("Expected max_tokens below context")
         self._lock = threading.RLock()
@@ -204,7 +209,7 @@ class LocalModels:
         config.pop("council", None)  # Read by modular_core.team.
         if set(config) != {"server", "models"} or not isinstance(config["models"], dict):
             raise ValueError("Specify server and a [models] table")
-        if not isinstance(settings, dict) or not set(settings) <= set(_SETTINGS):
+        if not isinstance(settings, dict) or not set(settings) <= {*_SETTINGS, "gpu"}:
             raise ValueError("Unknown entry in [settings]")
         models = config["models"]
         if not models or any(
@@ -224,9 +229,24 @@ class LocalModels:
             raise ValueError(f"No such file: {self._server}")
         if not path.is_file():
             raise ValueError(f"No such file: {path}")
+        if self._gpu and not self._cards():
+            raise ValueError("This llama-server build sees no graphics card. A CUDA build is needed")
         started = time.monotonic()
         self.complete(alias, "Reply with one word.", "Say: ready", 8)
         return time.monotonic() - started
+
+    def _cards(self):
+        """Names of the graphics cards that the server can use."""
+        done = subprocess.run(
+            [str(self._server), "--list-devices"],
+            env=_environment(self._server, "none", True),
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            errors="replace",
+            timeout=60,
+        )
+        return re.findall(r"^\s+((?:CUDA|Vulkan|ROCm|SYCL|MTL|Metal)\d*): ", done.stdout, re.M)
 
     @property
     def aliases(self):
@@ -236,7 +256,7 @@ class LocalModels:
         """Change whenever a recorded reply of this alias may no longer be reproducible."""
         path = self._models[alias]
         stat = path.stat()
-        return [str(path), stat.st_size, stat.st_mtime_ns, self._context]
+        return [str(path), stat.st_size, stat.st_mtime_ns, self._context] + ["gpu"] * self._gpu
 
     def cancel(self):
         """Abort the request running in another thread. It raises there."""
@@ -300,6 +320,7 @@ class LocalModels:
             self._context,
             self._threads,
             self._workspace,
+            self._gpu,
         )
         # A longer request timeout also allows a slower load, up to five minutes.
         deadline = min(deadline, time.monotonic() + min(300, max(45, self._timeout / 2)))

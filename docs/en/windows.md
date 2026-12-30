@@ -72,6 +72,15 @@ server = "C:/path/to/llama-server.exe"
 
 If all three models are in `weights`, nothing else needs a change.
 
+**With an NVIDIA card** answers come much faster. It needs its own llama.cpp build: on the same releases page get the Windows x64 archive marked `cuda-12` and the `cudart` archive of the same version. Unpack both into one folder and point `server` at the `llama-server.exe` in it. Then remove `#` from two lines at the end of the file:
+
+```toml
+[settings]
+gpu = true
+```
+
+If a model does not fit into video memory, the processor handles the rest.
+
 ## 4. Check
 
 ```powershell
@@ -114,6 +123,7 @@ Keep this window open. In the chat program add an OpenAI-compatible server: addr
 | `No such file` | Correct the path in `models.local.toml` |
 | `Insufficient memory` | Close the browser and other programs. If that does not help `coder`, delete both `coder` lines from the settings: Qwen will write programs |
 | `Local server exited` | Make sure all files of the archive are next to `llama-server.exe`. If they are, raise `workspace_mib` to 3072 in `[settings]` or get a fresh build |
+| `sees no graphics card` | `server` points at a build without CUDA. Get the `cuda-12` build and the `cudart` archive, or remove `gpu = true` |
 | `Timed out waiting` | Repeat the command, the second load from disk is usually faster |
 | Port 8080 is taken | Add `--port 8090` and use the same port in the chat address |
 

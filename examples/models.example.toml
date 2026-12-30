@@ -1,5 +1,5 @@
 # Copy to models.local.toml. Relative paths start at the configuration directory.
-# Point server at a trusted CPU build of llama-server, with its libraries alongside.
+# Point server at a trusted build of llama-server, with its libraries alongside.
 # On Linux and macOS the file is usually named "llama-server" and must be executable.
 server = "./bin/llama-server.exe"
 
@@ -34,6 +34,7 @@ run_examples = true               # Runs a written function on the examples in t
 
 # Optional. These are the defaults.
 # [settings]
+# gpu = true             # Use the graphics card. Needs a CUDA build of llama-server.
 # context = 8192         # Tokens for prompt, thinking and reply together.
 # threads = 3
 # max_tokens = 6144      # Highest reply limit. Thinking needs 6144.

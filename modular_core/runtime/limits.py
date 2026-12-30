@@ -77,6 +77,7 @@ class _Rate(c.Structure):
 
 
 def _constrain(workspace):
+    """Zero sets no memory limit."""
     kernel = c.WinDLL("kernel32", use_last_error=True)
     kernel.CreateJobObjectW.argtypes = [c.c_void_p, w.LPCWSTR]
     kernel.CreateJobObjectW.restype = w.HANDLE
@@ -89,7 +90,7 @@ def _constrain(workspace):
         raise c.WinError(c.get_last_error())
     try:
         limits = _Extended()
-        limits.basic.flags = 0x200 | 0x2000  # JOB_MEMORY | KILL_ON_JOB_CLOSE
+        limits.basic.flags = 0x2000 | (0x200 if workspace else 0)  # KILL_ON_JOB_CLOSE | JOB_MEMORY
         limits.job = workspace
         # Extended limits and CPU rate control (enabled, hard cap in 1/100 percent).
         for info, value in ((9, limits), (15, _Rate(5, 5000))):

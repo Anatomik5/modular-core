@@ -123,6 +123,42 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(bounds.basic.flags, 0x200 | 0x2000)
         self.assertEqual((rate.flags, rate.rate), (5, 5000))
         kernel.AssignProcessToJobObject.assert_called_once()
+        with patch.object(limits.c, "WinDLL", create=True) as library:
+            limits._constrain(0)
+        bounds = library.return_value.SetInformationJobObject.call_args_list[0].args[2]._obj
+        self.assertEqual(bounds.basic.flags, 0x2000)
+
+    def test_graphics_card(self):
+        with tempfile.TemporaryDirectory() as folder:
+            server, model = Path(folder, "llama-server.exe"), Path(folder, "a.gguf")
+            server.touch(mode=0o755)
+            model.write_bytes(b"GGUF" + bytes(96))
+            seen = {}
+            for gpu in (False, True):
+                with (
+                    patch.object(gguf.limits, "check_memory") as memory,
+                    patch.object(gguf.subprocess, "Popen") as popen,
+                ):
+                    gguf._launch(server, model, 1, "id", "key", 8192, 3, 2**20, gpu)
+                seen[gpu] = popen.call_args.args[0]
+                self.assertEqual(memory.call_args.args, (0 if gpu else 100, 2**20))
+                self.assertEqual("CUDA_VISIBLE_DEVICES" in popen.call_args.kwargs["env"], not gpu)
+            self.assertIn("none", seen[False])
+            self.assertNotIn("none", seen[True])
+            self.assertEqual(seen[True][5], "0")  # No memory cap.
+
+            pool = LocalModels(server, {"a": model}, gpu=True)
+            listing = "Available devices:\n  {}\n"
+            for line, cards in (("(none)", []), ("CUDA0: RTX 3060 (6143 MiB, 5000 MiB free)", ["CUDA0"])):
+                with patch.object(gguf.subprocess, "run") as run:
+                    run.return_value.stdout = listing.format(line)
+                    self.assertEqual(pool._cards(), cards)
+                    if not cards:
+                        with self.assertRaisesRegex(ValueError, "no graphics card"):
+                            pool.check("a")
+        self.assertNotEqual(pool._gpu, LocalModels(server, {})._gpu)
+        with self.assertRaises(ValueError):
+            LocalModels(server, {}, gpu=1)
 
     def test_memory_reserves_weights_separately(self):
         def available(pointer):
@@ -230,7 +266,7 @@ class RuntimeTests(unittest.TestCase):
                     pool.complete(
                         **{"alias": "a", "system": "s", "prompt": "p", "max_tokens": 9, **bad}
                     )
-        self.assertEqual(launch.call_args.args[-3:], (1024, 2, 300 * 1024**2))
+        self.assertEqual(launch.call_args.args[-4:], (1024, 2, 300 * 1024**2, False))
         first, second = payloads
         self.assertEqual(
             {k: v for k, v in first.items() if k not in ("model", "messages")},
