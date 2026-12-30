@@ -10,16 +10,17 @@ from .writing import compose
 # Judges only what decides the path. Finer kinds were wrong too often to rely on.
 SORT = (
     "Judge the length of the final answer to a request, not the work needed to find it. "
-    "Never answer the request itself. Reply with one word: value or text.\n"
+    "Never answer the request itself. Reply with one word: value, text or program.\n"
     "value - the final answer is one number, time, date, name, word or short output\n"
     "text - the final answer is sentences, a list, a letter, a translation, an explanation, "
-    "a conversation, or code to be written\n\n"
+    "or a conversation\n"
+    "program - the final answer is code to be written or corrected\n\n"
     "Examples:\n"
     "A shop sells 3 boxes of 12 pens and 5 single pens. How many pens? -> value\n"
     "What does this program print? for i in range(3): print(i) -> value\n"
     "Three friends sit in a row. Anna is not first. Who is in the middle? -> value\n"
     "Как называется столица Перу? -> value\n"
-    "Write a Python function that reverses a string. -> text\n"
+    "Write a Python function that reverses a string. -> program\n"
     "Напиши письмо соседям о ремонте. -> text\n"
     "Why is the sky blue? -> text\n"
     "Hi! How are you? -> text"
@@ -57,7 +58,7 @@ def render(result, russian):
     """Final text for people. Say plainly when the answer is not confirmed."""
     if result["answer"] is None:
         return "Ответ найти не удалось." if russian else "No answer was found."
-    if result["kind"] == "text":
+    if result["kind"] in ("text", "program"):
         cut = "\n\n[ответ обрезан]" if russian else "\n\n[the answer was cut short]"
         failed = (
             "\n\n[программа не проходит примеры из запроса]"
@@ -91,17 +92,17 @@ class Assistant:
         return Session(self.models, journal=self.journal, minutes=self.team.minutes)
 
     def sort(self, session, text):
-        """Return "text" if a longer answer is needed. None means the council."""
+        """Return "text" or "program" for a longer answer. None means the council."""
         prompt = (
             f"REQUEST:\n{text}\n\n"
-            "END OF REQUEST. Is its final answer a value or a text? One word:"
+            "END OF REQUEST. Is its final answer a value, a text or a program? One word:"
         )
         try:
             reply = session.complete(self.team.sorter, SORT, prompt, 8)
         except (OSError, RuntimeError, MemoryError):
             return None
         words = re.findall("[a-z]+", reply["text"].lower())
-        return "text" if words[:1] == ["text"] else None
+        return words[0] if words and words[0] in ("text", "program") else None
 
     def answer(self, question, *, context="", kind=None, think=True, on_event=None, session=None):
         """`context` is earlier conversation. Calculators see only the question itself."""
@@ -116,11 +117,11 @@ class Assistant:
             if on_event:
                 on_event(event="start", alias=self.team.sorter, method="sort")
             kind = self.sort(session, text)
-        if kind == "text":
+        if kind in ("text", "program"):
             made = compose(
                 session,
                 text,
-                self.team.writer,
+                self.team.coder or self.team.writer if kind == "program" else self.team.writer,
                 self.team.reviewer,
                 examples=self.team.run_examples,
                 on_event=on_event,

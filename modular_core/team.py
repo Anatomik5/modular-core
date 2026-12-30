@@ -6,7 +6,7 @@ import tomllib
 
 from .council import Step, default_plan, parse_plan
 
-KINDS = ("compute", "code", "logic", "fact", "text")
+KINDS = ("compute", "code", "logic", "fact", "text", "program")
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,7 @@ class Team:
     writer: str
     sorter: str
     reviewer: str | None = None
+    coder: str | None = None
     run_examples: bool = False
     routes: dict[str, tuple[Step, ...]] = field(default_factory=dict)
     quorum: int = 2
@@ -45,7 +46,7 @@ def load(path):
     aliases = list(config.get("models", {}))
     table = config.get("council", {})
     known = {"stages", "routes", "quorum", "minutes", "journal"}
-    known |= {"writer", "reviewer", "run_examples", "sorter"}
+    known |= {"writer", "reviewer", "coder", "run_examples", "sorter"}
     if not aliases or not isinstance(table, dict) or not set(table) <= known:
         raise ValueError(f"Expected [models] and only {sorted(known)} in [council]")
 
@@ -56,8 +57,8 @@ def load(path):
         return value
 
     routes = table.get("routes", {})
-    if not isinstance(routes, dict) or not set(routes) <= set(KINDS) - {"text"}:
-        raise ValueError(f"Expected routes for {', '.join(KINDS[:-1])}")
+    if not isinstance(routes, dict) or not set(routes) <= set(KINDS[:4]):
+        raise ValueError(f"Expected routes for {', '.join(KINDS[:4])}")
     quorum, minutes = table.get("quorum", 2), table.get("minutes", 0)
     if type(quorum) is not int or quorum < 1:
         raise ValueError("Expected a positive quorum")
@@ -76,6 +77,7 @@ def load(path):
         ),
         writer=alias("writer", aliases[0]),
         reviewer=alias("reviewer", None),
+        coder=alias("coder", None),
         run_examples=run_examples,
         sorter=alias("sorter", aliases[0]),
         routes={k: _stages(f"routes.{k}", v, aliases) for k, v in routes.items()},

@@ -148,10 +148,17 @@ class Sessions(unittest.TestCase):
 
 class Answers(unittest.TestCase):
     def test_sorting_separates_long_answers(self):
-        for reply, kind in (("**Text**", "text"), ("value", None), ("5", None), (OSError(), None)):
+        for reply, kind in (("**Text**", "text"), ("program", "program"), ("value", None), ("5", None), (OSError(), None)):
             with self.subTest(reply=reply):
                 pool = Pool({SORT: reply, DRAFT: "a poem", "other": "ANSWER: 5"})
                 self.assertEqual(Assistant(pool, team()).answer("q")["kind"], kind)
+
+    def test_coder_writes_programs_only(self):
+        for reply, alias in (("program", "b"), ("text", "a")):
+            with self.subTest(reply=reply):
+                pool = Pool({SORT: reply, DRAFT: "x"})
+                Assistant(pool, team(coder="b")).answer("q")
+                self.assertEqual([c[0] for c in pool.calls], ["a", alias])
 
     def test_named_kind_uses_its_route(self):
         pool = Pool({"other": "Because.\n\nANSWER: 5"})

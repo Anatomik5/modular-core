@@ -53,8 +53,13 @@ def program(text):
     return source if "def " in source and sandbox.check(source, sandbox.LIBRARY) is None else None
 
 
-def compose(models, request, writer, reviewer=None, *, examples=False, on_event=None):
-    """Return the draft unless a check leads to a complete and acceptable revision."""
+def compose(
+    models, request, writer, reviewer=None, *, repairer=None, examples=False, on_event=None
+):
+    """Return the draft unless a check leads to a complete and acceptable revision.
+
+    `repairer` corrects a program that fails the examples, by default the writer does.
+    """
     notify = on_event or (lambda **event: None)
 
     def ask(alias, method, system, prompt):
@@ -84,9 +89,9 @@ def compose(models, request, writer, reviewer=None, *, examples=False, on_event=
     if status != "ok" or not draft:
         return result
 
-    def revise(remarks):
+    def revise(remarks, alias=writer):
         prompt = revise_prompt(request, result["answer"], remarks)
-        text, status = ask(writer, "revise", REVISE, prompt)
+        text, status = ask(alias, "revise", REVISE, prompt)
         return text if status == "ok" else ""
 
     if examples and program(draft):
@@ -94,7 +99,7 @@ def compose(models, request, writer, reviewer=None, *, examples=False, on_event=
         asserts = sandbox.extract(asserts) or asserts
         failed = sandbox.failures(program(draft), asserts) if status == "ok" else None
         if failed:
-            text = revise("\n".join(failed))
+            text = revise("\n".join(failed), repairer or writer)
             left = sandbox.failures(code, asserts) if (code := program(text)) else None
             # Keep a repair only if fewer examples fail than before.
             if left is not None and len(left) < len(failed):
