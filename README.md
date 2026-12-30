@@ -30,7 +30,7 @@ python -m modular_core "В коробке 46 карт. Убрали 13, доба
 | Параметр | Действие |
 |---|---|
 | `--quick` | Пропустить медленное размышление |
-| `--kind text` | Указать тип самому: `text` для длинного ответа, `compute`, `code`, `logic` или `fact` для короткого |
+| `--kind text` | Указать тип самому: `text` для длинного ответа, `program` для программы, `compute`, `code`, `logic` или `fact` для короткого |
 | `--json` | Показать все попытки |
 | `--no-exact` | Отключить точные вычислители |
 
@@ -52,18 +52,20 @@ python -m modular_core --serve --models models.local.toml
 [models]
 first = "./weights/qwen3.5-4b.gguf"
 second = "./weights/gemma3-4b.gguf"
-coder = "./weights/my-coder.gguf"
+coder = "./weights/seed-coder-8b.gguf"
 
 [council]
 stages = [
-    ["first:reason", "coder:code"],
+    ["first:code", "first:reason"],
     ["first:think"],
-    ["second:reason"],
+    ["second:code", "second:reason"],
 ]
+coder = "coder"        # Пишет программы
+run_examples = true    # Запускает их на примерах из вопроса
 minutes = 30
 ```
 
-Следующая строка попыток начинается, только если предыдущие не сошлись. [Все настройки](examples/models.example.toml)
+Следующая строка попыток начинается, только если предыдущие не сошлись. В [короткой проверке](benchmarks/README.md#какую-модель-взять-для-программ) Seed-Coder 8B верно написал 9 функций из 20, а 4B — 4. [Все настройки](examples/models.example.toml)
 
 ## Что важно знать
 

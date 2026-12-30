@@ -23,6 +23,21 @@
 
 **What is missing.** The short questions were stopped after 31 replies at the owner's decision, before any score was read. Whether a separate order of attempts per kind pays off remains unknown.
 
+## Which model should write programs
+
+A quick check on the 20 functions of trial 07. They are open by now, so it helps to choose a model but proves no quality. Repeat the count with `python -m benchmarks.coding report four seed`.
+
+| Writer | Correct of 20 | With repair by examples |
+|---|---:|---:|
+| **Seed-Coder 8B** | **9** | 9–10 |
+| Qwen3.5 9B | 7 | 7 |
+| Qwen3.5 4B | 4 | 4 |
+| Qwen2.5-Coder 7B | 3 | 3 |
+
+- Seed-Coder beat the 4B model on 6 tasks and lost one, p = 0.13. The advantage is likely but not proven.
+- Repair hardly helps: it added one function of 20, and only when Seed-Coder copied the examples itself.
+- The 4B model prepares the examples to run. All 5 functions rejected this way were wrong. Seed-Coder in that role rejected two correct ones. Passing guarantees nothing: 7 of the 10 that passed were correct.
+
 ---
 
 # Trial 06 · Can 4B models together match a 14B model?

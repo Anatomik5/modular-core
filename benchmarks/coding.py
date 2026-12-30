@@ -13,15 +13,14 @@ from .trial07 import Recorder, batch, compare, grade
 
 
 def arms(aliases):
-    """The first model is the one in use. Others write, or only repair what it wrote."""
+    """The first model is the one in use. Others write, and either model copies the examples to run."""
     first, *others = aliases
     yield f"{first} writes", dict(writer=first)
     yield f"{first} writes, repairs", dict(writer=first, examples=True)
     for other in others:
         yield f"{other} writes", dict(writer=other)
         yield f"{other} writes, repairs", dict(writer=other, examples=True)
-        yield f"{first} writes, {other} repairs", dict(writer=first, repairer=other, examples=True)
-        yield f"{other} writes, {first} repairs", dict(writer=other, repairer=first, examples=True)
+        yield f"{other} writes, {first} tests", dict(writer=other, examiner=first, examples=True)
 
 
 def recorder():

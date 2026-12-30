@@ -19,7 +19,7 @@
 ## Next
 
 1. **Strengthen the second member.** Gemma 3 4B added one question out of 60. A new model stays if it fixes more answers than it breaks on new questions.
-2. **Give writing and repairing programs to a coding model.** A run already finds the errors, what is missing is someone to repair them.
+2. **Learn to repair programs.** Seed-Coder writes better than the 4B model (9 functions of 20 against 4), but hardly any model fixes the errors a run finds.
 3. **Test the advantage on a larger set.** At this gap 60 questions are too few, several hundred are needed. The 14B model should get thinking as well.
 4. **Test on Windows** with real models.
 

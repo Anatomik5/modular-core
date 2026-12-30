@@ -7,6 +7,7 @@ server = "./bin/llama-server.exe"
 [models]
 first = "./weights/qwen3.5-4b.gguf"
 second = "./weights/gemma3-4b.gguf"
+coder = "./weights/seed-coder-8b.gguf"   # Optional. Remove it here and in [council] if unused.
 
 # Optional. Without this table the first two models work as shown in stages.
 [council]
@@ -20,9 +21,10 @@ stages = [
 quorum = 2                        # How many equal answers end the search.
 minutes = 30                      # Time for one question. 0 removes the limit.
 journal = "journal.local.jsonl"   # Finished attempts, reused when a question is repeated.
-# writer = "first"                # Writes longer texts and programs.
+# writer = "first"                # Writes longer texts.
 # reviewer = "second"             # Reviews them. Did not help in trial 07, so off by default.
-# run_examples = true             # Runs a written function on the examples in the request and
+coder = "coder"                   # Writes and corrects programs. By default the writer does.
+run_examples = true               # Runs a written function on the examples in the request and
                                   # says if it fails them.
 # sorter = "first"                # Tells short answers from long ones.
 

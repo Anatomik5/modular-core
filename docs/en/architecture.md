@@ -39,7 +39,7 @@ Members never see each other's answers. One member's error therefore cannot spoi
 
 **A model.** Add a line to `[models]` in the settings file and name its alias in `stages`.
 
-**A plan.** Set `stages` for all questions or `[council.routes]` for one kind. The program itself only tells short answers from long ones, so such a plan applies when the kind is given with `--kind`. Attempts in one stage are compared together. The next stage starts only on disagreement.
+**A plan.** Set `stages` for all questions or `[council.routes]` for one kind. The program itself only tells apart a short answer, a text and a program, so such a plan applies when the kind is given with `--kind`. Attempts in one stage are compared together. The next stage starts only on disagreement.
 
 **A method.** Add an entry to `METHODS`: instructions, a token cap and a function that reads the answer from the text.
 

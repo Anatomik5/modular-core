@@ -123,6 +123,7 @@ class Assistant:
                 text,
                 self.team.coder or self.team.writer if kind == "program" else self.team.writer,
                 self.team.reviewer,
+                examiner=self.team.writer,
                 examples=self.team.run_examples,
                 on_event=on_event,
             )

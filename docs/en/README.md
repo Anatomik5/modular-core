@@ -30,7 +30,7 @@ Progress shows who answered what. To continue an interrupted question, repeat th
 | Option | Effect |
 |---|---|
 | `--quick` | Skip the slow thinking stage |
-| `--kind text` | Name the kind yourself: `text` for a long answer, `compute`, `code`, `logic` or `fact` for a short one |
+| `--kind text` | Name the kind yourself: `text` for a long answer, `program` for a program, `compute`, `code`, `logic` or `fact` for a short one |
 | `--json` | Show every attempt |
 | `--no-exact` | Disable the exact calculators |
 
@@ -52,18 +52,20 @@ Models, the order of attempts and the time limit are set in `models.local.toml`.
 [models]
 first = "./weights/qwen3.5-4b.gguf"
 second = "./weights/gemma3-4b.gguf"
-coder = "./weights/my-coder.gguf"
+coder = "./weights/seed-coder-8b.gguf"
 
 [council]
 stages = [
-    ["first:reason", "coder:code"],
+    ["first:code", "first:reason"],
     ["first:think"],
-    ["second:reason"],
+    ["second:code", "second:reason"],
 ]
+coder = "coder"        # Writes programs
+run_examples = true    # Runs them on the examples in the request
 minutes = 30
 ```
 
-The next row of attempts starts only if the previous ones do not agree. [All settings](../../examples/models.example.toml)
+The next row of attempts starts only if the previous ones do not agree. In a [quick check](benchmarks.md#which-model-should-write-programs) Seed-Coder 8B wrote 9 functions of 20 correctly, the 4B model 4. [All settings](../../examples/models.example.toml)
 
 ## Good to know
 

@@ -237,6 +237,11 @@ class TestRuns(unittest.TestCase):
                 self.assertEqual(result["answer"], answer)
                 self.assertEqual(result["examples_pass"], answer == self.right)
 
+    def test_another_model_copies_the_examples(self):
+        pool = Pool({DRAFT: self.wrong, EXAMPLES: self.asserts, REVISE: self.right})
+        self.assertTrue(compose(pool, "r", "a", examiner="b", examples=True)["examples_pass"])
+        self.assertEqual([c[0] for c in pool.calls], ["a", "b", "a"])
+
     def test_text_and_missing_examples_fall_back_to_the_reviewer(self):
         pool = Pool({DRAFT: "a poem", REVIEW: "OK"})
         compose(pool, "r", "a", "b", examples=True)
