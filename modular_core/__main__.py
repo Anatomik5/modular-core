@@ -20,12 +20,13 @@ def main(argv=None):
     parser.add_argument("--no-exact", action="store_true", help="Disable exact calculators")
     parser.add_argument("--json", action="store_true", help="Print every attempt")
     parser.add_argument("--serve", action="store_true", help="Serve chat programs on this computer")
+    parser.add_argument("--check", action="store_true", help="Try every model once and exit")
     parser.add_argument("--port", type=int, default=8080)
     args = parser.parse_args(argv)
-    if args.serve == bool(args.question):
-        parser.error("Expected either a question or --serve")
-    if args.serve and not args.models:
-        parser.error("--serve requires --models")
+    if bool(args.question) + args.serve + args.check != 1:
+        parser.error("Expected a question, --serve or --check")
+    if (args.serve or args.check) and not args.models:
+        parser.error("--serve and --check require --models")
     solvers = {} if args.no_exact else exact.SOLVERS
     russian = _russian(args.question or "")
     try:
@@ -39,6 +40,8 @@ def main(argv=None):
         else:
             members = team.load(args.models)
             with LocalModels.from_toml(args.models) as models:
+                if args.check:
+                    sys.exit(check(models))
                 assistant = Assistant(models, members, solvers=solvers)
                 if args.serve:
                     return serve(assistant, args.port)
@@ -68,6 +71,18 @@ def main(argv=None):
 
 def _plain(vote):
     return {name: getattr(vote, name) for name in vote.__slots__}
+
+
+def check(models):
+    """Report on every model, also after one fails. Return the exit code."""
+    failed = 0
+    for alias in models.aliases:
+        try:
+            print(f"{alias}: OK, {models.check(alias):.0f} s", flush=True)
+        except (ValueError, RuntimeError, MemoryError, OSError) as exc:
+            failed = 1
+            print(f"{alias}: FAILED. {exc}", flush=True)
+    return failed
 
 
 def serve(assistant, port):

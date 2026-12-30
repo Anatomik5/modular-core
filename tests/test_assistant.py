@@ -1,6 +1,6 @@
 """Team settings, sessions, sorting, writing and the local server. No model is needed."""
 
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
 from io import StringIO
 import json
@@ -10,6 +10,7 @@ import threading
 import time
 import unittest
 
+from modular_core.__main__ import check
 from modular_core import Assistant, Step, load_team
 from modular_core.assistant import SORT, describe, render
 from modular_core.server import make, split
@@ -160,6 +161,18 @@ class Answers(unittest.TestCase):
                 Assistant(pool, team(coder="b")).answer("q")
                 self.assertEqual([c[0] for c in pool.calls], ["a", alias])
 
+    def test_writer_replaces_a_coder_that_cannot_start(self):
+        replies = [MemoryError("too big"), "x"]
+
+        def draft():
+            if isinstance(reply := replies.pop(0), Exception):
+                raise reply
+            return reply
+
+        pool = Pool({SORT: "program", DRAFT: draft})
+        self.assertEqual(Assistant(pool, team(coder="b")).answer("q")["answer"], "x")
+        self.assertEqual([c[0] for c in pool.calls], ["a", "b", "a"])
+
     def test_named_kind_uses_its_route(self):
         pool = Pool({"other": "Because.\n\nANSWER: 5"})
         members = team(routes={"fact": (Step("b", "reason"),)}, quorum=1)
@@ -193,6 +206,21 @@ class Answers(unittest.TestCase):
         self.assertEqual(describe(done, True), "a · долгое размышление: нет ответа: limit (61 с)")
         start = dict(event="start", alias="a", method="code")
         self.assertEqual(describe(start, False), "a · program…")
+
+
+class Check(unittest.TestCase):
+    def test_every_model_is_tried(self):
+        class Models:
+            aliases = ["bad", "good"]
+
+            def check(self, alias):
+                if alias == "bad":
+                    raise MemoryError("too big")
+                return 2.0
+
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(check(Models()), 1)
+        self.assertEqual(out.getvalue(), "bad: FAILED. too big\ngood: OK, 2 s\n")
 
 
 class Writing(unittest.TestCase):

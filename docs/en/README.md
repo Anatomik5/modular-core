@@ -19,7 +19,7 @@ python -m modular_core "What is 2.5% of 30?"
 python -m unittest discover -s tests
 ```
 
-Other questions need `llama-server` and at least one GGUF file. Copy the [example settings](../../examples/models.example.toml) to `models.local.toml` and set the paths.
+Other questions need `llama-server` and at least one GGUF file. Copy the [example settings](../../examples/models.example.toml) to `models.local.toml` and set the paths. For Windows there is a [step-by-step guide](windows.md).
 
 ```sh
 python -m modular_core "A box holds 46 cards. We remove 13 and add 5. How many are left?" --models models.local.toml
@@ -31,6 +31,7 @@ Progress shows who answered what. To continue an interrupted question, repeat th
 |---|---|
 | `--quick` | Skip the slow thinking stage |
 | `--kind text` | Name the kind yourself: `text` for a long answer, `program` for a program, `compute`, `code`, `logic` or `fact` for a short one |
+| `--check` | Instead of a question: make sure that every model starts |
 | `--json` | Show every attempt |
 | `--no-exact` | Disable the exact calculators |
 

@@ -19,7 +19,7 @@ python -m modular_core "Сколько будет 2,5% от 30?"
 python -m unittest discover -s tests
 ```
 
-Для остальных вопросов нужны `llama-server` и хотя бы один файл GGUF. Скопируйте [пример настроек](examples/models.example.toml) в `models.local.toml` и укажите пути.
+Для остальных вопросов нужны `llama-server` и хотя бы один файл GGUF. Скопируйте [пример настроек](examples/models.example.toml) в `models.local.toml` и укажите пути. Для Windows есть [пошаговая инструкция](docs/windows.md).
 
 ```sh
 python -m modular_core "В коробке 46 карт. Убрали 13, добавили 5. Сколько осталось?" --models models.local.toml
@@ -31,6 +31,7 @@ python -m modular_core "В коробке 46 карт. Убрали 13, доба
 |---|---|
 | `--quick` | Пропустить медленное размышление |
 | `--kind text` | Указать тип самому: `text` для длинного ответа, `program` для программы, `compute`, `code`, `logic` или `fact` для короткого |
+| `--check` | Вместо вопроса: проверить, что все модели запускаются |
 | `--json` | Показать все попытки |
 | `--no-exact` | Отключить точные вычислители |
 

@@ -41,8 +41,9 @@ def check_memory(weight_bytes, workspace):
     """Weights are file-backed but need physical memory on top of the working space."""
     available = _available_windows() if os.name == "nt" else _available_posix()
     if available < weight_bytes + workspace:
+        need = (weight_bytes + workspace) // 1024**2
         raise MemoryError(
-            f"Insufficient memory for GGUF plus {workspace // 1024**2} MiB of working space"
+            f"Insufficient memory: this model needs {need} MiB, {available // 1024**2} MiB are free"
         )
 
 

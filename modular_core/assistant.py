@@ -118,15 +118,21 @@ class Assistant:
                 on_event(event="start", alias=self.team.sorter, method="sort")
             kind = self.sort(session, text)
         if kind in ("text", "program"):
-            made = compose(
-                session,
-                text,
-                self.team.coder or self.team.writer if kind == "program" else self.team.writer,
-                self.team.reviewer,
-                examiner=self.team.writer,
-                examples=self.team.run_examples,
-                on_event=on_event,
-            )
+            writers = [self.team.writer]
+            if kind == "program" and self.team.coder not in (None, self.team.writer):
+                writers.insert(0, self.team.coder)
+            for writer in writers:  # The coder may not fit into memory. Then the writer steps in.
+                made = compose(
+                    session,
+                    text,
+                    writer,
+                    self.team.reviewer,
+                    examiner=self.team.writer,
+                    examples=self.team.run_examples,
+                    on_event=on_event,
+                )
+                if made["answer"] is not None:
+                    break
             return dict(kind=kind, **made)
         plan = self.team.plan_for(kind, think=think)
         council = Council(session, plan, quorum=self.team.quorum, on_event=on_event)

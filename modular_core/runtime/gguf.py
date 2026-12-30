@@ -217,6 +217,21 @@ class LocalModels:
             **settings,
         )
 
+    def check(self, alias):
+        """Load one model and let it say a word. Return seconds, raise if something is wrong."""
+        path = self._models[alias]
+        if not self._server.is_file():
+            raise ValueError(f"No such file: {self._server}")
+        if not path.is_file():
+            raise ValueError(f"No such file: {path}")
+        started = time.monotonic()
+        self.complete(alias, "Reply with one word.", "Say: ready", 8)
+        return time.monotonic() - started
+
+    @property
+    def aliases(self):
+        return list(self._models)
+
     def identity(self, alias):
         """Change whenever a recorded reply of this alias may no longer be reproducible."""
         path = self._models[alias]
