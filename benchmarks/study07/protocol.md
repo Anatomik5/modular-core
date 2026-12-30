@@ -31,6 +31,8 @@ Recommend a check only if it wins more tasks than it loses with an exact two-sid
 
 **Amendment before any inference on the hidden questions.** The first pass on `long_dev.json` showed reviewers thinking aloud up to their token cap, and all four functions failing on defects that a run would reveal, for d01 the very example in its request. The review prompt was shortened and the test run was added. A second open pass showed the run finding real defects in three of four functions, but quick repair fixing only one, so the thinking repair was added. That first pass is in the git history of this folder, graded 2/8 for the draft, 3/8 for cross review and 2/8 for self review.
 
+**Early stop, recorded before any score was read.** At the owner's request the short questions of part A were stopped unfinished because the run cost more hours than the answer is worth. Part A has no result and the routes stay off. Only the finished pieces are scored, once: all of part B and the sorting.
+
 ## Rules
 
 No retries, exclusions or changes after the first score. An answer key or check found wrong later is disclosed with both scores. Interrupted jobs resume without repeating finished answers. Scores are read after both parts are complete. 60 and 40 tasks can only show large effects.
